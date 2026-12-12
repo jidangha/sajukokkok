@@ -26,28 +26,33 @@
    COLOUR 먹 ground band #121a17, white paper below, 오행 inks: 목 #2f8f5b 화 #e0482d 토 #c8962a 금 #8d97a0 수 #2b4c7e; accent 연지 #e0482d
    TYPE Noto Serif KR 900 for hanja and titles + Noto Sans KR for text
    LAYOUT laptop: title row, pillars full width, inputs in one row under them; phone: title, pillars 4-up, inputs stacked, steps one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1412);--ink:light-dark(#141a18,#e9ece8);--mute:light-dark(#5b6661,#a3ada8);--line:light-dark(#dfe4e1,#26302c);--card:light-dark(#f4f6f4,#161e1b);--band:#121a17;--bandink:#eef1ee;--acc:#e0482d;--e0:#2f8f5b;--e1:#e0482d;--e2:#c8962a;--e3:#8d97a0;--e4:#2b4c7e}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d1c);--ink:light-dark(#191919,#ece6f6);--mute:light-dark(#5f5870,#b3a9c6);--line:light-dark(#e4def0,#2e2444);--card:light-dark(#f6f3fb,#1c1530);--band:#2a1650;--bandink:#f4effc;--acc:light-dark(#6b3fb5,#c7a6ff);--gold:#e3c27a;--cta:#fee500;--ctaink:#191919;--e0:#2f8f5b;--e1:#e0482d;--e2:#c8962a;--e3:#8d97a0;--e4:#2b4c7e}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
 .band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
 .wrap{max-width:1080px;margin:0 auto}
-.top{background:var(--band);color:var(--bandink)}
+.top{background:radial-gradient(2px 2px at 12% 18%,#fffc 50%,#0000 51%),radial-gradient(1.5px 1.5px at 72% 12%,#fffa 50%,#0000 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff9 50%,#0000 51%),radial-gradient(2px 2px at 88% 40%,#fff8 50%,#0000 51%),radial-gradient(1.5px 1.5px at 25% 60%,#fff7 50%,#0000 51%),linear-gradient(160deg,#241246 0%,#3a1d6b 55%,#55298a 100%);color:var(--bandink)}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:end;margin-bottom:18px}
+.guide{margin:0;position:relative;text-align:center}
+.guide img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 24px #0007)}
+.guide figcaption{background:#fffdf6;color:#191919;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;text-align:left;margin-top:-26px;position:relative;box-shadow:0 6px 18px #0005}
+.guide figcaption b{display:inline-block;background:var(--cta);border-radius:99px;padding:0 8px;font-size:12px;margin-bottom:4px}
 .brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.brand b{font:900 20px "Noto Serif KR",serif;letter-spacing:-.02em}
-.tag{font-size:13px;border:1px solid #ffffff40;border-radius:99px;padding:3px 10px;color:#cfd6d2}
+.brand b{font:900 20px "Noto Serif KR",serif;letter-spacing:-.02em;color:var(--gold)}
+.tag{font-size:13px;border:1px solid #e3c27a80;border-radius:99px;padding:3px 10px;color:#f1e3bd}
 h1{font:900 clamp(30px,5vw,46px)/1.1 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.lede{color:#c3ccc7;margin:0 0 22px;max-width:52ch}
+.lede{color:#ddd3f0;margin:0 0 22px;max-width:52ch}
 .pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
-.pil{background:#1b2521;border-radius:14px;padding:10px 8px 12px;text-align:center}
-.pil .lab{font-size:13px;color:#9fb0a8}
+.pil{background:#ffffff14;border:1px solid #e3c27a33;border-radius:14px;padding:10px 8px 12px;text-align:center}
+.pil .lab{font-size:13px;color:#d4c8ec}
 .ch{display:grid;place-items:center;aspect-ratio:1;max-height:112px;width:100%;border-radius:10px;margin-top:8px;font:900 clamp(34px,7vw,64px)/1 "Noto Serif KR",serif;color:#fff;position:relative}
 .ch small{position:absolute;bottom:6px;right:8px;font:600 12px "Noto Sans KR",sans-serif;opacity:.85}
-.ch.none{background:repeating-linear-gradient(135deg,#26302c 0 8px,#1f2925 8px 16px);color:#6d7c75;font-size:16px}
+.ch.none{background:repeating-linear-gradient(135deg,#3a2a5e 0 8px,#2f2150 8px 16px);color:#a99bc8;font-size:16px}
 .pil.day .lab{color:#fff;font-weight:700}
-.pil.day{box-shadow:inset 0 0 0 2px #ffffffb0}
-.basis{margin-top:12px;font-size:13px;color:#9fb0a8}
+.pil.day{box-shadow:inset 0 0 0 2px var(--gold)}
+.basis{margin-top:12px;font-size:13px;color:#d4c8ec}
 form.in{background:var(--card);border-bottom:1px solid var(--line)}
 .grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}
 .grid label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
@@ -68,7 +73,7 @@ input:focus-visible,select:focus-visible,button:focus-visible,.chip:focus-visibl
 .opts label{display:flex;gap:6px;align-items:center}
 .opts input{width:18px;height:18px}
 .go{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-button.main,a.main{background:var(--acc);color:#fff;border:0;border-radius:12px;padding:0 22px;min-height:52px;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
+button.main,a.main{background:var(--cta);color:var(--ctaink);border:0;border-radius:999px;padding:0 22px;min-height:52px;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 button.ghost,a.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:0 18px;min-height:52px;font:600 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
 .note{font-size:13px;color:var(--mute)}
 .step{border-top:1px solid var(--line)}
@@ -97,6 +102,8 @@ ul.tidy li{margin:4px 0}
 .why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
 .why div{border:1px solid var(--line);border-radius:14px;padding:16px}
 .why b{display:block;font-size:17px;margin-bottom:6px}
+.prod{width:100%;max-width:300px;height:auto;border-radius:14px;display:block;margin:0 0 14px;box-shadow:0 8px 22px #2a165040}
+.promise{font-size:14px;color:var(--mute);margin:8px 0 0}
 .offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
 .price{font:900 clamp(34px,5vw,48px)/1 "Noto Serif KR",serif;margin:6px 0 4px}
 .price small{font:600 15px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:6px}
@@ -110,10 +117,10 @@ ul.tidy li{margin:4px 0}
 .done{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
 .done[hidden]{display:none}
 .code{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:.04em}
-.err{color:var(--acc);font-size:14px;min-height:1.2em;margin:0}
+.err{color:#d93a2b;font-size:14px;min-height:1.2em;margin:0}
 footer{background:var(--band);color:#aeb9b4;font-size:13px}
 footer a{color:#e8ece9}
-@media(max-width:760px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:span 3}.two,.offer{grid-template-columns:minmax(0,1fr)}.lock,.why{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:start}.guide figcaption{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:span 3}.two,.offer{grid-template-columns:minmax(0,1fr)}.lock,.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){select{padding:0 2px 0 6px;font-size:15px}.pil{padding:8px 4px 10px}.ch small{display:none}.inc{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.ch.stamp{animation:stamp .45s ease-out}@keyframes stamp{from{transform:scale(1.18);opacity:.2}to{transform:none;opacity:1}}}
 </style>
@@ -121,10 +128,15 @@ footer a{color:#e8ece9}
 <body>
 <header class="band top">
   <div class="wrap">
-    <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#9fb0a8;margin-left:6px">내 운, 몇 월에 터질까</small></b><span class="tag">명리심리상담사 1급 검수</span></div>
-    <div class="mg" style="color:#ff9b86">1단계 팩트 체크 · 지금 상태를 사실로 확인하기</div>
-    <h1>새해 첫 달, 내 운세부터 펼쳐 보세요</h1>
-    <p class="lede">생일만 넣으면 내 사주 여덟 글자가 바로 나와요. 원국표와 2027년 1월 흐름 한 줄은 무료예요. 회원가입도 필요 없어요.</p>
+    <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 검수</span></div>
+    <div class="hero">
+      <div>
+        <div class="mg" style="color:#f1d48a">1단계 팩트 체크 · 지금 상태를 사실로 확인하기</div>
+        <h1>새해 첫 달, 내 운세부터 펼쳐 보세요</h1>
+        <p class="lede">생일만 넣으면 내 사주 여덟 글자가 바로 나와요. 원국표와 2027년 1월 흐름 한 줄은 무료예요. 회원가입도 필요 없어요.</p>
+      </div>
+      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br>생일만 알려 주시면 1월 흐름을 콕 짚어 드릴게요.</figcaption></figure>
+    </div>
     <div class="pillars" id="pillars" aria-live="polite"></div>
     <p class="basis" id="basis"></p>
   </div>
@@ -203,7 +215,7 @@ footer a{color:#e8ece9}
     <div class="mg">4단계 해결된 미래 · 알고 움직이는 1월을 그려 보기</div>
     <h2>1월을 미리 알고 움직이면, 이런 것들이 달라져요</h2>
     <div class="lock" id="lock"></div>
-    <p class="note">흐린 부분은 1월 운세 리포트에 담기는 내용이에요.</p>
+    <p class="note">흐린 부분은 1월 운세 리포트에 담기는 내용이에요. 리포트 목차: 이달의 총운 · 연애운 · 건강운 · 재물운 · 이동수 · 개운법</p>
     <div class="go"><button class="main" type="button" data-next="s5">혼자 보면 어려운 이유</button></div>
   </div>
 </section>
@@ -225,10 +237,12 @@ footer a{color:#e8ece9}
   <div class="wrap offer">
     <div>
       <div class="mg">6단계 해결책 · 지금 할 수 있는 한 가지</div>
-      <h2>2027년 1월 운세 리포트</h2>
+      <img class="prod" src="img/jan-card.jpg" width="600" height="849" alt="2027년 1월, 콕 짚어드려요 · 1월 운세 9,900원" loading="lazy">
+      <h2>2027년 1월 운세</h2>
       <p style="margin:0">명리 기준의 1월(1월 5일 소한 ~ 2월 4일 입춘)을 주 단위로 짚어서, 24시간 안에 PDF로 이메일 보내 드려요.</p>
       <div class="price">9,900원<small>PDF · 24시간 이내</small></div>
-      <ul class="inc"><li>이달의 총운</li><li>연애운</li><li>건강운</li><li>재물운</li><li>이동수</li><li>개운법</li></ul>
+      <ul class="inc"><li>이달의 총운</li><li>이달의 연애운</li><li>이달의 건강운</li><li>이달의 재물운</li><li>이달의 이동수</li><li>이달의 개운법</li></ul>
+      <p class="promise">PDF 이메일 발송 · 24시간 안에 못 받으면 전액 환불</p>
     </div>
     <div class="key">
       <p style="margin-top:0" id="sum"></p>
@@ -501,22 +515,22 @@ const WORRY = {
   month: {
     t: "1월, 무엇부터 챙기면 좋을지",
     q: ["요즘 해야 할 일이 한꺼번에 몰려 있나요?", "새해 계획을 세웠지만 아직 시작을 못 했나요?"],
-    fut: [["1월 중 힘이 실리는 주", "몇째 주에 밀고 언제 쉬어야 하는지"], ["놓치기 쉬운 날", "약속·결정을 피하면 좋은 날"], ["1월의 할 일 세 가지", "총운에 맞춘 구체적인 행동"]],
+    fut: [["이달의 총운", "몇째 주에 밀고 언제 쉬어야 하는지"], ["이달의 이동수", "약속·결정을 피하면 좋은 날"], ["이달의 개운법", "총운에 맞춘 1월의 행동 하나"]],
   },
   love: {
     t: "1월, 관계에서 놓치기 쉬운 것",
     q: ["요즘 가까운 사람과 말이 자주 엇갈리나요?", "먼저 연락할지 기다릴지 고민되는 사람이 있나요?"],
-    fut: [["마음이 잘 전해지는 시기", "말을 꺼내기 좋은 주"], ["부딪히기 쉬운 지점", "내 사주에서 반복되는 관계 패턴"], ["연애운 한 줄 처방", "1월에 해 볼 행동 하나"]],
+    fut: [["이달의 연애운", "마음이 잘 전해지는 주와 부딪히기 쉬운 지점"], ["이달의 총운", "1월을 주 단위로 본 흐름"], ["이달의 개운법", "관계를 위해 1월에 해 볼 행동 하나"]],
   },
   money: {
     t: "1월, 돈과 일에서 놓치기 쉬운 것",
     q: ["들어오는 돈보다 나가는 돈이 신경 쓰이나요?", "일을 더 벌릴지 줄일지 고민 중인가요?"],
-    fut: [["돈이 움직이는 시기", "들어오기 쉬운 주와 새기 쉬운 주"], ["일의 흐름", "벌릴 때와 정리할 때"], ["재물운 한 줄 처방", "1월에 바로 할 수 있는 행동"]],
+    fut: [["이달의 재물운", "들어오기 쉬운 주와 새기 쉬운 주"], ["이달의 총운", "일을 벌릴 때와 정리할 때"], ["이달의 개운법", "돈을 위해 1월에 바로 할 행동 하나"]],
   },
   move: {
     t: "1월, 큰 결정을 앞두고 놓치기 쉬운 것",
     q: ["지금 자리를 옮길지 고민하고 있나요?", "결정을 내려야 하는데 확신이 서지 않나요?"],
-    fut: [["움직이기 좋은 때", "이동수가 들어오는 주"], ["버티는 게 나은 때", "결정을 미루면 좋은 시기"], ["결정 전 확인할 것", "내 원국에 맞춘 체크 세 가지"]],
+    fut: [["이달의 이동수", "움직이기 좋은 주와 버티는 게 나은 때"], ["이달의 총운", "결정을 미루면 좋은 시기"], ["이달의 개운법", "결정 전에 해 볼 행동 하나"]],
   },
 };
 
