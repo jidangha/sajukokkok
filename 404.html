@@ -4,15 +4,14 @@
 <meta http-equiv="refresh" content="0;url=./">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사주콕콕 · 내 운, 몇 월에 터질까</title>
-
-<meta name="description" content="생일만 넣으면 사주 여덟 글자와 2027년 1월 흐름 한 줄을 무료로 보여 드려요. 절기는 분 단위, 음력은 한국 음력 기준으로 계산해요.">
+<title>사주콕콕 · 2027년, 나는 어떤 해일까?</title>
+<meta name="description" content="궁금한 것 하나만 고르고 생일을 넣으면, 월하낭자와 짧게 이야기 나누고 내 2027년 흐름을 무료로 볼 수 있어요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
 <link rel="canonical" href="https://jidangha.github.io/sajukokkok/">
 <meta property="og:site_name" content="사주콕콕">
-<meta property="og:title" content="사주콕콕 · 내 운, 몇 월에 터질까">
-<meta property="og:description" content="생일만 넣으면 내 사주 여덟 글자와 1월 흐름 한 줄이 무료로 나와요.">
+<meta property="og:title" content="사주콕콕 · 2027년, 나는 어떤 해일까?">
+<meta property="og:description" content="고민 하나 고르고 생일만 넣으면, 내 2027년 흐름을 무료로 짚어 드려요.">
 <meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121a17">
@@ -130,6 +129,48 @@ footer a{color:#e8ece9}
 @media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:start}.guide figcaption{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:span 3}.two,.offer{grid-template-columns:minmax(0,1fr)}.lock,.why{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:420px){select{padding:0 2px 0 6px;font-size:15px}.pil{padding:8px 4px 10px}.ch small{display:none}.inc{grid-template-columns:minmax(0,1fr)}}
 @media(prefers-reduced-motion:no-preference){.ch.stamp{animation:stamp .45s ease-out}@keyframes stamp{from{transform:scale(1.18);opacity:.2}to{transform:none;opacity:1}}}
+/* ── 2026-12-20 고민 버튼 → 생일 → AI 대화 → 맛보기 → 가격 ── */
+.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
+.topic{display:grid;gap:2px;text-align:left;background:#ffffff14;border:1px solid #e3c27a55;color:var(--bandink);border-radius:16px;padding:14px 16px;min-height:76px;cursor:pointer;font:700 17px "Noto Sans KR",sans-serif}
+.topic small{font:400 13px "Noto Sans KR",sans-serif;color:#d4c8ec}
+.topic:hover{background:#ffffff22}
+.topic[aria-pressed=true]{background:var(--gold);color:#241246;border-color:var(--gold)}
+.topic[aria-pressed=true] small{color:#3a2a5e}
+.bgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;max-width:720px}
+.bgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
+.bgrid .seg{width:100%}.bgrid .seg button{flex:1}
+details.more{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
+details.more summary{cursor:pointer;font-weight:600;font-size:15px}
+details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
+.err2{color:#d93a2b;font-size:14px;margin:8px 0 0;min-height:1.2em}
+.chat{max-width:680px;display:grid;gap:10px}
+.msg{display:flex;gap:10px;align-items:flex-start}
+.msg img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--card)}
+.msg p{margin:0;background:var(--card);border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:560px}
+.msg.me{justify-content:flex-end}
+.msg.me p{background:var(--band);color:var(--bandink);border-radius:16px 4px 16px 16px}
+.msg .q{display:block;font-weight:700;margin-top:4px}
+.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
+@keyframes dot{50%{opacity:.25}}
+.choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0 50px}
+.own{display:flex;gap:8px;margin:8px 0 0 50px;max-width:520px}
+.own input{height:44px}
+.own button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Noto Sans KR",sans-serif;cursor:pointer;flex:none}
+.resbox{background:linear-gradient(160deg,#241246 0%,#3a1d6b 100%);color:var(--bandink);border-radius:18px;padding:18px}
+.resbox .basis{margin:8px 0 0}
+.flow{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:680px}
+.flow li{background:var(--card);border-radius:12px;padding:12px 14px}
+.flow li:last-child{border-left:4px solid var(--acc)}
+.locked{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:680px}
+.locked li{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);filter:blur(1.6px);user-select:none}
+.locked-cap{font-size:13px;color:var(--mute);margin:14px 0 0}
+.pay{display:grid;gap:4px;justify-items:start}
+.pay small{font-size:13px;color:var(--mute)}
+.alt{font-size:14px;margin:10px 0 0}
+.alt a,.note a{color:var(--acc)}
+.copied{font-size:14px;background:var(--card);border-radius:10px;padding:10px 12px;margin:10px 0 0}
+.copied[hidden]{display:none}
+@media(max-width:760px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bgrid .full{grid-column:span 2}details.more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.locked{grid-template-columns:minmax(0,1fr)}.choices,.own{margin-left:0}}
 </style>
 </head>
 <body>
@@ -138,153 +179,101 @@ footer a{color:#e8ece9}
     <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 검수</span></div>
     <div class="hero">
       <div>
-        <div class="mg" style="color:#f1d48a">1단계 팩트 체크 · 지금 상태를 사실로 확인하기</div>
-        <h1 id="h1">새해 첫 달, 내 운세부터 펼쳐 보세요</h1>
-        <p class="lede" id="lede">생일만 넣으면 내 사주 여덟 글자가 바로 나와요. 원국표와 2027년 1월 흐름 한 줄은 무료예요. 회원가입도 필요 없어요.</p>
+        <h1 id="h1">2027년, 나는 어떤 해일까?</h1>
+        <p class="lede">궁금한 것 하나만 골라 주세요. 생일을 알려 주시면 월하낭자와 짧게 이야기 나누고, 내 흐름을 무료로 짚어 드려요. 회원가입은 필요 없어요.</p>
       </div>
-      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br><span id="gcap">생일만 알려 주시면 1월 흐름을 콕 짚어 드릴게요.</span></figcaption></figure>
+      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br>어떤 게 가장 궁금하세요?</figcaption></figure>
     </div>
-    <div class="pillars" id="pillars" aria-live="polite"></div>
-    <p class="basis" id="basis"></p>
+    <div class="topics" id="topics" role="group" aria-label="궁금한 것 고르기">
+      <button type="button" class="topic" data-t="year" aria-pressed="false">신년운세 보기<small>2027 정미년 열두 달</small></button>
+      <button type="button" class="topic" data-t="jan" aria-pressed="false">1월 운세 보기<small>새해 첫 달 흐름</small></button>
+      <button type="button" class="topic" data-t="money" aria-pressed="false">재물운 보기<small>돈이 모이는 방식</small></button>
+      <button type="button" class="topic" data-t="love" aria-pressed="false">연애운 보기<small>나의 인연 흐름</small></button>
+      <button type="button" class="topic" data-t="job" aria-pressed="false">직업·이직 보기<small>맞는 일과 움직일 때</small></button>
+      <button type="button" class="topic" data-t="match" aria-pressed="false">궁합 보기<small>나와 잘 맞는 사람</small></button>
+    </div>
   </div>
 </header>
 
-<form class="band in" id="form" autocomplete="off">
+<form class="band step in" id="sb" autocomplete="off" hidden>
   <div class="wrap">
-    <p class="pick">어떤 리포트를 볼까요?</p>
-    <div class="worry" id="prods" role="group" aria-label="볼 리포트"></div>
-    <div class="worry" id="worry" role="group" aria-label="지금 가장 궁금한 것">
-      <button type="button" class="chip" data-w="month" aria-pressed="true">1월 흐름</button>
-      <button type="button" class="chip" data-w="love" aria-pressed="false">연애·관계</button>
-      <button type="button" class="chip" data-w="money" aria-pressed="false">돈·일</button>
-      <button type="button" class="chip" data-w="move" aria-pressed="false">이직·큰 결정</button>
-    </div>
-    <div class="cal">
-      <div class="seg" role="group" aria-label="생일 달력">
-        <button type="button" data-cal="solar" aria-pressed="true">양력</button>
-        <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
-      </div>
-      <label class="leap" id="leapbox" hidden><input type="checkbox" id="leap"> 윤달 <span id="leaphint"></span></label>
-    </div>
-    <div class="grid">
-      <label>태어난 해<input id="y" type="number" inputmode="numeric" min="1900" max="2059" value="1995"></label>
-      <label>월<input id="m" type="number" inputmode="numeric" min="1" max="12" value="3"></label>
-      <label>일<input id="d" type="number" inputmode="numeric" min="1" max="31" value="14"></label>
+    <h2 id="sbt">생일만 알려 주세요</h2>
+    <div class="bgrid">
+      <label class="full">생년월일<input id="bd8" inputmode="numeric" maxlength="10" placeholder="예: 19950314" aria-describedby="berr"></label>
       <label>태어난 시<select id="h"></select></label>
-      <label>분<input id="mi" type="number" inputmode="numeric" min="0" max="59" value="30"></label>
-      <label>성별<select id="g"><option value="f">여성</option><option value="m">남성</option></select></label>
-      <label class="wide">태어난 곳<select id="city"></select></label>
+      <label>성별<span class="seg" role="group" aria-label="성별"><button type="button" data-g="f" aria-pressed="true">여성</button><button type="button" data-g="m" aria-pressed="false">남성</button></span></label>
     </div>
-    <div class="opts">
-      <label><input type="checkbox" id="sc" checked> 태어난 곳 경도로 시간 보정 (서울은 약 32분 늦게)</label>
-      <label><input type="checkbox" id="yj"> 야자시 적용 (밤 11시~12시생)</label>
-    </div>
+    <details class="more">
+      <summary>정확도 높이기 (선택)</summary>
+      <div class="cal" style="margin-top:10px">
+        <div class="seg" id="calseg" role="group" aria-label="생일 달력">
+          <button type="button" data-cal="solar" aria-pressed="true">양력</button>
+          <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
+        </div>
+        <label class="leap" id="leapbox" hidden><input type="checkbox" id="leap"> 윤달 <span id="leaphint"></span></label>
+      </div>
+      <div class="grid">
+        <label>태어난 분<input id="mi" type="number" inputmode="numeric" min="0" max="59" placeholder="0"></label>
+        <label class="wide">태어난 곳<select id="city"></select></label>
+      </div>
+      <div class="opts">
+        <label><input type="checkbox" id="sc" checked> 태어난 곳 경도로 시간 보정</label>
+        <label><input type="checkbox" id="yj"> 야자시 적용 (밤 11시~12시생)</label>
+      </div>
+    </details>
+    <p class="err2" id="berr" role="alert"></p>
     <div class="go">
-      <button class="main" type="submit" id="go1">무료로 1월 흐름 보기</button>
-      <span class="note">지금은 예시 생일이 들어 있어요. 음력 생일은 '음력'을 누르고 그대로 넣으면 돼요. 여기까지는 아무것도 저장하지 않아요.</span>
+      <button class="main" type="submit">월하낭자와 이야기 시작</button>
+      <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 여기까지는 아무것도 저장하지 않아요.</span>
     </div>
   </div>
 </form>
 
-<section class="band step" id="s2" hidden>
+<section class="band step" id="sc2" hidden>
   <div class="wrap">
-    <div class="mg">2단계 문제 인식 · 모르고 있던 흐름을 보여 주기</div>
-    <h2 id="s2t"></h2>
-    <div class="two">
-      <div>
-        <p id="me" style="margin-top:0"></p>
-        <ul class="tidy" id="traits"></ul>
-        <p class="note" style="margin-top:14px">오행 분포 (원국 여덟 글자 기준)</p>
-        <div class="els" id="els"></div>
-        <p id="elnote" style="margin-bottom:0"></p>
-      </div>
-      <div class="key">
-        <span class="note" id="monthlab"></span>
-        <div class="big" id="kw"></div>
-        <p id="kwline" style="margin:0"></p>
-        <p id="tie" style="margin:10px 0 0"></p>
-      </div>
-    </div>
-    <div class="go"><button class="main" type="button" data-next="s3">내 상황에 맞춰 더 보기</button></div>
+    <h2 id="sct">월하낭자와 짧은 이야기</h2>
+    <div class="chat" id="log" aria-live="polite"></div>
+    <div class="choices" id="choices" role="group" aria-label="답 고르기"></div>
+    <form class="own" id="own" hidden><input id="ownt" maxlength="40" placeholder="직접 적기 (40자 이내)" aria-label="직접 적기"><button type="submit">보내기</button></form>
   </div>
 </section>
 
-<section class="band step" id="s3" hidden>
+<section class="band step" id="sr" hidden>
   <div class="wrap">
-    <div class="mg">3단계 문제 심화 · 질문으로 스스로 느끼게 하기</div>
-    <h2 id="s3t"></h2>
-    <div class="qs" id="qs"></div>
-    <div class="reflect" id="reflect" hidden></div>
-    <div class="go"><button class="main" type="button" data-next="s4" id="to4" disabled>다음</button></div>
+    <h2 id="srt">무료 맛보기</h2>
+    <div class="resbox"><div class="pillars" id="pillars"></div><p class="basis" id="basis"></p></div>
+    <ul class="flow" id="flow"></ul>
+    <p class="locked-cap" id="lockcap">아직 안 보여 드린 항목</p>
+    <ul class="locked" id="locked"></ul>
+    <div class="go"><button class="main" type="button" id="more">더 자세히 보기</button></div>
+    <p class="note">풀이는 참고용이며 결과를 단정하지 않아요.</p>
   </div>
 </section>
 
-<section class="band step" id="s4" hidden>
-  <div class="wrap">
-    <div class="mg">4단계 해결된 미래 · 알고 움직이는 모습을 그려 보기</div>
-    <h2 id="s4t">1월을 미리 알고 움직이면, 이런 것들이 달라져요</h2>
-    <div class="lock" id="lock"></div>
-    <p class="note" id="s4n"></p>
-    <div class="go"><button class="main" type="button" data-next="s5">혼자 보면 어려운 이유</button></div>
-  </div>
-</section>
-
-<section class="band step" id="s5" hidden>
-  <div class="wrap">
-    <div class="mg">5단계 현실적 어려움 · 왜 혼자서는 어려운지</div>
-    <h2>같은 생일인데 앱마다 사주가 다르게 나오는 이유</h2>
-    <div class="why">
-      <div><b id="w1t">절기는 날짜가 아니라 시각이에요</b><span id="w1"></span></div>
-      <div><b>그 시절 시계와 달력이 달랐어요</b>1954~1961년에는 한국 표준시가 30분 달랐고, 1948~1960년과 1987~1988년 여름에는 서머타임이 있었어요. 음력도 한국 음력과 중국 음력은 달의 시작일이 다른 해가 있어요. 이걸 놓치면 시주나 일주가 한 칸 밀릴 수 있어요.</div>
-      <div><b>글자는 맞아도 풀이가 어긋나요</b><span id="w3">AI가 쓴 풀이는 원국을 잘못 읽어도 그럴듯하게 써요. 사주콕콕 리포트는 명리심리상담사 1급이 원국과 풀이를 직접 확인한 뒤 보내 드려요.</span></div>
-    </div>
-    <div class="go"><button class="main" type="button" data-next="s6" id="to6">1월 운세 리포트 보기</button></div>
-  </div>
-</section>
-
-<section class="band step" id="s6" hidden>
+<section class="band step" id="sp" hidden>
   <div class="wrap offer">
     <div>
-      <div class="mg">6단계 해결책 · 지금 할 수 있는 한 가지</div>
-      <img class="prod" id="pimg" src="img/p-jan.jpg" width="600" height="849" alt="2027년 1월 운세 상품 이미지" loading="lazy">
-      <h2 id="pname">2027년 1월 운세</h2>
-      <p style="margin:0" id="pdesc"></p>
-      <div class="price"><span id="pprice">9,900원</span><small>PDF · 24시간 이내</small></div>
-      <ul class="inc" id="pinc"></ul>
-      <p class="promise">PDF 이메일 발송 · 24시간 안에 못 받으면 전액 환불</p>
+      <img class="prod" id="pimg" src="img/p-jan.jpg" width="600" height="849" alt="" loading="lazy">
     </div>
-    <div class="key">
-      <p style="margin-top:0" id="sum"></p>
-      <form class="apply" id="apply" novalidate>
-        <label>받는 분 이름 (결제할 때와 같은 이름)<input id="an" autocomplete="name" maxlength="30" required></label>
-        <label>리포트 받을 이메일<input id="ae" type="email" autocomplete="email" maxlength="80" required></label>
-        <fieldset class="pbox" id="pbox" hidden><legend>상대방 생일 (모르면 비워 두고 결제 후 카카오톡으로 알려 주셔도 돼요)</legend>
-          <div class="row"><label>달력<select id="bc"><option value="solar">양력</option><option value="lunar">음력</option><option value="leap">음력 윤달</option></select></label><label>태어난 해<input id="by" type="number" inputmode="numeric" min="1900" max="2059" placeholder="1994"></label><label>성별<select id="bg"><option value="m">남성</option><option value="f">여성</option></select></label></div>
-          <div class="row"><label>월<input id="bm" type="number" inputmode="numeric" min="1" max="12"></label><label>일<input id="bd" type="number" inputmode="numeric" min="1" max="31"></label><label>태어난 시<select id="bh"></select></label></div>
-          <label>부르는 이름 (선택)<input id="bn" maxlength="20" placeholder="예: 그 사람, 남자친구"></label>
-        </fieldset>
-        <label class="agree"><input type="checkbox" id="aa"> <span>리포트 제작을 위해 이름·이메일·생년월일시·성별·태어난 곳(2인 리포트는 상대방 생년월일시·성별 포함)을 받는 데 동의해요. 1년 뒤 지워요. <a href="privacy.html" target="_blank" rel="noopener">자세히</a></span></label>
-        <p class="err" id="aerr" role="alert"></p>
-        <button class="main" type="submit">신청하고 결제하기</button>
-      </form>
-      <div class="done" id="done" hidden>
-        <p style="margin:0 0 6px">신청이 접수됐어요. 신청 번호</p>
-        <p class="code" id="acode" style="margin:0 0 10px"></p>
-        <p id="anext" style="margin:0 0 10px"></p>
-        <div class="go" style="margin-top:0">
-          <a class="main" id="paycard" href="#" target="_blank" rel="noopener">카드로 결제하기</a>
-          <a class="ghost" id="kakao" href="#" target="_blank" rel="noopener">카카오톡으로 문의</a>
-        </div>
+    <div>
+      <h2 id="pname"></h2>
+      <div class="price"><span id="pprice"></span><small>PDF · 24시간 이내</small></div>
+      <ul class="tidy" id="pinc"></ul>
+      <p class="promise" id="pby"></p>
+      <div class="go pay">
+        <a class="main" id="paybtn" href="#" target="_blank" rel="noopener">결제 페이지로 이동해요 →</a>
+        <small>사주콕콕 스토어(식스샵) 결제 페이지가 새 창으로 열려요.</small>
       </div>
-      <p class="note">결제는 사주콕콕 스토어(데오웍스)에서 진행돼요. 결제 확인 후 24시간 안에 PDF를 보내 드려요. 풀이는 참고용이며 결과를 단정하지 않아요.</p>
+      <p class="copied" id="copied" hidden></p>
+      <p class="alt" id="palt" hidden></p>
+      <p class="note">결제 후 <a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>로 생일 정보를 보내 주시면 리포트를 만들어 드려요. 결제 확인 후 24시간 안에 PDF를 이메일로 보내 드리고, 못 받으시면 전액 환불해 드려요.</p>
     </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
-    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
-    <label id="opsbox" hidden style="display:flex;gap:6px;align-items:center"><input type="checkbox" id="ops" style="width:18px;height:18px"> 운영자용 6단계 표시</label>
+    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · 맛보기 대화는 AI(Claude)가 사주 계산값으로 써요 · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
   </div>
 </footer>
 
@@ -676,35 +665,27 @@ function teaser(key, res, gender, JAN) {
 
 {
 const $ = (id) => document.getElementById(id);
-// ── 운영 설정 ── 신청서 받는 주소(구글 Apps Script 웹앱). 비어 있으면 카카오톡으로 신청 내용을 보내도록 안내해요.
+// ── 운영 설정 ── AI_URL: 맛보기 대화 서버 주소(Cloudflare Workers). 비어 있으면 정해진 문장으로 대화해요.
 const CONFIG = {
-  INTAKE_URL: "",
+  AI_URL: "",
   KAKAO_URL: "https://pf.kakao.com/_JxjxkzX/chat",
 };
 const QS = new URLSearchParams(location.search);
-let prod = PRODUCT_KEYS.includes(QS.get("p")) ? QS.get("p") : PRODUCT_KEYS.includes(sessionStorage.getItem("p")) ? sessionStorage.getItem("p") : "jan";
-sessionStorage.setItem("p", prod);
+// 로컬 시험용: localhost에서만 ?ai=주소 로 서버를 바꿔 볼 수 있어요.
+if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && QS.get("ai")) CONFIG.AI_URL = QS.get("ai");
 const UTM = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "s"].map((k) => [k, QS.get(k) || sessionStorage.getItem(k) || ""]));
 for (const [k, v] of Object.entries(UTM)) if (v) sessionStorage.setItem(k, v);
-const EL_COL = ["var(--e0)", "var(--e1)", "var(--e2)", "var(--e3)", "var(--e4)"];
-const HOURS = [["", "모름"], ...Array.from({ length: 24 }, (_, h) => [String(h), `${h < 12 ? "오전" : "오후"} ${h % 12 === 0 ? 12 : h % 12}시`])];
-$("bh").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-$("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}"${v === "14" ? " selected" : ""}>${t}</option>`).join("");
-$("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
 
-const DAY = [
-  ["큰 나무", ["곧게 뻗으려는 힘이 강한 편이에요.", "시작하고 밀어붙이는 데 강하지만, 굽혀야 할 때가 어려울 수 있어요.", "맡은 일은 끝까지 책임지려는 쪽이에요."]],
-  ["풀과 덩굴", ["막히면 돌아서라도 길을 찾는 유연함이 있어요.", "사람 사이 분위기를 빨리 읽는 편이에요.", "겉보다 속으로 버티는 힘이 큰 편이에요."]],
-  ["한낮의 해", ["밝고 드러나는 기운이에요.", "표현이 시원해서 사람이 모이는 편이에요.", "지치면 한 번에 꺼질 수 있어 쉬는 때를 챙겨야 해요."]],
-  ["촛불", ["따뜻하고 섬세한 집중력이 있어요.", "한 사람에게 깊게 마음을 쓰는 편이에요.", "예민함이 장점이자 피로의 원인이 될 수 있어요."]],
-  ["큰 산", ["믿음직하고 묵직한 편이에요.", "쉽게 흔들리지 않지만, 변화에는 시간이 걸릴 수 있어요.", "사람들이 기대는 자리에 서게 되는 경우가 많아요."]],
-  ["논밭의 흙", ["가꾸고 돌보는 힘이 있어요.", "실속을 챙기고 꼼꼼한 편이에요.", "남의 짐까지 떠안기 쉬워요."]],
-  ["바위와 쇠", ["결단이 빠르고 원칙이 분명한 편이에요.", "정리하고 끊어 내는 힘이 있어요.", "말이 의도보다 날카롭게 들릴 때가 있어요."]],
-  ["보석", ["감각이 섬세하고 기준이 높은 편이에요.", "다듬어질수록 빛나는 타입이에요.", "서운한 일을 오래 기억할 수 있어요."]],
-  ["큰 물", ["넓게 보고 흐름을 타는 편이에요.", "생각과 움직임이 많아요.", "방향을 정하지 않으면 힘이 흩어지기 쉬워요."]],
-  ["비와 이슬", ["조용히 스며드는 지혜가 있어요.", "관찰력과 직감이 좋은 편이에요.", "걱정이 많아질 때가 있어요."]],
-];
-// 1월(辛丑월) 천간 辛이 일간에게 무엇인지 → 키워드
+const TOPIC = {
+  year: { label: "신년운세", p: "year", alt: null },
+  jan: { label: "1월 운세", p: "jan", alt: null },
+  money: { label: "재물운", p: "money", alt: null },
+  love: { label: "연애운", p: "love", alt: ["reunion", "재회가 고민이라면"] },
+  job: { label: "직업·이직", p: "job", alt: ["biz", "사업이 고민이라면"] },
+  match: { label: "궁합", p: "match", alt: null },
+};
+const FROM_P = { year: "year", jan: "jan", money: "money", love: "love", reunion: "love", job: "job", biz: "job", match: "match" };
+const DAY = ["큰 나무", "풀과 덩굴", "한낮의 해", "촛불", "큰 산", "논밭의 흙", "바위와 쇠", "보석", "큰 물", "비와 이슬"];
 const JAN = {
   비견: ["나와 닮은 사람이 늘어나는 달", "경쟁과 협력이 함께 와요. 혼자 다 하려다 몫을 놓칠 수도 있어요.", "함께할 사람과 역할을 먼저 나누기"],
   겁재: ["돈과 사람이 함께 움직이는 달", "지출·보증·동업 이야기가 나오기 쉬워요. 새는 돈이 생길 수도 있어요.", "큰 지출은 하루 미루고 결정하기"],
@@ -717,195 +698,217 @@ const JAN = {
   편인: ["생각이 많아지고 배움이 들어오는 달", "직감은 좋지만, 결정을 미루다 때를 놓칠 수도 있어요.", "미뤄 둔 결정 하나에 날짜 붙이기"],
   정인: ["도움과 문서가 들어오는 달", "계약·서류·윗사람의 도움이 들어오기 쉬워요. 기대기만 하면 늦어질 수도 있어요.", "서류는 그날 바로 확인하고 답하기"],
 };
-const STRONG = ["시작하고 뻗어 나가는 힘", "드러내고 표현하는 힘", "버티고 중심을 잡는 힘", "정리하고 결단하는 힘", "생각하고 흘려보내는 힘"];
-const WORRY = {
-  month: {
-    t: "1월, 무엇부터 챙기면 좋을지",
-    q: ["요즘 해야 할 일이 한꺼번에 몰려 있나요?", "새해 계획을 세웠지만 아직 시작을 못 했나요?"],
-    fut: [["이달의 총운", "몇째 주에 밀고 언제 쉬어야 하는지"], ["이달의 이동수", "약속·결정을 피하면 좋은 날"], ["이달의 개운법", "총운에 맞춘 1월의 행동 하나"]],
-  },
-  love: {
-    t: "1월, 관계에서 놓치기 쉬운 것",
-    q: ["요즘 가까운 사람과 말이 자주 엇갈리나요?", "먼저 연락할지 기다릴지 고민되는 사람이 있나요?"],
-    fut: [["이달의 연애운", "마음이 잘 전해지는 주와 부딪히기 쉬운 지점"], ["이달의 총운", "1월을 주 단위로 본 흐름"], ["이달의 개운법", "관계를 위해 1월에 해 볼 행동 하나"]],
-  },
-  money: {
-    t: "1월, 돈과 일에서 놓치기 쉬운 것",
-    q: ["들어오는 돈보다 나가는 돈이 신경 쓰이나요?", "일을 더 벌릴지 줄일지 고민 중인가요?"],
-    fut: [["이달의 재물운", "들어오기 쉬운 주와 새기 쉬운 주"], ["이달의 총운", "일을 벌릴 때와 정리할 때"], ["이달의 개운법", "돈을 위해 1월에 바로 할 행동 하나"]],
-  },
-  move: {
-    t: "1월, 큰 결정을 앞두고 놓치기 쉬운 것",
-    q: ["지금 자리를 옮길지 고민하고 있나요?", "결정을 내려야 하는데 확신이 서지 않나요?"],
-    fut: [["이달의 이동수", "움직이기 좋은 주와 버티는 게 나은 때"], ["이달의 총운", "결정을 미루면 좋은 시기"], ["이달의 개운법", "결정 전에 해 볼 행동 하나"]],
-  },
+// AI 서버가 없을 때 쓰는 질문 (정해진 문장)
+const FQ = {
+  year: PRODUCTS.year.q, jan: ["요즘 해야 할 일이 한꺼번에 몰려 있나요?", "새해 계획을 세웠지만 아직 시작을 못 했나요?"],
+  money: PRODUCTS.money.q, love: PRODUCTS.love.q, job: PRODUCTS.job.q, match: PRODUCTS.match.q,
 };
+const FA = ["그래요", "아니에요", "잘 모르겠어요"];
+const EL_COL = ["var(--e0)", "var(--e1)", "var(--e2)", "var(--e3)", "var(--e4)"];
+const HOURS = [["", "모름"], ...Array.from({ length: 24 }, (_, h) => [String(h), `${h < 12 ? "오전" : "오후"} ${h % 12 === 0 ? 12 : h % 12}시`])];
+$("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
+$("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
+$("kakao").href = CONFIG.KAKAO_URL;
 
-let worry = ["month", "love", "money", "move"].includes(QS.get("w")) ? QS.get("w") : "month", res = null, answers = [], cal = "solar";
-document.querySelectorAll("#worry .chip").forEach((c) => c.setAttribute("aria-pressed", String(c.dataset.w === worry)));
-const state = () => ({ lunar: cal === "lunar", leap: cal === "lunar" && $("leap").checked, year: +$("y").value, month: +$("m").value, day: +$("d").value, hour: $("h").value === "" ? null : +$("h").value, minute: +$("mi").value || 0, city: CITIES[$("city").value] ? $("city").value : "서울", solarCorrection: $("sc").checked, yajasi: $("yj").checked });
-const valid = (s) => s.lunar ? (s.year >= 1900 && s.year <= 2050 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= 30) : (s.year >= 1900 && s.year <= 2059 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= new Date(Date.UTC(s.year, s.month, 0)).getUTCDate());
+let topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+function show(id, scroll = true) { const el = $(id); el.hidden = false; if (scroll) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
+const hideFrom = (ids) => ids.forEach((x) => ($(x).hidden = true));
+
+// ── 1. 고민 버튼 ──
+function pickTopic(t, scroll = true) {
+  topic = t;
+  document.querySelectorAll(".topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  $("sbt").textContent = `${TOPIC[t].label}, 생일만 알려 주세요`;
+  document.title = `사주콕콕 · ${TOPIC[t].label}`;
+  hideFrom(["sc2", "sr", "sp"]);
+  show("sb", scroll);
+  if (scroll) setTimeout(() => $("bd8").focus({ preventScroll: true }), reduce ? 0 : 400);
+}
+$("topics").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) pickTopic(b.dataset.t); });
+
+// ── 2. 생일 3칸 ──
+document.querySelector(".bgrid .seg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; gender = b.dataset.g;
+  b.parentElement.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+});
+$("calseg").addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return; cal = b.dataset.cal;
+  b.parentElement.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
+  syncLeap();
+});
+function parseDate() {
+  const d = $("bd8").value.replace(/\D/g, "");
+  if (d.length !== 8) return null;
+  return { year: +d.slice(0, 4), month: +d.slice(4, 6), day: +d.slice(6, 8) };
+}
 function syncLeap() {
-  const box = $("leapbox"), y = +$("y").value, m = +$("m").value;
-  box.hidden = cal !== "lunar";
-  const lm = y >= 1900 && y <= 2050 ? lunarLeapMonth(y) : 0;
-  const ok = lm && lm === m;
+  const box = $("leapbox"), p = parseDate(); box.hidden = cal !== "lunar";
+  const lm = p && p.year >= 1900 && p.year <= 2050 ? lunarLeapMonth(p.year) : 0, ok = lm && p && lm === p.month;
   $("leap").disabled = !ok; if (!ok) $("leap").checked = false;
-  $("leaphint").textContent = lm ? `(${y}년은 윤${lm}월이 있어요)` : y >= 1900 && y <= 2050 ? `(${y}년은 윤달이 없어요)` : "";
+  $("leaphint").textContent = p && lm ? `(${p.year}년은 윤${lm}월이 있어요)` : "";
+}
+$("bd8").addEventListener("input", syncLeap);
+function state() {
+  const p = parseDate(); if (!p) return null;
+  return { lunar: cal === "lunar", leap: cal === "lunar" && $("leap").checked, ...p, hour: $("h").value === "" ? null : +$("h").value, minute: +$("mi").value || 0, city: CITIES[$("city").value] ? $("city").value : "서울", solarCorrection: $("sc").checked, yajasi: $("yj").checked };
+}
+const valid = (s) => s && (s.lunar ? (s.year >= 1900 && s.year <= 2050 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= 30) : (s.year >= 1900 && s.year <= 2059 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= new Date(Date.UTC(s.year, s.month, 0)).getUTCDate()));
+$("sb").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const s = state();
+  if (!valid(s)) { $("berr").textContent = "생년월일 8자리를 확인해 주세요 (예: 19950314)."; $("bd8").focus(); return; }
+  try { res = computeSaju(s); } catch (err) { $("berr").textContent = err.message; return; }
+  $("berr").textContent = "";
+  T = teaser(TOPIC[topic].p, res, gender, JAN);
+  startChat();
+});
+
+// ── 사주 계산값 (AI에게 보내는 것: 생년월일은 보내지 않고 계산 결과만) ──
+function sajuFacts() {
+  const ds = res.dayStem, s = state();
+  const P = ["hour", "day", "month", "year"].map((k) => { const p = pillarText(res.pillars[k]); return p ? `${p.hanja}(${STEMS_KO[p.stem]}${BRANCHES_KO[p.branch]})` : "시간 모름"; });
+  const c = groupCounts(res);
+  const y = tenGod(ds, 3), j = tenGod(ds, 7);
+  const f = {
+    "일간(나)": `${STEMS_KO[ds]}${EL_KO[STEM_EL[ds]]}(${STEMS[ds]}) · ${DAY[ds]}에 비유`,
+    "원국 시·일·월·연주": P.join(" / "),
+    "오행 개수": res.elements.map((n, i) => `${EL_KO[i]} ${n}`).join(" · "),
+    "십신 묶음": Object.entries(c).map(([k, v]) => `${k} ${v}`).join(" · "),
+    "성별": gender === "f" ? "여성" : "남성",
+    "2027 정미년 천간 丁이 나에게": y,
+    "2027년 1월(신축월) 천간 辛이 나에게": j,
+    "주제 계산값": T.lab,
+    "주제 키워드": T.kw,
+    "주제 풀이 한 줄": T.line,
+    "해 볼 한 가지 예시": T.todo,
+  };
+  if (T.extra) f["덧붙임"] = T.extra;
+  if (s.hour === null) f["주의"] = "태어난 시를 몰라 시주 없이 여섯 글자로 봄";
+  if (topic === "match") f["주의 "] = "상대방 생일은 아직 없음. 내 원국만으로 맞는 기운을 짚을 것";
+  return f;
 }
 
-function tile(ch, el, ko, stamp) { return `<div class="ch${stamp ? " stamp" : ""}" style="background:${EL_COL[el]}">${ch}<small>${ko}·${EL_KO[el]}</small></div>`; }
-function render(stamp) {
-  syncLeap();
-  const s = state();
-  const blank = (msg) => { res = null; $("basis").textContent = msg; $("pillars").innerHTML = ["시주", "일주 · 나", "월주", "연주"].map((l) => `<div class="pil"><div class="lab">${l}</div><div class="ch none">?</div><div class="ch none">?</div></div>`).join(""); };
-  if (!valid(s)) return blank(s.lunar ? "날짜를 확인해 주세요 (음력 1900~2050년)." : "날짜를 확인해 주세요 (양력 1900~2059년).");
-  try { res = computeSaju(s); } catch (e) { return blank(e.message); }
-  const order = [["hour", "시주"], ["day", "일주 · 나"], ["month", "월주"], ["year", "연주"]];
-  $("pillars").innerHTML = order.map(([k, lab]) => {
+// ── 3. 대화 ──
+const GUIDE = "img/guide.webp";
+function addMsg(html, me = false) {
+  const d = document.createElement("div"); d.className = "msg" + (me ? " me" : "");
+  d.innerHTML = me ? `<p>${html}</p>` : `<img src="${GUIDE}" alt="" width="40" height="40"><p>${html}</p>`;
+  $("log").append(d); return d;
+}
+function startChat() {
+  turns = []; $("log").innerHTML = ""; $("choices").innerHTML = ""; $("own").hidden = true;
+  hideFrom(["sr", "sp"]);
+  $("sct").textContent = `월하낭자와 ${TOPIC[topic].label} 이야기`;
+  show("sc2");
+  next();
+}
+async function ask() {
+  if (aiOn) {
+    try {
+      const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
+      const r = await fetch(CONFIG.AI_URL.replace(/\/$/, "") + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic, saju: sajuFacts(), turns }), signal: ctl.signal });
+      clearTimeout(tm);
+      if (r.ok) return { ...(await r.json()), ai: true };
+      const j = await r.json().catch(() => ({}));
+      if (j.error === "daily_limit" || j.error === "monthly_limit" || j.error === "no_key") aiOn = false; // 오늘은 정해진 문장으로
+    } catch { /* 시간 초과·연결 실패 → 정해진 문장 */ }
+  }
+  return fallback();
+}
+function fallback() {
+  const st = turns.length, q = FQ[topic];
+  if (st === 0) return { say: `${T.lab}. 이 주제에서 내 키워드는 '${T.kw}'${ieyo(T.kw).slice(T.kw.length)}.`, question: q[0], choices: FA };
+  if (st === 1) {
+    const a = turns[0].a;
+    return { say: a === FA[0] ? `지금 느끼는 그 마음이 원국의 흐름('${T.kw}')과 겹쳐 있어요.` : a === FA[1] ? `지금은 잔잔해 보여도 원국의 흐름은 '${T.kw}' 쪽이에요.` : `괜찮아요. 원국의 흐름('${T.kw}')을 보면 곧 또렷해질 수 있어요.`, question: q[1], choices: FA };
+  }
+  return { say: "여기까지가 무료로 짚어 드릴 수 있는 흐름이에요.", lines: [`${ieyo(T.kw)}.`, T.line, ...(T.extra ? [T.extra] : []), `해 볼 한 가지: ${T.todo}`].slice(0, 4) };
+}
+async function next() {
+  if (busy) return; busy = true;
+  $("choices").innerHTML = ""; $("own").hidden = true;
+  const wait = addMsg(`<span class="dots" aria-label="쓰는 중"><i></i><i></i><i></i></span>`);
+  const minWait = new Promise((r) => setTimeout(r, reduce ? 0 : 700));
+  const [o] = await Promise.all([ask(), minWait]);
+  wait.remove(); busy = false;
+  if (o.crisis) { addMsg(esc(o.say)); return; }
+  if (turns.length < 2) {
+    pending = o.question;
+    addMsg(`${esc(o.say)}<span class="q">${esc(o.question)}</span>`);
+    $("choices").innerHTML = o.choices.map((c) => `<button type="button" class="chip" aria-pressed="false">${esc(c)}</button>`).join("");
+    if (o.ai) $("own").hidden = false;
+  } else {
+    addMsg(esc(o.say));
+    showResult(o.lines);
+  }
+}
+function answer(a) {
+  a = a.trim().slice(0, 40); if (!a || busy) return;
+  addMsg(esc(a), true);
+  turns.push({ q: pending, a });
+  $("ownt").value = "";
+  next();
+}
+$("choices").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) answer(b.textContent); });
+$("own").addEventListener("submit", (e) => { e.preventDefault(); answer($("ownt").value); });
+
+// ── 4. 무료 맛보기 ──
+function tile(ch, el, ko) { return `<div class="ch" style="background:${EL_COL[el]}">${ch}<small>${ko}·${EL_KO[el]}</small></div>`; }
+function showResult(lines) {
+  const s = state(), m = res.meta, P = PRODUCTS[TOPIC[topic].p];
+  $("srt").textContent = `${TOPIC[topic].label} 무료 맛보기`;
+  $("pillars").innerHTML = [["hour", "시주"], ["day", "일주 · 나"], ["month", "월주"], ["year", "연주"]].map(([k, lab]) => {
     const p = pillarText(res.pillars[k]);
     if (!p) return `<div class="pil"><div class="lab">${lab}</div><div class="ch none">시간 모름</div><div class="ch none">-</div></div>`;
-    return `<div class="pil${k === "day" ? " day" : ""}"><div class="lab">${lab}</div>${tile(p.hanja[0], STEM_EL[p.stem], STEMS_KO[p.stem], stamp)}${tile(p.hanja[1], BRANCH_EL[p.branch], BRANCHES_KO[p.branch], stamp)}</div>`;
+    return `<div class="pil${k === "day" ? " day" : ""}"><div class="lab">${lab}</div>${tile(p.hanja[0], STEM_EL[p.stem], STEMS_KO[p.stem])}${tile(p.hanja[1], BRANCH_EL[p.branch], BRANCHES_KO[p.branch])}</div>`;
   }).join("");
-  const m = res.meta;
-  const off = m.utcOffsetHours === 9 ? "" : ` · 당시 한국 시계 UTC+${m.utcOffsetHours}${m.utcOffsetHours === 10 || m.utcOffsetHours === 9.5 ? "(서머타임)" : ""}`;
   const sd = m.solarDate ? `음력 ${s.year}.${s.leap ? "윤" : ""}${s.month}.${s.day} = 양력 ${m.solarDate.year}.${m.solarDate.month}.${m.solarDate.day} · ` : "";
-  $("basis").textContent = sd + (s.hour === null ? `태어난 시간을 모르면 시주 없이 여섯 글자로 봐요${off}` : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime} 기준` : `시계 시각 ${m.localSolarTime} 기준`}${off}`);
+  $("basis").textContent = sd + (s.hour === null ? "태어난 시를 몰라 시주 없이 여섯 글자로 봤어요" : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime}` : `시계 시각 ${m.localSolarTime}`} 기준`) + ` · ${T.lab}`;
+  $("flow").innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join("");
+  const fut = (P.fut || [["이달의 총운", ""], ["이달의 재물운", ""], ["이달의 이동수", ""], ["이달의 개운법", ""]]).map((x) => x[0]);
+  $("locked").innerHTML = fut.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("");
+  show("sr");
 }
 
-function show(id) { const el = $(id); el.hidden = false; el.scrollIntoView({ behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth", block: "start" }); }
-
-function fillResult() {
-  const ds = res.dayStem, [img, traits] = DAY[ds];
-  $("s2t").textContent = `당신은 「${img}」 같은 ${STEMS_KO[ds]}${EL_KO[STEM_EL[ds]]} 일간이에요`;
-  $("me").textContent = `태어난 날의 천간이 나를 나타내요. ${STEMS_KO[ds]}${EL_KO[STEM_EL[ds]]}(${["甲","乙","丙","丁","戊","己","庚","辛","壬","癸"][ds]})은 ${img}에 비유해요.`;
-  $("traits").innerHTML = traits.map((t) => `<li>${t}</li>`).join("");
-  const total = res.elements.reduce((a, b) => a + b, 0);
-  $("els").innerHTML = res.elements.map((n, i) => `<div class="el"><span>${EL_KO[i]} ${EL_HANJA[i]}</span><span class="bar"><i style="width:${(n / total) * 100}%;background:${EL_COL[i]}"></i></span><b>${n}</b></div>`).join("");
-  const max = Math.max(...res.elements), tops = res.elements.map((n, i) => (n === max ? i : -1)).filter((i) => i >= 0), missing = res.elements.map((n, i) => (n === 0 ? i : -1)).filter((i) => i >= 0);
-  $("elnote").textContent = `${tops.map((i) => `${EL_KO[i]}(${EL_HANJA[i]})`).join("·")} 기운이 가장 많아 ${tops.map((i) => STRONG[i]).join("과 ")}이 두드러지는 편이에요.` +(missing.length ? ` ${missing.map((i) => EL_KO[i]).join("·")} 기운은 원국에 없어서, 그 기운이 들어오는 달에 변화를 크게 느낄 수 있어요.` : " 다섯 기운이 모두 있어 고른 편이에요.");
-  const P = PRODUCTS[prod], T = teaser(prod, res, $("g").value, JAN);
-  T.kw = T.kw; lastT = T;
-  $("monthlab").textContent = T.lab;
-  $("kw").textContent = T.kw;
-  $("kwline").textContent = T.line;
-  $("tie").innerHTML = (T.extra ? T.extra + "<br>" : "") + `<b>${prod === "jan" ? "1월에" : "지금"} 해 볼 한 가지:</b> ${T.todo}`;
-  const W = prod === "jan" ? WORRY[worry] : P;
-  $("s3t").textContent = W.t;
-  answers = [null, null];
-  $("qs").innerHTML = W.q.map((q, i) => `<div class="q"><p>${q}</p><div class="ans">${["그래요", "아니에요", "잘 모르겠어요"].map((a, j) => `<button type="button" class="chip" aria-pressed="false" data-q="${i}" data-a="${j}">${a}</button>`).join("")}</div></div>`).join("");
-  $("reflect").hidden = true; $("to4").disabled = true;
-  const fut = prod === "jan" ? W.fut : P.fut;
-  $("lock").innerHTML = fut.map(([b, t]) => `<div><b>${b}</b><span class="note">${t}</span><p class="blur">${T.kw} · ${P.blur}</p></div>`).join("");
-  $("w1").textContent = P.w1;
-  $("sum").textContent = prod === "jan"
-    ? `「${img}」 ${STEMS_KO[ds]}${EL_KO[STEM_EL[ds]]} 일간에게 1월은 '${T.kw}'이에요. 리포트에서는 이 흐름이 몇째 주에 강해지는지, ${({ month: "무엇부터 챙길지", love: "관계에서 언제 말을 꺼낼지", money: "돈이 언제 들어오고 새는지", move: "언제 움직일지" })[worry]}까지 짚어 드려요.`
-    : `「${img}」 ${STEMS_KO[ds]}${EL_KO[STEM_EL[ds]]} 일간의 ${P.chip} 키워드는 '${T.kw}'${ieyo(T.kw).slice(T.kw.length)}. 리포트에서는 ${P.focus}까지 짚어 드려요.`;
-}
-
-let lastT = null;
-function reflect() {
-  const yes = answers.filter((a) => a === 0).length, kw = lastT.kw, line = lastT.line;
-  const txt = prod === "jan"
-    ? (yes === 2 ? `지금 느끼는 그 부담이 1월 흐름('${kw}')과 겹쳐 있어요. 이런 달에는 어디에 힘을 줄지 순서를 정하지 않으면 중요한 걸 놓칠 수도 있어요.`
-      : yes === 1 ? `한쪽은 이미 시작됐고 한쪽은 아직이에요. 1월은 '${kw}'이라, 아직 아닌 쪽이 1월 중순 이후 커질 수도 있어요.`
-      : `지금은 잔잔해 보여도 1월은 '${kw}'이에요. ${line}`)
-    : (yes === 2 ? `지금 느끼는 고민이 원국의 흐름('${kw}')과 겹쳐 있어요. 이럴 때는 어디에 힘을 줄지 순서를 정하지 않으면 중요한 때를 놓칠 수도 있어요.`
-      : yes === 1 ? `한쪽은 이미 시작됐고 한쪽은 아직이에요. 원국의 흐름('${kw}')을 보면, 아직 아닌 쪽도 생각보다 빨리 다가올 수 있어요.`
-      : `지금은 잔잔해 보여도 원국의 흐름은 '${kw}' 쪽이에요. ${line}`);
-  $("reflect").textContent = txt; $("reflect").hidden = false; $("to4").disabled = false;
-}
-
-function setProduct(k, scroll) {
-  prod = k; sessionStorage.setItem("p", k);
-  const P = PRODUCTS[k], u = new URL(location.href); u.searchParams.set("p", k); history.replaceState(null, "", u);
-  document.title = `사주콕콕 · ${P.name}`;
-  $("prods").innerHTML = PRODUCT_KEYS.map((x) => `<button type="button" class="chip" data-p="${x}" aria-pressed="${x === k}">${PRODUCTS[x].chip}</button>`).join("");
-  $("worry").hidden = k !== "jan";
-  $("h1").textContent = P.h1; $("lede").textContent = P.lede; $("gcap").textContent = P.cap; $("go1").textContent = P.go;
-  $("s4t").textContent = P.s4; $("s4n").textContent = `흐린 부분은 ${P.name} 리포트에 담기는 내용이에요. 리포트 목차: ${P.toc.join(" · ")}`;
-  $("w1t").textContent = P.w1t; $("w3").textContent = P.w3;
-  $("to6").textContent = `${P.name} 리포트 보기`;
-  $("pimg").src = P.img; $("pimg").alt = `${P.name} 상품 이미지`; $("pname").textContent = P.name; $("pdesc").textContent = P.desc;
-  $("pprice").textContent = `${P.price.toLocaleString("ko-KR")}원`; $("pinc").innerHTML = P.toc.map((t) => `<li>${t}</li>`).join("");
-  $("pbox").hidden = !P.pair;
-  $("paycard").href = P.url; $("paycard").textContent = `카드로 ${P.price.toLocaleString("ko-KR")}원 결제하기`;
-  if (res && !$("s2").hidden) fillResult();
-}
-$("prods").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) setProduct(b.dataset.p); });
-document.querySelector("#worry").addEventListener("click", (e) => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  worry = b.dataset.w;
-  document.querySelectorAll("#worry .chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-  if (!$("s2").hidden) fillResult();
+// ── 5. 더 자세히 보기 → 처음으로 가격 ──
+$("more").addEventListener("click", () => {
+  const t = TOPIC[topic], P = PRODUCTS[t.p];
+  $("pimg").src = P.img; $("pimg").alt = `${P.name} 상품 이미지`;
+  $("pname").textContent = P.name;
+  $("pprice").textContent = `${P.price.toLocaleString("ko-KR")}원`;
+  $("pinc").innerHTML = P.toc.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join("") + (P.toc.length > 3 ? `<li>그 밖에 ${P.toc.length - 3}개 항목</li>` : "");
+  $("pby").textContent = topic === "year" ? "신년운세는 명리심리상담사 1급이 직접 풀이해 드려요." : "명리심리상담사 1급이 원국과 풀이를 직접 확인한 뒤 보내 드려요.";
+  $("paybtn").href = P.url;
+  if (t.alt) { const A = PRODUCTS[t.alt[0]]; $("palt").innerHTML = `${t.alt[1]} → <a href="${A.url}" target="_blank" rel="noopener" data-alt="${t.alt[0]}">${esc(A.name)} ${A.price.toLocaleString("ko-KR")}원 (결제 페이지로 이동해요)</a>`; $("palt").hidden = false; }
+  else $("palt").hidden = true;
+  $("copied").hidden = true;
+  show("sp");
 });
-$("qs").addEventListener("click", (e) => {
-  const b = e.target.closest(".chip"); if (!b) return;
-  const q = +b.dataset.q; answers[q] = +b.dataset.a;
-  b.parentElement.querySelectorAll(".chip").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-  if (answers.every((a) => a !== null)) reflect();
-});
-document.querySelector(".seg").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return;
-  cal = b.dataset.cal;
-  document.querySelectorAll(".seg button").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-  render(true); if (!$("s2").hidden && res) fillResult(); if (!res) ["s2", "s3", "s4", "s5", "s6"].forEach((x) => ($(x).hidden = true));
-});
-for (const id of ["y", "m", "d", "h", "mi", "city", "sc", "yj", "leap"]) $(id).addEventListener("input", () => { render(false); if (!$("s2").hidden && res) fillResult(); if (!res) ["s2", "s3", "s4", "s5", "s6"].forEach((s) => ($(s).hidden = true)); });
-$("form").addEventListener("submit", (e) => { e.preventDefault(); render(true); if (!res) return; fillResult(); ["s3", "s4", "s5", "s6"].forEach((s) => ($(s).hidden = true)); show("s2"); });
-document.querySelectorAll("[data-next]").forEach((b) => b.addEventListener("click", () => show(b.dataset.next)));
-$("ops").addEventListener("change", (e) => document.body.classList.toggle("ops", e.target.checked));
-if (QS.get("ops") === "1") { $("opsbox").hidden = false; $("ops").checked = true; document.body.classList.add("ops"); }
 
-// ── 6단계 신청서 ──
-const WORRY_KO = { month: "1월 흐름", love: "연애·관계", money: "돈·일", move: "이직·큰 결정" };
+// 결제 버튼을 누르면 생일 정보를 복사해 두어, 결제 후 카카오톡에 붙여 넣을 수 있게 해요.
 function appId() {
   const d = new Date(), p = (n) => String(n).padStart(2, "0"), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
   let r = ""; const a = new Uint32Array(4); crypto.getRandomValues(a); for (const x of a) r += abc[x % abc.length];
   return `SK-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${r}`;
 }
-function application(id) {
-  const s = state(), m = res.meta, P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--");
-  const birth = { calendar: s.lunar ? "lunar" : "solar", leap: s.leap, year: s.year, month: s.month, day: s.day, hour: s.hour, minute: s.minute, city: s.city, solarCorrection: s.solarCorrection, yajasi: s.yajasi };
-  const PR = PRODUCTS[prod];
-  let partner = null;
-  if (PR.pair && +$("by").value && +$("bm").value && +$("bd").value) {
-    const b = { lunar: $("bc").value !== "solar", leap: $("bc").value === "leap", year: +$("by").value, month: +$("bm").value, day: +$("bd").value, hour: $("bh").value === "" ? null : +$("bh").value, minute: 0, city: "서울", solarCorrection: true, yajasi: false };
-    let pp = "--"; try { const r = computeSaju(b); pp = ["hour", "day", "month", "year"].map((k) => pillarText(r.pillars[k])?.hanja || "--").join(" "); } catch {}
-    partner = { calendar: b.leap ? "leap" : b.lunar ? "lunar" : "solar", year: b.year, month: b.month, day: b.day, hour: b.hour, gender: $("bg").value, label: $("bn").value.trim(), pillars: pp };
-  }
-  const data = { id, product: prod, productName: PR.name, price: PR.price, partner, name: $("an").value.trim(), email: $("ae").value.trim(), gender: $("g").value, worry, answers, birth, pillars: P.join(" "), solarDate: m.solarDate || null, utm: UTM, page: location.href.split("#")[0], at: new Date().toISOString() };
+function applicationText(key) {
+  const s = state(), PR = PRODUCTS[key], P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--").join(" ");
   const bd = `${s.lunar ? "음력" : "양력"} ${s.year}-${s.leap ? "윤" : ""}${s.month}-${s.day} ${s.hour === null ? "시간 모름" : `${s.hour}:${String(s.minute).padStart(2, "0")}`}`;
-  const text = [`[사주콕콕 신청] ${id}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `이름: ${data.name}`, `이메일: ${data.email}`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${data.gender === "f" ? "여성" : "남성"}`, `고민: ${prod === "jan" ? WORRY_KO[worry] : PR.chip}`, `원국(시일월연): ${data.pillars}`, ...(PR.pair ? [partner ? `상대방: ${partner.label || "상대"} · ${({ solar: "양력", lunar: "음력", leap: "음력 윤달" })[partner.calendar]} ${partner.year}-${partner.month}-${partner.day} ${partner.hour === null ? "시간 모름" : partner.hour + "시"} · ${partner.gender === "f" ? "여성" : "남성"} · 원국 ${partner.pillars}` : "상대방: 결제 후 카카오톡으로 보내 주실 예정"] : []), `DATA:${JSON.stringify(data)}`].join("\n");
-  return { data, text };
+  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, `원국(시일월연): ${P}`, ...turns.map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
 }
-$("kakao").href = CONFIG.KAKAO_URL;
-setProduct(prod);
-$("apply").addEventListener("submit", async (e) => {
-  e.preventDefault();
-  const err = (t) => ($("aerr").textContent = t);
-  if (!res) return err("위에서 생일을 먼저 확인해 주세요.");
-  if (!$("an").value.trim()) return err("받는 분 이름을 적어 주세요.");
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test($("ae").value.trim())) return err("이메일 주소를 확인해 주세요.");
-  if (!$("aa").checked) return err("개인정보 동의에 체크해 주세요.");
-  err("");
-  const id = appId(), { text } = application(id);
-  const btn = e.submitter || $("apply").querySelector("button"); btn.disabled = true;
-  let sent = false;
-  if (CONFIG.INTAKE_URL) {
-    try { await fetch(CONFIG.INTAKE_URL, { method: "POST", mode: "no-cors", headers: { "Content-Type": "text/plain;charset=utf-8" }, body: text }); sent = true; } catch { sent = false; }
-  }
-  $("acode").textContent = id;
-  if (sent) {
-    $("anext").textContent = "아래에서 결제해 주세요. 주문서의 이름·이메일을 신청서와 똑같이 적어 주시면 결제가 자동으로 확인돼요.";
-  } else {
-    try { await navigator.clipboard.writeText(text); } catch {}
-    $("anext").textContent = "신청 내용을 복사했어요. 결제(주문서 이메일은 신청서와 같게) 후 카카오톡 채널에 붙여 넣어 보내 주시면 접수가 끝나요.";
-  }
-  $("apply").hidden = true; $("done").hidden = false; btn.disabled = false;
-  $("done").scrollIntoView({ block: "center" });
-});
-render(true);
+async function copyFor(key) {
+  let ok = false; try { await navigator.clipboard.writeText(applicationText(key)); ok = true; } catch {}
+  $("copied").textContent = ok ? "생일 정보를 복사해 뒀어요. 결제를 마치면 카카오톡 채널에 붙여 넣어 보내 주세요." : "결제를 마치면 카카오톡 채널로 생년월일·태어난 시·성별을 보내 주세요.";
+  $("copied").hidden = false;
+}
+$("paybtn").addEventListener("click", () => copyFor(TOPIC[topic].p));
+$("palt").addEventListener("click", (e) => { const a = e.target.closest("a[data-alt]"); if (a) copyFor(a.dataset.alt); });
+
+// 예전 홍보 링크(?p=상품키)로 들어오면 그 고민을 미리 골라 둬요.
+const qp = FROM_P[QS.get("p")];
+if (qp) pickTopic(qp, false);
 }
 </script>
 </body>
