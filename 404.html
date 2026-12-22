@@ -961,7 +961,7 @@ $("palt").addEventListener("click", (e) => { const a = e.target.closest("a[data-
 
 // 예전 홍보 링크(?p=상품키)로 들어오면 그 고민을 미리 골라 둬요.
 const qp = FROM_P[QS.get("p")];
-if (qp) pickTopic(qp, false);
+if (qp && qp !== "year") pickTopic(qp, false); // 신년운세는 첫 화면에서 돈·일·사랑부터 고르게 해요
 }
 </script>
 </body>
