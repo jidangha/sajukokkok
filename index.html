@@ -3,14 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사주콕콕 · 2027년, 나는 어떤 해일까?</title>
-<meta name="description" content="궁금한 것 하나만 고르고 생일을 넣으면, 월하낭자와 짧게 이야기 나누고 내 2027년 흐름을 무료로 볼 수 있어요.">
+<title>사주콕콕 · 올해, 애쓴 만큼 남으셨어요?</title>
+<meta name="description" content="올해 제일 애쓴 것 하나만 골라 주세요. 그 이야기가 2027년에 어떻게 이어지는지 무료로 먼저 짚어 드려요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
 <link rel="canonical" href="https://jidangha.github.io/sajukokkok/">
 <meta property="og:site_name" content="사주콕콕">
-<meta property="og:title" content="사주콕콕 · 2027년, 나는 어떤 해일까?">
-<meta property="og:description" content="고민 하나 고르고 생일만 넣으면, 내 2027년 흐름을 무료로 짚어 드려요.">
+<meta property="og:title" content="사주콕콕 · 올해, 애쓴 만큼 남으셨어요?">
+<meta property="og:description" content="올해 제일 애쓴 건 돈, 일, 사랑 중 뭐였나요? 하나만 골라 보세요.">
 <meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121a17">
@@ -170,26 +170,40 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 .copied{font-size:14px;background:var(--card);border-radius:10px;padding:10px 12px;margin:10px 0 0}
 .copied[hidden]{display:none}
 @media(max-width:760px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bgrid .full{grid-column:span 2}details.more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.locked{grid-template-columns:minmax(0,1fr)}.choices,.own{margin-left:0}}
+/* ── 2026-12-23 새 순서: 질문 → 스스로 확인 → 되묻기 → 여덟 장 ── */
+.others{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:#d4c8ec}
+.others button{background:transparent;border:1px solid #e3c27a55;color:var(--bandink);border-radius:99px;min-height:44px;padding:0 14px;font:400 14px "Noto Sans KR",sans-serif;cursor:pointer}
+.others button[aria-pressed=true]{background:var(--gold);color:#241246;border-color:var(--gold)}
+.own[hidden]{display:none}
+.flow li:last-child{font-weight:700}
+.locked li{filter:none;user-select:auto}
+.locked li.hit{border:2px solid var(--acc);color:var(--ink);font-weight:700}
+@media(max-width:760px){#focus{grid-template-columns:minmax(0,1fr)}#focus .topic{min-height:64px}.locked{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <header class="band top">
   <div class="wrap">
-    <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 검수</span></div>
+    <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 운영</span></div>
     <div class="hero">
       <div>
-        <h1 id="h1">2027년, 나는 어떤 해일까?</h1>
-        <p class="lede">궁금한 것 하나만 골라 주세요. 생일을 알려 주시면 월하낭자와 짧게 이야기 나누고, 내 흐름을 무료로 짚어 드려요. 회원가입은 필요 없어요.</p>
+        <h1 id="h1">올해, 애쓴 만큼 남으셨어요?</h1>
+        <p class="lede">올해 제일 애쓴 것 하나만 골라 주세요. 그 이야기가 2027년에 어떻게 이어지는지 무료로 먼저 짚어 드려요. 회원가입은 필요 없어요.</p>
       </div>
-      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br>어떤 게 가장 궁금하세요?</figcaption></figure>
+      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br>올해 제일 애쓴 건 뭐예요?</figcaption></figure>
     </div>
-    <div class="topics" id="topics" role="group" aria-label="궁금한 것 고르기">
-      <button type="button" class="topic" data-t="year" aria-pressed="false">신년운세 보기<small>2027 정미년 열두 달</small></button>
-      <button type="button" class="topic" data-t="jan" aria-pressed="false">1월 운세 보기<small>새해 첫 달 흐름</small></button>
-      <button type="button" class="topic" data-t="money" aria-pressed="false">재물운 보기<small>돈이 모이는 방식</small></button>
-      <button type="button" class="topic" data-t="love" aria-pressed="false">연애운 보기<small>나의 인연 흐름</small></button>
-      <button type="button" class="topic" data-t="job" aria-pressed="false">직업·이직 보기<small>맞는 일과 움직일 때</small></button>
-      <button type="button" class="topic" data-t="match" aria-pressed="false">궁합 보기<small>나와 잘 맞는 사람</small></button>
+    <div class="topics" id="focus" role="group" aria-label="올해 제일 애쓴 것 고르기">
+      <button type="button" class="topic" data-f="money" aria-pressed="false">돈<small>벌고, 모으고, 메우느라</small></button>
+      <button type="button" class="topic" data-f="job" aria-pressed="false">일<small>버티고, 옮기고, 키우느라</small></button>
+      <button type="button" class="topic" data-f="love" aria-pressed="false">사랑<small>만나고, 맞추고, 기다리느라</small></button>
+    </div>
+    <div class="others" id="topics" role="group" aria-label="다른 운세 보기">
+      <span>다른 게 궁금하면</span>
+      <button type="button" data-t="jan" aria-pressed="false">1월 운세</button>
+      <button type="button" data-t="money" aria-pressed="false">재물운</button>
+      <button type="button" data-t="love" aria-pressed="false">연애운</button>
+      <button type="button" data-t="job" aria-pressed="false">직업·이직</button>
+      <button type="button" data-t="match" aria-pressed="false">궁합</button>
     </div>
   </div>
 </header>
@@ -242,7 +256,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     <h2 id="srt">무료 맛보기</h2>
     <div class="resbox"><div class="pillars" id="pillars"></div><p class="basis" id="basis"></p></div>
     <ul class="flow" id="flow"></ul>
-    <p class="locked-cap" id="lockcap">아직 안 보여 드린 항목</p>
+    <p class="locked-cap" id="lockcap">리포트에서 이어지는 내용</p>
     <ul class="locked" id="locked"></ul>
     <div class="go"><button class="main" type="button" id="more">더 자세히 보기</button></div>
     <p class="note">풀이는 참고용이며 결과를 단정하지 않아요.</p>
@@ -256,7 +270,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     </div>
     <div>
       <h2 id="pname"></h2>
-      <div class="price"><span id="pprice"></span><small>PDF · 24시간 이내</small></div>
+      <div class="price"><span id="pprice"></span><small>PDF · 이메일</small></div>
       <ul class="tidy" id="pinc"></ul>
       <p class="promise" id="pby"></p>
       <div class="go pay">
@@ -265,14 +279,14 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
       </div>
       <p class="copied" id="copied" hidden></p>
       <p class="alt" id="palt" hidden></p>
-      <p class="note">결제 후 <a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>로 생일 정보를 보내 주시면 리포트를 만들어 드려요. 결제 확인 후 24시간 안에 PDF를 이메일로 보내 드리고, 못 받으시면 전액 환불해 드려요.</p>
+      <p class="note">결제 후 <a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>로 생일 정보를 보내 주시면 리포트를 만들어 드려요. PDF는 결제와 생일 정보를 확인한 뒤 보통 24시간, 늦어도 3영업일 안에 이메일로 도착해요. 그 안에 못 받으시면 전액 환불하거나 다시 보내 드려요.</p>
     </div>
   </div>
 </section>
 
 <footer class="band">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
-    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · 맛보기 대화는 AI(Claude)가 사주 계산값으로 써요 · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
+    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · 무료 맛보기는 사주 계산값에 맞춰 미리 써 둔 풀이예요 · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
   </div>
 </footer>
 
@@ -476,33 +490,33 @@ function solarToLunar(y, m, d) {
 
 const SHOP = "https://deoworks.sixshop.site/products/";
 const W1_TERM = "월주는 절기가 바뀌는 시각에 넘어가요. 절기 앞뒤로 태어난 사람은 몇 분 차이로 월주가 바뀌어요. 이 페이지는 절기를 분 단위로 계산해요.";
-const W3_ONE = "AI가 쓴 풀이는 원국을 잘못 읽어도 그럴듯하게 써요. 사주콕콕 리포트는 명리심리상담사 1급이 원국과 풀이를 직접 확인한 뒤 보내 드려요.";
-const W3_PAIR = "두 사람의 원국을 함께 읽어야 해서, 한쪽만 보면 엇갈려요. 사주콕콕 리포트는 명리심리상담사 1급이 두 원국과 풀이를 직접 확인한 뒤 보내 드려요.";
+const W3_ONE = "AI가 쓴 풀이는 원국을 잘못 읽어도 그럴듯하게 써요. 사주콕콕은 명리심리상담사 1급이 운영해요.";
+const W3_PAIR = "두 사람의 원국을 함께 읽어야 해서, 한쪽만 보면 엇갈려요. 사주콕콕은 명리심리상담사 1급이 운영해요.";
 const lede = (free, pair) => `${pair ? "내 생일만 넣어도" : "생일만 넣으면"} 내 사주 여덟 글자가 바로 나와요. 원국표와 ${free} 한 줄은 무료예요. 회원가입도 필요 없어요.`;
 
 const PRODUCTS = {
   jan: {
     chip: "1월 운세", name: "2027년 1월 운세", price: 9900, url: SHOP + "wnl6g26t5v8j", img: "img/p-jan.jpg",
     h1: "새해 첫 달, 내 운세부터 펼쳐 보세요", lede: lede("2027년 1월 흐름"), cap: "생일만 알려 주시면 1월 흐름을 콕 짚어 드릴게요.", go: "무료로 1월 흐름 보기",
-    desc: "명리 기준의 1월(1월 5일 소한 ~ 2월 4일 입춘)을 주 단위로 짚어서, 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "명리 기준의 1월(1월 5일 소한 ~ 2월 4일 입춘)을 주 단위로 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["이달의 총운", "이달의 연애운", "이달의 건강운", "이달의 재물운", "이달의 이동수", "이달의 개운법"],
     s4: "1월을 미리 알고 움직이면, 이런 것들이 달라져요", blur: "1월 첫째 주부터 넷째 주까지의 흐름과 날짜",
     w1t: "절기는 날짜가 아니라 시각이에요", w1: "2027년 1월은 1월 5일 밤 11시 10분(소한)에 시작해요. 이 시각 앞뒤로 태어난 사람은 몇 분 차이로 월주가 바뀌어요. 이 페이지는 절기를 분 단위로 계산해요.", w3: W3_ONE,
   },
   year: {
     chip: "신년운세", name: "2027 정미년 신년운세", price: 29900, url: SHOP + "zckbm984lny7", img: "img/p-year.jpg",
-    h1: "2027 정미년, 내 열두 달을 먼저 펼쳐 보세요", lede: lede("2027년이 나에게 어떤 해인지"), cap: "생일만 알려 주시면 2027년이 어떤 해인지 콕 짚어 드릴게요.", go: "무료로 2027년 키워드 보기",
-    desc: "2027 정미년(2월 4일 입춘부터)을 상반기·하반기, 달마다 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
-    toc: ["정미년, 나의 성격", "2027 상반기 총운과 월별 운세", "상반기 6개월 종합운세", "하반기 총운과 월별 운세", "하반기 6개월 종합운세", "2027년은 나와 맞을까"],
-    fut: [["정미년, 나의 성격", "올해 드러나는 나의 모습"], ["2027 상반기 총운과 월별 운세", "1~6월, 달마다 밀 때와 쉴 때"], ["상반기 6개월 종합운세", "상반기를 한 번에 정리"], ["하반기 총운과 월별 운세", "7~12월, 거둘 때와 정리할 때"], ["하반기 6개월 종합운세", "하반기를 한 번에 정리"], ["2027년은 나와 맞을까", "올해를 내 편으로 쓰는 법"]],
-    t: "2027년, 놓치기 쉬운 것", q: ["올해 꼭 바꾸고 싶은 것이 있나요?", "상반기와 하반기 중 언제 움직일지 고민되나요?"],
-    s4: "2027년을 미리 알고 움직이면, 이런 것들이 달라져요", blur: "달마다 강해지는 흐름과 날짜", focus: "상반기·하반기 달마다 언제 밀고 언제 쉴지",
+    h1: "올해, 애쓴 만큼 남으셨어요?", lede: lede("2027년이 나에게 어떤 해인지"), cap: "생일만 알려 주시면 2027년이 어떤 해인지 콕 짚어 드릴게요.", go: "무료로 2027년 키워드 보기",
+    desc: "2027 정미년 한 해를 여덟 장으로 정리해 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    toc: ["나의 성격", "지난 2026년 돌아보기", "2027 정미년 총운", "연애운", "재물운", "직업운", "건강운", "한 해 정리"],
+    fut: [["나의 성격", ""], ["지난 2026년 돌아보기", ""], ["2027 정미년 총운", ""], ["연애운", ""], ["재물운", ""], ["직업운", ""], ["건강운", ""], ["한 해 정리", ""]],
+    t: "2027년, 놓치기 쉬운 것", q: ["그만큼 돌아왔다고 느끼세요?", "언제부터 그렇게 느끼셨어요?"],
+    s4: "2027년을 미리 알고 움직이면, 이런 것들이 달라져요", blur: "총운과 연애·재물·직업·건강", focus: "돈·일·사랑에서 2027년이 어떻게 나타나는지",
     w1t: "사주의 새해는 1월 1일이 아니에요", w1: "사주의 해는 입춘에 바뀌어요. 2027년 정미년은 2월 4일에 시작해요. 1월생과 2월 초생은 입춘 시각에 따라 띠와 연주가 달라질 수 있어요. 이 페이지는 절기를 분 단위로 계산해요.", w3: W3_ONE,
   },
   money: {
     chip: "재물운", name: "재물운", price: 19900, url: SHOP + "an7szjvaazyn", img: "img/p-money.jpg",
     h1: "내 사주에 돈 글자는 몇 개일까요?", lede: lede("내 원국의 돈 글자(재성) 풀이"), cap: "생일만 알려 주시면 돈이 모이는 방식을 콕 짚어 드릴게요.", go: "무료로 내 돈 글자 보기",
-    desc: "내 원국의 돈 글자를 읽고, 돈이 들어오는 때와 조심할 때를 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "내 원국의 돈 글자를 읽고, 돈이 들어오는 때와 조심할 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["재물운이 강한 황금돼지 사주의 특징", "내 사주 속 재물운 찾기", "나에게 돈이 들어오는 타이밍", "돈 버는 나만의 방법", "내 사주에 맞는 투자 방법", "내가 조심해야 할 시기", "내 재물운을 늘리려면"],
     fut: [["내 사주 속 재물운 찾기", "내 원국의 돈 글자 읽기"], ["나에게 돈이 들어오는 타이밍", "돈이 들어오기 쉬운 해와 달"], ["돈 버는 나만의 방법", "내 기질에 맞는 버는 방식"], ["내 사주에 맞는 투자 방법", "공격형인지 지키는 형인지"], ["내가 조심해야 할 시기", "돈이 새기 쉬운 때"], ["내 재물운을 늘리려면", "지금 바로 할 행동"]],
     t: "돈 문제에서 놓치기 쉬운 것", q: ["버는 만큼 모이지 않는다고 느끼나요?", "투자나 부업을 시작할지 고민 중인가요?"],
@@ -512,7 +526,7 @@ const PRODUCTS = {
   love: {
     chip: "연애운", name: "연애운", price: 19900, url: SHOP + "3jzf5prn8x36", img: "img/p-love.jpg",
     h1: "내 사주에 인연은 어디쯤 있을까요?", lede: lede("배우자 별·도화"), cap: "생일만 알려 주시면 연애 스타일을 콕 짚어 드릴게요.", go: "무료로 내 연애 글자 보기",
-    desc: "내 원국으로 연애 스타일과 다가올 인연의 흐름을 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "내 원국으로 연애 스타일과 다가올 인연의 흐름을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["나의 사주원국과 음양오행", "천간·지지로 본 나의 특징", "나의 성향과 매력 포인트", "나의 연애 스타일", "나와 잘 어울리는 사람과 데이트 주기", "다가올 연애 시나리오와 조언"],
     fut: [["천간·지지로 본 나의 특징", "겉과 속의 차이"], ["나의 성향과 매력 포인트", "사람을 끄는 지점"], ["나의 연애 스타일", "가까워지는 방식과 멀어지는 지점"], ["나와 잘 어울리는 사람과 데이트 주기", "맞는 사람과 만남의 리듬"], ["다가올 연애 시나리오와 조언", "다가올 흐름과 할 일"]],
     t: "연애에서 놓치기 쉬운 것", q: ["좋은 사람인데 이어지지 않은 적이 있나요?", "요즘 마음이 가는 사람이 있나요?"],
@@ -522,7 +536,7 @@ const PRODUCTS = {
   reunion: {
     chip: "재회운(2인)", name: "재회운(2인)", price: 24900, url: SHOP + "dajaf84yrlb4", img: "img/p-reunion.jpg", pair: true,
     h1: "다시 이어질 인연인지, 사주로 먼저 살펴보세요", lede: lede("나와 합이 되는 일간", true) + " 리포트는 두 사람 생일로 봐요.", cap: "두 사람 사주로 엇갈린 이유와 때를 콕 짚어 드릴게요.", go: "무료로 내 인연 글자 보기",
-    desc: "두 사람의 사주로 엇갈린 이유와 연락하기 좋은 때를 짚어서 24시간 안에 PDF로 이메일 보내 드려요. 결과를 단정하지 않고, 관계를 이해하는 데 집중해요.",
+    desc: "두 사람의 사주로 엇갈린 이유와 연락하기 좋은 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요. 결과를 단정하지 않고, 관계를 이해하는 데 집중해요.",
     toc: ["나와 그대의 사주", "우리의 궁합과 재회 확률", "우리가 헤어진 이유", "실수, 그리고 연락 타이밍", "재회를 위한 전략", "당신만을 위한 조언"],
     fut: [["나와 그대의 사주", "두 사람의 여덟 글자"], ["우리가 헤어진 이유", "엇갈린 지점"], ["실수, 그리고 연락 타이밍", "피할 말과 연락하기 좋은 때"], ["재회를 위한 전략", "관계를 다시 여는 순서"], ["당신만을 위한 조언", "나를 지키며 기다리는 법"]],
     t: "다시 이어지기 전에 놓치기 쉬운 것", q: ["헤어진 이유를 아직 정리하지 못했나요?", "먼저 연락할지 기다릴지 고민 중인가요?"],
@@ -532,7 +546,7 @@ const PRODUCTS = {
   match: {
     chip: "궁합(2인)", name: "궁합운 (2인)", price: 29900, url: SHOP + "cuay3l28ymq7", img: "img/p-match.jpg", pair: true,
     h1: "우리 둘, 사주로 보면 얼마나 잘 맞을까요?", lede: lede("나와 합이 되는 일간", true) + " 리포트는 두 사람 생일로 봐요.", cap: "두 사람 사주로 잘 맞는 점과 부딪히는 점을 콕 짚어 드릴게요.", go: "무료로 나와 맞는 일간 보기",
-    desc: "두 사람의 원국을 나란히 놓고 잘 맞는 점과 부딪히는 점을 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "두 사람의 원국을 나란히 놓고 잘 맞는 점과 부딪히는 점을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["두 사람의 사주원국 비교", "음양오행으로 본 조화", "잘 맞는 점과 부딪히는 점", "관계를 오래 이어가는 방법"],
     fut: [["두 사람의 사주원국 비교", "두 사람의 여덟 글자 나란히"], ["음양오행으로 본 조화", "서로 채워 주는 기운"], ["잘 맞는 점과 부딪히는 점", "자주 부딪히는 지점"], ["관계를 오래 이어가는 방법", "둘에게 맞는 약속"]],
     t: "두 사람 사이에서 놓치기 쉬운 것", q: ["같은 일로 자주 부딪히나요?", "이 관계를 오래 이어갈 수 있을지 궁금한가요?"],
@@ -542,7 +556,7 @@ const PRODUCTS = {
   biz: {
     chip: "사업운", name: "사업운", price: 19900, url: SHOP + "3ttn3b5pd7cr", img: "img/p-biz.jpg",
     h1: "나는 어떤 사업에 맞는 사람일까요?", lede: lede("내 사주의 사업 유형"), cap: "생일만 알려 주시면 사업이 커지는 방식을 콕 짚어 드릴게요.", go: "무료로 내 사업 유형 보기",
-    desc: "내 원국의 사업 유형과 돈의 구조, 커지는 때와 흔들리는 때를 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "내 원국의 사업 유형과 돈의 구조, 커지는 때와 흔들리는 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["나는 어떤 사업에 맞는 사람인가", "어떤 사업에서 강하게 터지는가", "돈이 들어오는 구조와 막히는 구조", "사업이 커지는 시기와 흔들리는 시기", "내 사업운을 살리는 실전 전략"],
     fut: [["어떤 사업에서 강하게 터지는가", "힘이 붙는 분야"], ["돈이 들어오는 구조와 막히는 구조", "남는 구조와 새는 구조"], ["사업이 커지는 시기와 흔들리는 시기", "넓힐 때와 지킬 때"], ["내 사업운을 살리는 실전 전략", "지금 바로 할 행동"]],
     t: "사업에서 놓치기 쉬운 것", q: ["매출은 나는데 남는 돈이 적다고 느끼나요?", "사업을 넓힐지 지킬지 고민 중인가요?"],
@@ -552,7 +566,7 @@ const PRODUCTS = {
   job: {
     chip: "직업운", name: "직업운", price: 19900, url: SHOP + "ja2lnbzcqtj6", img: "img/p-job.jpg",
     h1: "나는 어떤 일을 할 때 빛날까요?", lede: lede("내 사주의 일하는 방식"), cap: "생일만 알려 주시면 맞는 일과 움직일 때를 콕 짚어 드릴게요.", go: "무료로 내 일하는 방식 보기",
-    desc: "내 원국으로 일하는 방식과 맞는 방향, 이직·승진 타이밍을 짚어서 24시간 안에 PDF로 이메일 보내 드려요.",
+    desc: "내 원국으로 일하는 방식과 맞는 방향, 이직·승진 타이밍을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["나는 어떤 방식으로 일할 때 빛나는가", "나에게 맞는 직업과 커리어 방향", "직장 안에서의 운과 인간관계", "이직·승진·커리어 상승 타이밍", "내 직업운을 살리는 현실 전략"],
     fut: [["나에게 맞는 직업과 커리어 방향", "맞는 분야와 방향"], ["직장 안에서의 운과 인간관계", "윗사람·동료와의 흐름"], ["이직·승진·커리어 상승 타이밍", "움직이기 좋은 때"], ["내 직업운을 살리는 현실 전략", "지금 바로 할 행동"]],
     t: "일에서 놓치기 쉬운 것", q: ["지금 일이 나와 맞는지 자주 고민하나요?", "이직이나 승진 시기를 재고 있나요?"],
@@ -709,23 +723,34 @@ $("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).j
 $("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
 $("kakao").href = CONFIG.KAKAO_URL;
 
-let topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
+let focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function show(id, scroll = true) { const el = $(id); el.hidden = false; if (scroll) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
 const hideFrom = (ids) => ids.forEach((x) => ($(x).hidden = true));
 
 // ── 1. 고민 버튼 ──
+const FOCUS = {
+  money: { word: "돈", ch: "재물운", back: "돌아온 돈", ask: "내년에도 같은 방식으로 버실 건가요?", keep: "내년에도 이 방식이 그대로 통할까요?" },
+  job: { word: "일", ch: "직업운", back: "돌아온 것", ask: "내년에도 같은 자리에서 같은 방식으로 애쓰실 건가요?", keep: "내년에도 이 방식이 그대로 통할까요?" },
+  love: { word: "사랑", ch: "연애운", back: "돌아온 마음", ask: "내년에도 같은 방식으로 마음을 쓰실 건가요?", keep: "내년에도 이 흐름이 그대로 이어질까요?" },
+};
+function pickFocus(f) {
+  pickTopic("year"); focus = f;
+  document.querySelectorAll("#focus .topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
+  $("sbt").textContent = `올해 ${FOCUS[f].word}에 애쓰셨군요. 생일만 알려 주세요`;
+}
+$("focus").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) pickFocus(b.dataset.f); });
 function pickTopic(t, scroll = true) {
-  topic = t;
-  document.querySelectorAll(".topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
+  topic = t; focus = null;
+  document.querySelectorAll("#focus .topic, #topics button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
   $("sbt").textContent = `${TOPIC[t].label}, 생일만 알려 주세요`;
   document.title = `사주콕콕 · ${TOPIC[t].label}`;
   hideFrom(["sc2", "sr", "sp"]);
   show("sb", scroll);
   if (scroll) setTimeout(() => $("bd8").focus({ preventScroll: true }), reduce ? 0 : 400);
 }
-$("topics").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) pickTopic(b.dataset.t); });
+$("topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pickTopic(b.dataset.t); });
 
 // ── 2. 생일 3칸 ──
 document.querySelector(".bgrid .seg").addEventListener("click", (e) => {
@@ -804,7 +829,7 @@ function startChat() {
   next();
 }
 async function ask() {
-  if (aiOn) {
+  if (aiOn && !focus) {
     try {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
       const r = await fetch(CONFIG.AI_URL.replace(/\/$/, "") + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic, saju: sajuFacts(), turns }), signal: ctl.signal });
@@ -816,14 +841,40 @@ async function ask() {
   }
   return fallback();
 }
+// 신년운세: 고른 것(돈·일·사랑)과 두 번의 답을 그대로 돌려주고, 답 대신 되묻는 말로 끝내요.
+const YA = ["네, 돌아왔어요", "아니요, 적어요", "잘 모르겠어요"];
+const YB = ["올해 들어서요", "2~3년쯤 됐어요", "더 오래됐어요"], YK = ["더 키우고 싶어요", "지금만큼 지키고 싶어요", "아직 모르겠어요"];
+const SINCE = { [YB[0]]: "올해 들어서부터요.", [YB[1]]: "2~3년쯤 됐고요.", [YB[2]]: "꽤 오래된 일이고요." };
+const WISH = { [YK[0]]: "내년엔 더 키우고 싶고요.", [YK[1]]: "내년에도 지금만큼 지키고 싶고요.", [YK[2]]: "내년에 어떻게 할지는 아직 못 정하셨고요." };
+// 2027년 천간(丁)이 나에게 어떤 기운인지(다섯 묶음) × 고른 것. 대표 검수용 문장이에요.
+const GOD5 = { 비견: "비겁", 겁재: "비겁", 식신: "식상", 상관: "식상", 편재: "재성", 정재: "재성", 편관: "관성", 정관: "관성", 편인: "인성", 정인: "인성" };
+const FLINE = {
+  비겁: { money: "사람을 따라 돈이 들고 나기 쉬워요. 버는 힘보다 나누는 기준이 먼저 흔들릴 수도 있어요.", job: "함께하는 사람과 경쟁하는 사람이 같이 늘기 쉬워요. 내 몫이 흐려질 수도 있어요.", love: "내 방식과 상대 방식이 부딪히기 쉬워요. 서로 지지 않으려다 마음이 지칠 수도 있어요." },
+  식상: { money: "내가 만든 것이 돈으로 이어지기 쉬워요. 그런데 바쁜 만큼 남는지는 따로 봐야 해요.", job: "하고 싶은 일이 늘고 결과물이 쌓이기 쉬워요. 벌인 일이 많아 마무리가 늦어질 수도 있어요.", love: "표현이 많아지는 흐름이에요. 말이 앞서면 진심이 다르게 들릴 수도 있어요." },
+  재성: { money: "돈이 오가는 일이 많아지기 쉬워요. 그런데 들어오는 해가 꼭 남는 해는 아니에요.", job: "성과와 숫자로 평가받기 쉬운 흐름이에요. 일이 커지는 만큼 무리할 수도 있어요.", love: "마음을 현실로 옮기는 이야기가 나오기 쉬워요. 조건을 따지다 마음을 놓칠 수도 있어요." },
+  관성: { money: "써야 할 돈과 책임질 돈이 함께 늘기 쉬워요. 번 돈이 어디로 가는지 놓칠 수도 있어요.", job: "맡는 자리와 책임이 커지기 쉬워요. 인정받는 만큼 지칠 수도 있어요.", love: "관계의 약속이 또렷해지는 흐름이에요. 책임감이 앞서면 마음을 말할 때를 놓칠 수도 있어요." },
+  인성: { money: "계약과 서류, 도움을 통해 돈이 움직이기 쉬워요. 재다가 때를 놓칠 수도 있어요.", job: "배우고 준비하는 힘이 커지는 흐름이에요. 준비가 길어지면 시작이 늦어질 수도 있어요.", love: "생각이 깊어지고 기대고 싶은 마음이 커지기 쉬워요. 혼자 짐작하다 어긋날 수도 있어요." },
+};
+function focusTalk() {
+  const F = FOCUS[focus], st = turns.length, a = turns[0]?.a, good = a === YA[0];
+  if (st === 0) return { say: `올해 ${F.word}에 제일 애쓰셨군요.`, question: "그만큼 돌아왔다고 느끼세요?", choices: YA };
+  if (st === 1) return good
+    ? { say: "애쓴 만큼 돌아왔다니 다행이에요.", question: "내년에는 어떻게 하고 싶으세요?", choices: YK }
+    : { say: a === YA[1] ? "애썼는데 적게 돌아왔다고 느끼면 힘이 빠지죠." : "바쁘게 지내다 보면 세어 볼 틈이 없죠.", question: "언제부터 그렇게 느끼셨어요?", choices: YB };
+  const b = turns[1].a, mine = good ? `올해 ${F.word}에 애썼고, 그만큼 돌아왔다고 하셨어요. ${WISH[b]}`
+    : a === YA[1] ? `올해 ${F.word}에 제일 애썼는데 ${F.back === "돌아온 돈" ? "돌아온 돈은" : F.back === "돌아온 마음" ? "돌아온 마음은" : "돌아온 것은"} 적다고 하셨어요. ${SINCE[b]}`
+    : `올해 ${F.word}에 제일 애썼는데 얼마나 돌아왔는지는 모르겠다고 하셨어요. ${SINCE[b]}`;
+  return { say: "말씀해 주신 것과 여덟 글자를 나란히 놓아 봤어요.", lines: [`나에게 2027년은 ${ieyo(T.kw)}.`, FLINE[GOD5[tenGod(res.dayStem, 3)]][focus], mine, good ? F.keep : F.ask] };
+}
 function fallback() {
+  if (focus) return focusTalk();
   const st = turns.length, q = FQ[topic];
   if (st === 0) return { say: `${T.lab}. 이 주제에서 내 키워드는 '${T.kw}'${ieyo(T.kw).slice(T.kw.length)}.`, question: q[0], choices: FA };
   if (st === 1) {
     const a = turns[0].a;
     return { say: a === FA[0] ? `지금 느끼는 그 마음이 원국의 흐름('${T.kw}')과 겹쳐 있어요.` : a === FA[1] ? `지금은 잔잔해 보여도 원국의 흐름은 '${T.kw}' 쪽이에요.` : `괜찮아요. 원국의 흐름('${T.kw}')을 보면 곧 또렷해질 수 있어요.`, question: q[1], choices: FA };
   }
-  return { say: "여기까지가 무료로 짚어 드릴 수 있는 흐름이에요.", lines: [`${ieyo(T.kw)}.`, T.line, ...(T.extra ? [T.extra] : []), `해 볼 한 가지: ${T.todo}`].slice(0, 4) };
+  return { say: "여기까지가 무료로 짚어 드릴 수 있는 흐름이에요.", lines: [`${ieyo(T.kw)}.`, T.line, ...(T.extra ? [T.extra] : []), `그럼 이 흐름을 언제, 어떻게 쓰면 좋을까요?`] };
 }
 async function next() {
   if (busy) return; busy = true;
@@ -866,8 +917,10 @@ function showResult(lines) {
   const sd = m.solarDate ? `음력 ${s.year}.${s.leap ? "윤" : ""}${s.month}.${s.day} = 양력 ${m.solarDate.year}.${m.solarDate.month}.${m.solarDate.day} · ` : "";
   $("basis").textContent = sd + (s.hour === null ? "태어난 시를 몰라 시주 없이 여섯 글자로 봤어요" : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime}` : `시계 시각 ${m.localSolarTime}`} 기준`) + ` · ${T.lab}`;
   $("flow").innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join("");
+  $("lockcap").textContent = focus ? `이 질문의 이어지는 이야기는 ‘${FOCUS[focus].ch}’ 장에 있어요. 리포트는 모두 여덟 장이에요.` : "리포트에서 이어지는 내용";
+  $("more").textContent = focus ? `내 ${FOCUS[focus].ch}까지 이어서 보기` : "이어서 보기";
   const fut = (P.fut || [["이달의 총운", ""], ["이달의 재물운", ""], ["이달의 이동수", ""], ["이달의 개운법", ""]]).map((x) => x[0]);
-  $("locked").innerHTML = fut.slice(0, 4).map((t) => `<li>${esc(t)}</li>`).join("");
+  $("locked").innerHTML = fut.slice(0, 8).map((t) => `<li${focus && t === FOCUS[focus].ch ? ' class="hit"' : ""}>${esc(t)}</li>`).join("");
   show("sr");
 }
 
@@ -877,8 +930,8 @@ $("more").addEventListener("click", () => {
   $("pimg").src = P.img; $("pimg").alt = `${P.name} 상품 이미지`;
   $("pname").textContent = P.name;
   $("pprice").textContent = `${P.price.toLocaleString("ko-KR")}원`;
-  $("pinc").innerHTML = P.toc.slice(0, 3).map((x) => `<li>${esc(x)}</li>`).join("") + (P.toc.length > 3 ? `<li>그 밖에 ${P.toc.length - 3}개 항목</li>` : "");
-  $("pby").textContent = topic === "year" ? "신년운세는 명리심리상담사 1급이 직접 풀이해 드려요." : "명리심리상담사 1급이 원국과 풀이를 직접 확인한 뒤 보내 드려요.";
+  $("pinc").innerHTML = P.toc.map((x) => `<li>${esc(x)}</li>`).join("");
+  $("pby").textContent = topic === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : "생년월일시로 뽑은 풀이예요. 결과를 단정하지 않아요.";
   $("paybtn").href = P.url;
   if (t.alt) { const A = PRODUCTS[t.alt[0]]; $("palt").innerHTML = `${t.alt[1]} → <a href="${A.url}" target="_blank" rel="noopener" data-alt="${t.alt[0]}">${esc(A.name)} ${A.price.toLocaleString("ko-KR")}원 (결제 페이지로 이동해요)</a>`; $("palt").hidden = false; }
   else $("palt").hidden = true;
@@ -895,7 +948,7 @@ function appId() {
 function applicationText(key) {
   const s = state(), PR = PRODUCTS[key], P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--").join(" ");
   const bd = `${s.lunar ? "음력" : "양력"} ${s.year}-${s.leap ? "윤" : ""}${s.month}-${s.day} ${s.hour === null ? "시간 모름" : `${s.hour}:${String(s.minute).padStart(2, "0")}`}`;
-  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, `원국(시일월연): ${P}`, ...turns.map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
+  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`올해 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...turns.map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
 }
 async function copyFor(key) {
   let ok = false; try { await navigator.clipboard.writeText(applicationText(key)); ok = true; } catch {}
