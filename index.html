@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사주콕콕 · 올해, 애쓴 만큼 남으셨어요?</title>
-<meta name="description" content="올해 제일 애쓴 것 하나만 골라 주세요. 그 이야기가 2027년에 어떻게 이어지는지 무료로 먼저 짚어 드려요.">
+<meta name="description" content="같은 날 태어난 두 사람도 사주는 달라요. 내 사주부터 세어 보고, 올해 애쓴 일이 2027년에 어떻게 이어지는지 무료로 먼저 보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
 <link rel="canonical" href="https://jidangha.github.io/sajukokkok/">
 <meta property="og:site_name" content="사주콕콕">
 <meta property="og:title" content="사주콕콕 · 올해, 애쓴 만큼 남으셨어요?">
-<meta property="og:description" content="올해 제일 애쓴 건 돈, 일, 사랑 중 뭐였나요? 하나만 골라 보세요.">
-<meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png?v=1223">
+<meta property="og:description" content="같은 날 태어난 두 사람도 사주는 달라요. 그럼 나는요? 무료로 먼저 세어 보세요.">
+<meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png?v=1225">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#121a17">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121a17'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e0482d' font-family='serif' font-weight='900'%3E%E9%81%8B%3C/text%3E%3C/svg%3E">
@@ -179,43 +179,55 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 .locked li{filter:none;user-select:auto}
 .locked li.hit{border:2px solid var(--acc);color:var(--ink);font-weight:700}
 @media(max-width:760px){#focus{grid-template-columns:minmax(0,1fr)}#focus .topic{min-height:64px}.locked{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* ── 2026-12-25 첫 화면: 같은 날, 다른 사주 비교 → 입력 → 몇 개 → 애쓴 것 ── */
+.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px clamp(20px,4vw,48px)}
+.cmp-t{align-self:end}.cmp-b{align-self:start}
+.cards{grid-column:2;grid-row:1/span 2;align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.card{margin:0;background:#ffffff14;border:1px solid #e3c27a55;border-radius:16px;padding:14px 12px;text-align:center}
+.card .d{font-size:13px;color:#d4c8ec}
+.card .w{font:900 clamp(18px,2.2vw,24px)/1.3 "Noto Serif KR",serif;color:var(--gold)}
+.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0}
+.mini span{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;color:#fff;font:900 clamp(17px,2.4vw,26px)/1 "Noto Serif KR",serif}
+.card .e{font-weight:700;font-size:15px;line-height:1.4}
+#h1{margin:0}.cmp .lede{margin:8px 0 0;font-size:18px}
+.fact{font:700 18px/1.5 "Noto Sans KR",sans-serif;margin:0 0 12px}
+.src{font-size:12px;line-height:1.55;color:#d4c8ec;margin:12px 0 0;max-width:46ch}
+.hint{margin:10px 0 0}
+.cnt{font:900 clamp(28px,5vw,42px)/1.25 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0}
+.cnt-e{font-weight:700;font-size:18px;margin:6px 0 0}.cnt-n{margin:6px 0 0}.cnt-q{font-weight:700;margin:14px 0 0}.cnt-q[hidden]{display:none}
+#sq[hidden]{display:none}
+.h1{font:900 clamp(28px,5vw,42px)/1.15 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
+@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.cards{grid-column:1;grid-row:auto;gap:8px}.card{padding:10px 8px}.mini{gap:3px;margin:8px 0}.cmp .main{width:100%;justify-content:center}.cmp .lede{margin-top:4px}}
 </style>
 </head>
 <body>
 <header class="band top">
   <div class="wrap">
     <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 운영</span></div>
-    <div class="hero">
-      <div>
-        <h1 id="h1">올해, 애쓴 만큼 남으셨어요?</h1>
-        <p class="lede">올해 제일 애쓴 것 하나만 골라 주세요. 그 이야기가 2027년에 어떻게 이어지는지 무료로 먼저 짚어 드려요. 회원가입은 필요 없어요.</p>
+    <div class="cmp">
+      <div class="cmp-t">
+        <h1 id="h1">올해, 애쓴 만큼<br>남으셨어요?</h1>
+        <p class="lede">같은 날 태어난 두 사람도 사주는 이렇게 달라요. 그럼 나는요?</p>
       </div>
-      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자"><figcaption><b>월하낭자</b><br>올해 제일 애쓴 건 뭐예요?</figcaption></figure>
-    </div>
-    <div class="topics" id="focus" role="group" aria-label="올해 제일 애쓴 것 고르기">
-      <button type="button" class="topic" data-f="money" aria-pressed="false">돈<small>벌고, 모으고, 메우느라</small></button>
-      <button type="button" class="topic" data-f="job" aria-pressed="false">일<small>버티고, 옮기고, 키우느라</small></button>
-      <button type="button" class="topic" data-f="love" aria-pressed="false">사랑<small>만나고, 맞추고, 기다리느라</small></button>
-    </div>
-    <div class="others" id="topics" role="group" aria-label="다른 운세 보기">
-      <span>다른 게 궁금하면</span>
-      <button type="button" data-t="jan" aria-pressed="false">1월 운세</button>
-      <button type="button" data-t="money" aria-pressed="false">재물운</button>
-      <button type="button" data-t="love" aria-pressed="false">연애운</button>
-      <button type="button" data-t="job" aria-pressed="false">직업·이직</button>
-      <button type="button" data-t="match" aria-pressed="false">궁합</button>
+      <div class="cards" id="cmpcards"></div>
+      <div class="cmp-b">
+        <p class="fact">다섯 기운이 다 있는 사주는<br>열 개 중 세 개쯤이에요.</p>
+        <button class="main" type="button" id="start">내 사주에는 몇 개 있을까? →</button>
+        <p class="src">1960~2005년 날짜와 태어난 시간을 모두 짝지어 세어 봤어요(30.5%). 사람을 조사한 건 아니에요. 위 두 사주는 예시예요.</p>
+      </div>
     </div>
   </div>
 </header>
 
 <form class="band step in" id="sb" autocomplete="off" hidden>
   <div class="wrap">
-    <h2 id="sbt">생일만 알려 주세요</h2>
+    <h2 id="sbt">생일과 태어난 시간을<br>알려 주세요</h2>
     <div class="bgrid">
       <label class="full">생년월일<input id="bd8" inputmode="numeric" maxlength="10" placeholder="예: 19950314" aria-describedby="berr"></label>
       <label>태어난 시<select id="h"></select></label>
       <label>성별<span class="seg" role="group" aria-label="성별"><button type="button" data-g="f" aria-pressed="true">여성</button><button type="button" data-g="m" aria-pressed="false">남성</button></span></label>
     </div>
+    <p class="note hint">시간이 바뀌면 빠지는 기운이 달라질 수 있어요.</p>
     <details class="more">
       <summary>정확도 높이기 (선택)</summary>
       <div class="cal" style="margin-top:10px">
@@ -236,11 +248,46 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     </details>
     <p class="err2" id="berr" role="alert"></p>
     <div class="go">
-      <button class="main" type="submit">월하낭자와 이야기 시작</button>
+      <button class="main" type="submit" id="go">내 기운 세어 보기</button>
       <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 여기까지는 아무것도 저장하지 않아요.</span>
     </div>
   </div>
 </form>
+
+<section class="band step" id="sg" hidden>
+  <div class="wrap">
+    <p class="cnt" id="cnt"></p>
+    <p class="cnt-e" id="cnte"></p>
+    <p class="cnt-n" id="cntn"></p>
+    <p class="cnt-q" id="cntq"></p>
+    <p class="note" id="cnth" hidden>태어난 시를 빼고 여섯 글자로만 셌어요. 시간을 알면 개수가 달라질 수 있어요.</p>
+  </div>
+</section>
+
+<section class="band top" id="sq" hidden>
+  <div class="wrap">
+    <div class="hero">
+      <div>
+        <h2 class="h1" id="sqt">올해 제일 애쓴 건<br>무엇이었나요?</h2>
+        <p class="lede">하나만 골라 주세요. 그 이야기가 2027년에 어떻게 이어지는지 무료로 먼저 짚어 드려요. 회원가입은 필요 없어요.</p>
+      </div>
+      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자" loading="lazy"><figcaption><b>월하낭자</b><br>하나만 골라 주세요</figcaption></figure>
+    </div>
+    <div class="topics" id="focus" role="group" aria-label="올해 제일 애쓴 것 고르기">
+      <button type="button" class="topic" data-f="money" aria-pressed="false">돈<small>벌고, 모으고, 메우느라</small></button>
+      <button type="button" class="topic" data-f="job" aria-pressed="false">일<small>버티고, 옮기고, 키우느라</small></button>
+      <button type="button" class="topic" data-f="love" aria-pressed="false">사랑<small>만나고, 맞추고, 기다리느라</small></button>
+    </div>
+    <div class="others" id="topics" role="group" aria-label="다른 운세 보기">
+      <span>다른 게 궁금하면</span>
+      <button type="button" data-t="jan" aria-pressed="false">1월 운세</button>
+      <button type="button" data-t="money" aria-pressed="false">재물운</button>
+      <button type="button" data-t="love" aria-pressed="false">연애운</button>
+      <button type="button" data-t="job" aria-pressed="false">직업·이직</button>
+      <button type="button" data-t="match" aria-pressed="false">궁합</button>
+    </div>
+  </div>
+</section>
 
 <section class="band step" id="sc2" hidden>
   <div class="wrap">
@@ -723,7 +770,7 @@ $("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).j
 $("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
 $("kakao").href = CONFIG.KAKAO_URL;
 
-let focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
+let preset = null, focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function show(id, scroll = true) { const el = $(id); el.hidden = false; if (scroll) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
@@ -735,22 +782,47 @@ const FOCUS = {
   job: { word: "일", ch: "직업운", back: "돌아온 것", ask: "내년에도 같은 자리에서 같은 방식으로 애쓰실 건가요?", keep: "내년에도 이 방식이 그대로 통할까요?" },
   love: { word: "사랑", ch: "연애운", back: "돌아온 마음", ask: "내년에도 같은 방식으로 마음을 쓰실 건가요?", keep: "내년에도 이 흐름이 그대로 이어질까요?" },
 };
-function pickFocus(f) {
-  pickTopic("year"); focus = f;
-  document.querySelectorAll("#focus .topic").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f === f)));
-  $("sbt").textContent = `올해 ${FOCUS[f].word}에 애쓰셨군요. 생일만 알려 주세요`;
-}
-$("focus").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) pickFocus(b.dataset.f); });
-function pickTopic(t, scroll = true) {
-  topic = t; focus = null;
-  document.querySelectorAll("#focus .topic, #topics button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.t === t)));
-  $("sbt").textContent = `${TOPIC[t].label}, 생일만 알려 주세요`;
+const markPicks = () => document.querySelectorAll("#focus .topic, #topics button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f ? b.dataset.f === focus : !focus && b.dataset.t === topic)));
+// 결과 한 줄을 본 뒤 고르는 곳: 고르면 바로 이야기로 이어져요.
+function pick(t, f = null) {
+  if (busy) return;
+  topic = t; focus = f; markPicks();
   document.title = `사주콕콕 · ${TOPIC[t].label}`;
-  hideFrom(["sc2", "sr", "sp"]);
+  T = teaser(TOPIC[t].p, res, gender, JAN);
+  startChat();
+}
+$("focus").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) pick("year", b.dataset.f); });
+$("topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pick(b.dataset.t); });
+function openForm(scroll = true) {
+  hideFrom(["sg", "sq", "sc2", "sr", "sp"]);
   show("sb", scroll);
   if (scroll) setTimeout(() => $("bd8").focus({ preventScroll: true }), reduce ? 0 : 400);
 }
-$("topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) pickTopic(b.dataset.t); });
+$("start").addEventListener("click", () => {
+  if (busy) return;
+  preset = null; topic = null; focus = null; markPicks();
+  $("sbt").innerHTML = "생일과 태어난 시간을<br>알려 주세요";
+  openForm();
+});
+// 비교 두 칸: 같은 1990.05.15, 시간만 다르게. 빈 기운도 엔진이 계산한 값을 그대로 써요.
+const EL_EASY = ["나무", "불", "흙", "쇠", "물"];
+const empties = (r) => r.elements.map((n, i) => (n ? "" : EL_EASY[i])).filter(Boolean);
+$("cmpcards").innerHTML = [[8, "아침 8시생"], [16, "오후 4시생"]].map(([hour, w]) => {
+  const r = computeSaju({ lunar: false, leap: false, year: 1990, month: 5, day: 15, hour, minute: 0, city: "서울", solarCorrection: true, yajasi: false });
+  const ps = ["hour", "day", "month", "year"].map((k) => pillarText(r.pillars[k])), e = empties(r);
+  const cell = (c, el) => `<span style="background:${EL_COL[el]}">${c}</span>`;
+  return `<figure class="card"><div class="d">1990.05.15</div><div class="w">${w}</div><div class="mini" aria-hidden="true">${ps.map((p) => cell(p.hanja[0], STEM_EL[p.stem])).join("")}${ps.map((p) => cell(p.hanja[1], BRANCH_EL[p.branch])).join("")}</div><figcaption class="e">${e.length > 1 ? e.join("·") + "이" : e[0] + "만"}<br>비어 있음</figcaption></figure>`;
+}).join("");
+function showCount() {
+  const e = empties(res), n = 5 - e.length, noHour = state().hour === null;
+  $("cnt").textContent = `다섯 기운 중 ${n}개`;
+  $("cnte").textContent = e.length ? `비어 있는 기운: ${e.join("·")}` : noHour ? "여섯 글자 안에 다섯 기운이 다 있어요." : "열 개 중 세 개쯤 있는 사주예요.";
+  $("cntn").textContent = e.length ? "비었다고 나쁜 건 아니에요." : "다 있다고 더 좋은 건 아니에요.";
+  $("cnth").hidden = !noHour; $("cntq").hidden = !!preset;
+  // 무료 풀이(year)가 실제로 쓰는 값: 태어난 날 천간 × 2027 정미년 천간(정화 = 불)
+  const me = EL_EASY[STEM_EL[res.dayStem]];
+  $("cntq").textContent = `내년은 태어난 날의 글자로 먼저 봐요. 나는 ‘${me}’, 2027년${me === "불" ? "도" : "은"} ‘불’이에요.`;
+}
 
 // ── 2. 생일 3칸 ──
 document.querySelector(".bgrid .seg").addEventListener("click", (e) => {
@@ -785,8 +857,11 @@ $("sb").addEventListener("submit", (e) => {
   if (!valid(s)) { $("berr").textContent = "생년월일 8자리를 확인해 주세요 (예: 19950314)."; $("bd8").focus(); return; }
   try { res = computeSaju(s); } catch (err) { $("berr").textContent = err.message; return; }
   $("berr").textContent = "";
-  T = teaser(TOPIC[topic].p, res, gender, JAN);
-  startChat();
+  if (busy) return;
+  showCount(); hideFrom(["sq", "sc2", "sr", "sp"]);
+  if (preset) { topic = preset; focus = null; T = teaser(TOPIC[topic].p, res, gender, JAN); startChat(false); }
+  else { topic = null; focus = null; markPicks(); $("sq").hidden = false; }
+  show("sg");
 });
 
 // ── 사주 계산값 (AI에게 보내는 것: 생년월일은 보내지 않고 계산 결과만) ──
@@ -821,11 +896,11 @@ function addMsg(html, me = false) {
   d.innerHTML = me ? `<p>${html}</p>` : `<img src="${GUIDE}" alt="" width="40" height="40"><p>${html}</p>`;
   $("log").append(d); return d;
 }
-function startChat() {
+function startChat(scroll = true) {
   turns = []; $("log").innerHTML = ""; $("choices").innerHTML = ""; $("own").hidden = true;
   hideFrom(["sr", "sp"]);
   $("sct").textContent = `월하낭자와 ${TOPIC[topic].label} 이야기`;
-  show("sc2");
+  show("sc2", scroll);
   next();
 }
 async function ask() {
@@ -960,7 +1035,7 @@ $("palt").addEventListener("click", (e) => { const a = e.target.closest("a[data-
 
 // 예전 홍보 링크(?p=상품키)로 들어오면 그 고민을 미리 골라 둬요.
 const qp = FROM_P[QS.get("p")];
-if (qp && qp !== "year") pickTopic(qp, false); // 신년운세는 첫 화면에서 돈·일·사랑부터 고르게 해요
+if (qp && qp !== "year") { preset = topic = qp; $("sbt").textContent = `${TOPIC[qp].label}, 생일만 알려 주세요`; document.title = `사주콕콕 · ${TOPIC[qp].label}`; openForm(false); } // 신년운세는 첫 화면에서 돈·일·사랑부터 고르게 해요
 }
 </script>
 </body>
