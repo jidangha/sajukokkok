@@ -194,6 +194,11 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 .src{font-size:12px;line-height:1.55;color:#d4c8ec;margin:12px 0 0;max-width:46ch}
 .hint{margin:10px 0 0}
 .cnt{font:900 clamp(28px,5vw,42px)/1.25 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0}
+.cnt-t{margin:10px 0 0;font-size:17px}.cnt-t b{font-size:18px}
+.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}.vs[hidden],.toc8[hidden]{display:none}
+.vs>div{border:1px solid #8886;border-radius:12px;padding:12px}.vs b{display:block;font-size:15px;margin:0 0 6px}.vs ul{margin:0;padding-left:1.1em;font-size:14px;line-height:1.5}.vs li{margin:3px 0}
+.vs .paid{border:2px solid var(--gold)}
+.toc8{margin:16px 0 0}.toc8 p{font-weight:700;margin:0 0 6px}.toc8 ol{margin:0;padding-left:1.5em;columns:2;column-gap:18px;font-size:15px}.toc8 li{margin:0 0 5px;break-inside:avoid}.toc8 li.hit{font-weight:700}
 .cnt-e{font-weight:700;font-size:18px;margin:6px 0 0}.cnt-n{margin:6px 0 0}.cnt-q{font-weight:700;margin:14px 0 0}.cnt-q[hidden]{display:none}
 #sq[hidden]{display:none}
 .h1{font:900 clamp(28px,5vw,42px)/1.15 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
@@ -249,7 +254,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     <p class="err2" id="berr" role="alert"></p>
     <div class="go">
       <button class="main" type="submit" id="go">내 기운 세어 보기</button>
-      <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 여기까지는 아무것도 저장하지 않아요.</span>
+      <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 넣은 생일은 이 화면에서 계산만 하고, 저장하거나 보내지 않아요.</span>
     </div>
   </div>
 </form>
@@ -257,6 +262,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 <section class="band step" id="sg" hidden>
   <div class="wrap">
     <p class="cnt" id="cnt"></p>
+    <p class="cnt-t" id="cntt"></p>
     <p class="cnt-e" id="cnte"></p>
     <p class="cnt-n" id="cntn"></p>
     <p class="cnt-q" id="cntq"></p>
@@ -319,7 +325,12 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
       <h2 id="pname"></h2>
       <div class="price"><span id="pprice"></span><small>PDF · 이메일</small></div>
       <ul class="tidy" id="pinc"></ul>
+      <div class="vs" id="pvs" hidden>
+        <div><b>무료로 본 것</b><ul><li id="pvs8"></li><li>다섯 기운이 몇 개 있는지</li><li>2027년이 나에게 어떤 해인지 짧은 풀이</li></ul></div>
+        <div class="paid"><b>신년운세에 있는 것</b><ul><li>성격부터 한 해 정리까지 여덟 장</li><li>연애·재물·직업·건강을 한 장씩 따로</li><li>이메일로 받아 두고 보는 PDF</li></ul></div>
+      </div>
       <p class="promise" id="pby"></p>
+      <div class="toc8" id="ptoc" hidden><p>신년운세는 이렇게 여덟 장이에요</p><ol id="ptocl"></ol></div>
       <div class="go pay">
         <a class="main" id="paybtn" href="#" target="_blank" rel="noopener">결제 페이지로 이동해요 →</a>
         <small>사주콕콕 스토어(식스샵) 결제 페이지가 새 창으로 열려요.</small>
@@ -728,6 +739,7 @@ const $ = (id) => document.getElementById(id);
 // ── 운영 설정 ── AI_URL: 맛보기 대화 서버 주소(Cloudflare Workers). 비어 있으면 정해진 문장으로 대화해요.
 const CONFIG = {
   AI_URL: "",
+  COUNT_URL: "https://sajukokkok-count.pages.dev/hit",
   KAKAO_URL: "https://pf.kakao.com/_JxjxkzX/chat",
 };
 const QS = new URLSearchParams(location.search);
@@ -735,6 +747,16 @@ const QS = new URLSearchParams(location.search);
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && QS.get("ai")) CONFIG.AI_URL = QS.get("ai");
 const UTM = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "s"].map((k) => [k, QS.get(k) || sessionStorage.getItem(k) || ""]));
 for (const [k, v] of Object.entries(UTM)) if (v) sessionStorage.setItem(k, v);
+// 사람 수만 세기: "단계|들어온 곳"만 보내요. 생일·이름은 보내지 않고, 하루 한 번만 세려고 내 브라우저에 날짜만 적어 둬요.
+const counted = {};
+function hit(step) {
+  if (!CONFIG.COUNT_URL || location.hostname !== "jidangha.github.io") return;
+  const day = new Date(Date.now() + 324e5).toISOString().slice(0, 10), k = "sk-count-" + step;
+  try { if (counted[step] === day || localStorage.getItem(k) === day) return; localStorage.setItem(k, day); } catch {}
+  counted[step] = day;
+  try { fetch(CONFIG.COUNT_URL, { method: "POST", body: `${step}|${UTM.utm_source}`, keepalive: true, credentials: "omit" }).catch(() => {}); } catch {}
+}
+hit("visit");
 
 const TOPIC = {
   year: { label: "신년운세", p: "year", alt: null },
@@ -806,6 +828,7 @@ $("start").addEventListener("click", () => {
 });
 // 비교 두 칸: 같은 1990.05.15, 시간만 다르게. 빈 기운도 엔진이 계산한 값을 그대로 써요.
 const EL_EASY = ["나무", "불", "흙", "쇠", "물"];
+const EL_GOOD = ["새로 시작하고 뻗어 나가는 힘", "마음먹은 걸 밖으로 드러내는 힘", "버티고 받아 주는 힘", "맺고 끊는 힘", "깊이 생각하고 스며드는 힘"];
 const empties = (r) => r.elements.map((n, i) => (n ? "" : EL_EASY[i])).filter(Boolean);
 $("cmpcards").innerHTML = [[8, "아침 8시생"], [16, "오후 4시생"]].map(([hour, w]) => {
   const r = computeSaju({ lunar: false, leap: false, year: 1990, month: 5, day: 15, hour, minute: 0, city: "서울", solarCorrection: true, yajasi: false });
@@ -816,7 +839,10 @@ $("cmpcards").innerHTML = [[8, "아침 8시생"], [16, "오후 4시생"]].map(([
 function showCount() {
   const e = empties(res), n = 5 - e.length, noHour = state().hour === null;
   $("cnt").textContent = `다섯 기운 중 ${n}개`;
-  $("cnte").textContent = e.length ? `비어 있는 기운: ${e.join("·")}` : noHour ? "여섯 글자 안에 다섯 기운이 다 있어요." : "열 개 중 세 개쯤 있는 사주예요.";
+  // 강점(가장 많은 기운) 먼저, 그다음 비어 있는 기운
+  const max = Math.max(...res.elements), top = res.elements.flatMap((c, i) => (c === max ? [i] : []));
+  $("cntt").innerHTML = top.length > 2 ? "<b>한쪽으로 몰리지 않고 고르게 들어 있어요.</b>" : `<b>가장 많은 기운: ${top.map((i) => EL_EASY[i]).join("·")} (${top.length > 1 ? "각각 " : ""}${max}개)</b><br>${top.map((i) => `${EL_EASY[i]}${i === 0 || i === 3 ? "는" : "은"} ${EL_GOOD[i]}`).join(", ")}으로 봐요.`;
+  $("cnte").textContent = e.length ? `비어 있는 기운: ${e.join("·")}` : noHour ? "여섯 글자 안에 다섯 기운이 다 있어요." : "다섯 기운이 다 있어요. 사주 열 개 중 세 개쯤이에요.";
   $("cntn").textContent = e.length ? "비었다고 나쁜 건 아니에요." : "다 있다고 더 좋은 건 아니에요.";
   $("cnth").hidden = !noHour; $("cntq").hidden = !!preset;
   // 무료 풀이(year)가 실제로 쓰는 값: 태어난 날 천간 × 2027 정미년 천간(정화 = 불)
@@ -858,6 +884,7 @@ $("sb").addEventListener("submit", (e) => {
   try { res = computeSaju(s); } catch (err) { $("berr").textContent = err.message; return; }
   $("berr").textContent = "";
   if (busy) return;
+  hit("result");
   showCount(); hideFrom(["sq", "sc2", "sr", "sp"]);
   if (preset) { topic = preset; focus = null; T = teaser(TOPIC[topic].p, res, gender, JAN); startChat(false); }
   else { topic = null; focus = null; markPicks(); $("sq").hidden = false; }
@@ -1008,6 +1035,10 @@ $("more").addEventListener("click", () => {
   $("pinc").innerHTML = P.toc.map((x) => `<li>${esc(x)}</li>`).join("");
   $("pby").textContent = topic === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : "생년월일시로 뽑은 풀이예요. 결과를 단정하지 않아요.";
   $("paybtn").href = P.url;
+  // 신년운세만: 무료와 비교 두 칸 + 결제 버튼 바로 위 여덟 장 목차
+  const yr = t.p === "year"; $("pvs").hidden = $("ptoc").hidden = !yr; $("pinc").hidden = yr;
+  $("pvs8").textContent = `내 사주 ${state().hour === null ? "여섯" : "여덟"} 글자`;
+  $("ptocl").innerHTML = P.toc.map((x) => `<li${focus && x === FOCUS[focus].ch ? ' class="hit"' : ""}>${esc(x)}</li>`).join("");
   if (t.alt) { const A = PRODUCTS[t.alt[0]]; $("palt").innerHTML = `${t.alt[1]} → <a href="${A.url}" target="_blank" rel="noopener" data-alt="${t.alt[0]}">${esc(A.name)} ${A.price.toLocaleString("ko-KR")}원 (결제 페이지로 이동해요)</a>`; $("palt").hidden = false; }
   else $("palt").hidden = true;
   $("copied").hidden = true;
@@ -1030,8 +1061,8 @@ async function copyFor(key) {
   $("copied").textContent = ok ? "생일 정보를 복사해 뒀어요. 결제를 마치면 카카오톡 채널에 붙여 넣어 보내 주세요." : "결제를 마치면 카카오톡 채널로 생년월일·태어난 시·성별을 보내 주세요.";
   $("copied").hidden = false;
 }
-$("paybtn").addEventListener("click", () => copyFor(TOPIC[topic].p));
-$("palt").addEventListener("click", (e) => { const a = e.target.closest("a[data-alt]"); if (a) copyFor(a.dataset.alt); });
+$("paybtn").addEventListener("click", () => { hit("pay"); copyFor(TOPIC[topic].p); });
+$("palt").addEventListener("click", (e) => { const a = e.target.closest("a[data-alt]"); if (a) { hit("pay"); copyFor(a.dataset.alt); } });
 
 // 예전 홍보 링크(?p=상품키)로 들어오면 그 고민을 미리 골라 둬요.
 const qp = FROM_P[QS.get("p")];
