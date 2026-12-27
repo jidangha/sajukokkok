@@ -204,6 +204,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 #sq[hidden]{display:none}
 .h1{font:900 clamp(28px,5vw,42px)/1.15 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
 @media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.cards{grid-column:1;grid-row:auto;gap:8px}.card{padding:10px 8px}.mini{gap:3px;margin:8px 0}.cmp .main{width:100%;justify-content:center}.cmp .lede{margin-top:4px}}
+.msg{scroll-margin-top:14px}.linkbtn{background:none;border:0;padding:6px 2px;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}.msg a{color:inherit;font-weight:700}
 </style>
 </head>
 <body>
@@ -256,6 +257,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     <div class="go">
       <button class="main" type="submit" id="go">내 기운 세어 보기</button>
       <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 넣은 생일은 이 화면에서 계산만 하고, 저장하거나 보내지 않아요.</span>
+      <span class="note" id="aiask" hidden>다음은 월하낭자와 대화예요. AI가 사주 여덟 글자와 고른 답을 받아 써요. <button type="button" class="linkbtn" id="aioff" aria-pressed="false">미리 써 둔 풀이로 볼래요</button></span>
     </div>
   </div>
 </form>
@@ -299,6 +301,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 <section class="band step" id="sc2" hidden>
   <div class="wrap">
     <h2 id="sct">월하낭자와 짧은 이야기</h2>
+    <p class="note" id="ainote" hidden>AI가 사주 계산 결과를 보고 쓰는 대화예요. 이름이나 연락처는 적지 말아 주세요.</p>
     <div class="chat" id="log" aria-live="polite"></div>
     <div class="choices" id="choices" role="group" aria-label="답 고르기"></div>
     <form class="own" id="own" hidden><input id="ownt" maxlength="40" placeholder="직접 적기 (40자 이내)" aria-label="직접 적기"><button type="submit">보내기</button></form>
@@ -345,7 +348,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 
 <footer class="band">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
-    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · 무료 맛보기는 사주 계산값에 맞춰 미리 써 둔 풀이예요 · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
+    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · 무료 맛보기 대화는 AI가 사주 계산값을 보고 써요(연결이 안 되면 미리 써 둔 풀이) · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
   </div>
 </footer>
 
@@ -739,10 +742,12 @@ function teaser(key, res, gender, JAN) {
 const $ = (id) => document.getElementById(id);
 // ── 운영 설정 ── AI_URL: 맛보기 대화 서버 주소(Cloudflare Workers). 비어 있으면 정해진 문장으로 대화해요.
 const CONFIG = {
-  AI_URL: "",
+  AI_URL: "https://sajukokkok-ai.sajukokkok-ai.workers.dev",
   COUNT_URL: "https://sajukokkok-count.pages.dev/hit",
   KAKAO_URL: "https://pf.kakao.com/_JxjxkzX/chat",
 };
+// 해가 바뀌면(한국 시간 2027년 1월 1일) '올해·내년'을 '지난해·올해'로 바꿔 말해요.
+const NY = Date.now() >= Date.UTC(2026, 11, 31, 15), Y1 = NY ? "지난해" : "올해", Y2 = NY ? "올해" : "내년", Y2D = NY ? "올해도" : "내년에도", Y2N = NY ? "올해는" : "내년에는";
 const QS = new URLSearchParams(location.search);
 // 로컬 시험용: localhost에서만 ?ai=주소 로 서버를 바꿔 볼 수 있어요.
 if (/^(localhost|127\.0\.0\.1)$/.test(location.hostname) && QS.get("ai")) CONFIG.AI_URL = QS.get("ai");
@@ -759,6 +764,11 @@ function hit(step) {
 }
 hit("visit");
 
+if (NY) {
+  document.title = document.title.replace("올해", Y1);
+  for (const id of ["h1", "sqt"]) $(id).innerHTML = $(id).innerHTML.replace("올해", Y1);
+  $("focus").setAttribute("aria-label", "지난해 제일 애쓴 것 고르기");
+}
 const TOPIC = {
   year: { label: "신년운세", p: "year", alt: null },
   jan: { label: "1월 운세", p: "jan", alt: null },
@@ -793,17 +803,23 @@ $("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).j
 $("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
 $("kakao").href = CONFIG.KAKAO_URL;
 
-let preset = null, focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false, aiOn = !!CONFIG.AI_URL;
+let preset = null, focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false;
 const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
 const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
 function show(id, scroll = true) { const el = $(id); el.hidden = false; if (scroll) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
 const hideFrom = (ids) => ids.forEach((x) => ($(x).hidden = true));
 
+// AI를 쓰는 때: 서버가 있고, 손님이 끄지 않았고, 한도에 걸리지 않았고, 이번 대화에서 시간 초과가 없을 때
+let userOff = false, limited = false, slow = false;
+const useAI = () => !!CONFIG.AI_URL && !userOff && !limited && !slow;
+$("aiask").hidden = !CONFIG.AI_URL;
+$("aioff").addEventListener("click", () => { userOff = !userOff; $("aioff").textContent = userOff ? "미리 써 둔 풀이로 보여 드릴게요 (월하낭자와 대화로 바꾸기)" : "미리 써 둔 풀이로 볼래요"; $("aioff").setAttribute("aria-pressed", String(userOff)); });
+
 // ── 1. 고민 버튼 ──
 const FOCUS = {
-  money: { word: "돈", ch: "재물운", back: "돌아온 돈", ask: "내년에도 같은 방식으로 버실 건가요?", keep: "내년에도 이 방식이 그대로 통할까요?" },
-  job: { word: "일", ch: "직업운", back: "돌아온 것", ask: "내년에도 같은 자리에서 같은 방식으로 애쓰실 건가요?", keep: "내년에도 이 방식이 그대로 통할까요?" },
-  love: { word: "사랑", ch: "연애운", back: "돌아온 마음", ask: "내년에도 같은 방식으로 마음을 쓰실 건가요?", keep: "내년에도 이 흐름이 그대로 이어질까요?" },
+  money: { word: "돈", ch: "재물운", back: "돌아온 돈", ask: `${Y2D} 같은 방식으로 버실 건가요?`, keep: `${Y2D} 이 방식이 그대로 통할까요?` },
+  job: { word: "일", ch: "직업운", back: "돌아온 것", ask: `${Y2D} 같은 방식으로 애쓰실 건가요?`, keep: `${Y2D} 이 방식이 그대로 통할까요?` },
+  love: { word: "사랑", ch: "연애운", back: "돌아온 마음", ask: `${Y2D} 같은 방식으로 마음을 쓰실 건가요?`, keep: `${Y2D} 이 흐름이 그대로 이어질까요?` },
 };
 const markPicks = () => document.querySelectorAll("#focus .topic, #topics button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f ? b.dataset.f === focus : !focus && b.dataset.t === topic)));
 // 결과 한 줄을 본 뒤 고르는 곳: 고르면 바로 이야기로 이어져요.
@@ -848,7 +864,7 @@ function showCount() {
   $("cnth").hidden = !noHour; $("cntq").hidden = !!preset;
   // 무료 풀이(year)가 실제로 쓰는 값: 태어난 날 천간 × 2027 정미년 천간(정화 = 불)
   const me = EL_EASY[STEM_EL[res.dayStem]];
-  $("cntq").textContent = `내년은 태어난 날의 글자로 먼저 봐요. 나는 ‘${me}’, 2027년${me === "불" ? "도" : "은"} ‘불’이에요.`;
+  $("cntq").textContent = `${NY ? "올해는" : "내년은"} 태어난 날의 글자로 먼저 봐요. 나는 ‘${me}’, 2027년${me === "불" ? "도" : "은"} ‘불’이에요.`;
 }
 
 // ── 2. 생일 3칸 ──
@@ -882,9 +898,9 @@ $("sb").addEventListener("submit", (e) => {
   e.preventDefault();
   const s = state();
   if (!valid(s)) { $("berr").textContent = "생년월일 8자리를 확인해 주세요 (예: 19950314)."; $("bd8").focus(); return; }
+  if (busy) return;
   try { res = computeSaju(s); } catch (err) { $("berr").textContent = err.message; return; }
   $("berr").textContent = "";
-  if (busy) return;
   hit("result");
   showCount(); hideFrom(["sq", "sc2", "sr", "sp"]);
   if (preset) { topic = preset; focus = null; T = teaser(TOPIC[topic].p, res, gender, JAN); startChat(false); }
@@ -905,15 +921,18 @@ function sajuFacts() {
     "십신 묶음": Object.entries(c).map(([k, v]) => `${k} ${v}`).join(" · "),
     "성별": gender === "f" ? "여성" : "남성",
     "2027 정미년 천간 丁이 나에게": y,
-    "2027년 1월(신축월) 천간 辛이 나에게": j,
+    ...(topic === "jan" ? { "2027년 1월(신축월) 천간 辛이 나에게": j } : {}),
     "주제 계산값": T.lab,
     "주제 키워드": T.kw,
     "주제 풀이 한 줄": T.line,
     "해 볼 한 가지 예시": T.todo,
   };
   if (T.extra) f["덧붙임"] = T.extra;
+  if (focus) f["애쓴 것과 이어지는 2027년 풀이"] = FLINE[GOD5[y]][focus];
   if (s.hour === null) f["주의"] = "태어난 시를 몰라 시주 없이 여섯 글자로 봄";
   if (topic === "match") f["주의 "] = "상대방 생일은 아직 없음. 내 원국만으로 맞는 기운을 짚을 것";
+  // 풀이 문장 속 '올해'는 2027년 이야기라 헷갈리지 않게 바꿔 보내요.
+  for (const k in f) f[k] = String(f[k]).replaceAll("올해", "2027년");
   return f;
 }
 
@@ -924,31 +943,33 @@ function addMsg(html, me = false) {
   d.innerHTML = me ? `<p>${html}</p>` : `<img src="${GUIDE}" alt="" width="40" height="40"><p>${html}</p>`;
   $("log").append(d); return d;
 }
+const AINOTE = $("ainote").textContent;
 function startChat(scroll = true) {
   turns = []; $("log").innerHTML = ""; $("choices").innerHTML = ""; $("own").hidden = true;
   hideFrom(["sr", "sp"]);
+  slow = typed = false; $("ainote").textContent = AINOTE; $("ainote").hidden = !useAI();
   $("sct").textContent = `월하낭자와 ${TOPIC[topic].label} 이야기`;
   show("sc2", scroll);
-  next();
+  next(scroll);
 }
 async function ask() {
-  if (aiOn && !focus) {
+  if (useAI()) {
     try {
       const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 15000);
-      const r = await fetch(CONFIG.AI_URL.replace(/\/$/, "") + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic, saju: sajuFacts(), turns }), signal: ctl.signal });
+      const r = await fetch(CONFIG.AI_URL.replace(/\/$/, "") + "/chat", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ topic, focus, saju: sajuFacts(), turns }), signal: ctl.signal });
       clearTimeout(tm);
       if (r.ok) return { ...(await r.json()), ai: true };
       const j = await r.json().catch(() => ({}));
-      if (j.error === "daily_limit" || j.error === "monthly_limit" || j.error === "no_key") aiOn = false; // 오늘은 정해진 문장으로
-    } catch { /* 시간 초과·연결 실패 → 정해진 문장 */ }
+      if (j.error === "daily_limit" || j.error === "monthly_limit" || j.error === "no_key") limited = true; // 오늘은 정해진 문장으로
+    } catch { slow = true; /* 시간 초과·연결 실패 → 이 대화는 정해진 문장으로 */ }
   }
   return fallback();
 }
 // 신년운세: 고른 것(돈·일·사랑)과 두 번의 답을 그대로 돌려주고, 답 대신 되묻는 말로 끝내요.
 const YA = ["네, 돌아왔어요", "아니요, 적어요", "잘 모르겠어요"];
-const YB = ["올해 들어서요", "2~3년쯤 됐어요", "더 오래됐어요"], YK = ["더 키우고 싶어요", "지금만큼 지키고 싶어요", "아직 모르겠어요"];
-const SINCE = { [YB[0]]: "올해 들어서부터요.", [YB[1]]: "2~3년쯤 됐고요.", [YB[2]]: "꽤 오래된 일이고요." };
-const WISH = { [YK[0]]: "내년엔 더 키우고 싶고요.", [YK[1]]: "내년에도 지금만큼 지키고 싶고요.", [YK[2]]: "내년에 어떻게 할지는 아직 못 정하셨고요." };
+const YB = [NY ? "지난해부터요" : "올해 들어서요", "2~3년쯤 됐어요", "더 오래됐어요"], YK = ["더 키우고 싶어요", "지금만큼 지키고 싶어요", "아직 모르겠어요"];
+const SINCE = { [YB[0]]: `${Y1}부터요.`, [YB[1]]: "2~3년쯤 됐고요.", [YB[2]]: "꽤 오래된 일이고요." };
+const WISH = { [YK[0]]: `${Y2}엔 더 키우고 싶고요.`, [YK[1]]: `${Y2D} 지금만큼 지키고 싶고요.`, [YK[2]]: `${Y2}에 어떻게 할지는 아직 못 정하셨고요.` };
 // 2027년 천간(丁)이 나에게 어떤 기운인지(다섯 묶음) × 고른 것. 대표 검수용 문장이에요.
 const GOD5 = { 비견: "비겁", 겁재: "비겁", 식신: "식상", 상관: "식상", 편재: "재성", 정재: "재성", 편관: "관성", 정관: "관성", 편인: "인성", 정인: "인성" };
 const FLINE = {
@@ -960,13 +981,15 @@ const FLINE = {
 };
 function focusTalk() {
   const F = FOCUS[focus], st = turns.length, a = turns[0]?.a, good = a === YA[0];
-  if (st === 0) return { say: `올해 ${F.word}에 제일 애쓰셨군요.`, question: "그만큼 돌아왔다고 느끼세요?", choices: YA };
+  if (st === 0) return { say: `${Y1} ${F.word}에 제일 애쓰셨군요.`, question: "그만큼 돌아왔다고 느끼세요?", choices: YA };
+  // AI 대화 중간에 연결이 끊겨 넘어온 경우: 고른 답이 정해진 답이 아니어도 말이 이어지게 해요.
+  if (st === 1 && !YA.includes(a)) return { say: "말씀해 주셔서 고마워요.", question: "애쓴 만큼 돌아왔다고 느끼세요?", choices: YA };
   if (st === 1) return good
-    ? { say: "애쓴 만큼 돌아왔다니 다행이에요.", question: "내년에는 어떻게 하고 싶으세요?", choices: YK }
+    ? { say: "애쓴 만큼 돌아왔다니 다행이에요.", question: `${Y2N} 어떻게 하고 싶으세요?`, choices: YK }
     : { say: a === YA[1] ? "애썼는데 적게 돌아왔다고 느끼면 힘이 빠지죠." : "바쁘게 지내다 보면 세어 볼 틈이 없죠.", question: "언제부터 그렇게 느끼셨어요?", choices: YB };
-  const b = turns[1].a, mine = good ? `올해 ${F.word}에 애썼고, 그만큼 돌아왔다고 하셨어요. ${WISH[b]}`
-    : a === YA[1] ? `올해 ${F.word}에 제일 애썼는데 ${F.back === "돌아온 돈" ? "돌아온 돈은" : F.back === "돌아온 마음" ? "돌아온 마음은" : "돌아온 것은"} 적다고 하셨어요. ${SINCE[b]}`
-    : `올해 ${F.word}에 제일 애썼는데 얼마나 돌아왔는지는 모르겠다고 하셨어요. ${SINCE[b]}`;
+  const b = turns[1].a, known = YA.includes(a) && (good ? WISH : SINCE)[b], mine = !known ? `${Y1} ${F.word}에 제일 애쓰셨다고 하셨어요.` : good ? `${Y1} ${F.word}에 애썼고, 그만큼 돌아왔다고 하셨어요. ${WISH[b]}`
+    : a === YA[1] ? `${Y1} ${F.word}에 제일 애썼는데 ${F.back === "돌아온 돈" ? "돌아온 돈은" : F.back === "돌아온 마음" ? "돌아온 마음은" : "돌아온 것은"} 적다고 하셨어요. ${SINCE[b]}`
+    : `${Y1} ${F.word}에 제일 애썼는데 얼마나 돌아왔는지는 모르겠다고 하셨어요. ${SINCE[b]}`;
   return { say: "말씀해 주신 것과 여덟 글자를 나란히 놓아 봤어요.", lines: [`나에게 2027년은 ${ieyo(T.kw)}.`, FLINE[GOD5[tenGod(res.dayStem, 3)]][focus], mine, good ? F.keep : F.ask] };
 }
 function fallback() {
@@ -979,33 +1002,47 @@ function fallback() {
   }
   return { say: "여기까지가 무료로 짚어 드릴 수 있는 흐름이에요.", lines: [`${ieyo(T.kw)}.`, T.line, ...(T.extra ? [T.extra] : []), `그럼 이 흐름을 언제, 어떻게 쓰면 좋을까요?`] };
 }
-async function next() {
+let typed = false; // 직접 적은 글이 있었는지
+const toMsg = (d) => d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
+async function next(follow = true) {
   if (busy) return; busy = true;
   $("choices").innerHTML = ""; $("own").hidden = true;
   const wait = addMsg(`<span class="dots" aria-label="쓰는 중"><i></i><i></i><i></i></span>`);
+  if (turns.length) wait.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
   const minWait = new Promise((r) => setTimeout(r, reduce ? 0 : 700));
   const [o] = await Promise.all([ask(), minWait]);
   wait.remove(); busy = false;
-  if (o.crisis) { addMsg(esc(o.say)); return; }
+  if (o.crisis) return stop109();
+  if (o.ai) $("ainote").hidden = false;
+  else if (!turns.length) $("ainote").hidden = true; // 정해진 문장으로 답할 때는 AI 안내를 숨겨요
+  else if (typed) { $("ainote").textContent = "많이 힘든 날이면 109(자살예방 상담전화, 24시간)에 전화하실 수 있어요."; $("ainote").hidden = false; }
   if (turns.length < 2) {
     pending = o.question;
-    addMsg(`${esc(o.say)}<span class="q">${esc(o.question)}</span>`);
+    const q = addMsg(`${esc(o.say)}<span class="q">${esc(o.question)}</span>`);
     $("choices").innerHTML = o.choices.map((c) => `<button type="button" class="chip" aria-pressed="false">${esc(c)}</button>`).join("");
     if (o.ai) $("own").hidden = false;
+    if (follow) toMsg(q); // 새 질문과 답 버튼이 화면 안에 들어오게
   } else {
     addMsg(esc(o.say));
-    showResult(o.lines);
+    showResult(o.ai && focus ? [...o.lines.slice(0, 3), FOCUS[focus].ask] : o.lines); // 신년운세 마지막 질문은 상품의 그 장과 이어지는 정해진 문장
   }
+}
+const CRISIS = /자살|자해|ㅈㅅ|유서|죽고(만)?싶|죽어버리|죽을래|죽을까(요|생각|해|$)|죽는게(나|낫|편)|죽었으면|안살고싶|살고싶(지|진)(가|도|는)?않|(?<!같이|랑|하고|과|와|에서|에)살기(가|도)?싫|살(아갈|아야할)?(이유|의미)(가|도)?없|살아서(뭐|무엇)|그만살고|사라지고싶|없어지고싶|(내가|저는|제가|나는)(없어|사라)졌으면|목숨을?끊|손목을?(그|긋)|약을?(많이|한꺼번에|다|잔뜩)(먹었|먹을|삼)|약을?모아|극단적(인)?(선택|생각)|(다|모두|전부|모든걸|모든것을|인생을?|삶을?)끝내고싶|뛰어내리|뛰어내릴|옥상에(올라|서있|왔)|(삶|인생)을?포기|생을?마감|세상을?(떠나고|등지고)싶|눈(을)?안뜨고싶|깨어나지않았으면|아침이안왔으면/;
+function stop109() {
+  $("ownt").value = ""; $("choices").innerHTML = ""; $("own").hidden = true;
+  toMsg(addMsg('많이 힘드시면 지금 <a href="tel:109">109</a>(자살예방 상담전화, 24시간)에 전화해 보세요. 누르면 바로 걸 수 있어요.'));
 }
 function answer(a) {
   a = a.trim().slice(0, 40); if (!a || busy) return;
   addMsg(esc(a), true);
+  // 힘든 마음을 적으시면 AI 연결과 상관없이 바로 109를 안내하고 대화를 멈춰요.
+  if (CRISIS.test(a.replace(/[\s.,!?~…·ㅠㅜㅋㅎ]/g, ""))) return stop109();
   turns.push({ q: pending, a });
   $("ownt").value = "";
   next();
 }
 $("choices").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) answer(b.textContent); });
-$("own").addEventListener("submit", (e) => { e.preventDefault(); answer($("ownt").value); });
+$("own").addEventListener("submit", (e) => { e.preventDefault(); typed = true; answer($("ownt").value); });
 
 // ── 4. 무료 맛보기 ──
 function tile(ch, el, ko) { return `<div class="ch" style="background:${EL_COL[el]}">${ch}<small>${ko}·${EL_KO[el]}</small></div>`; }
@@ -1020,7 +1057,7 @@ function showResult(lines) {
   const sd = m.solarDate ? `음력 ${s.year}.${s.leap ? "윤" : ""}${s.month}.${s.day} = 양력 ${m.solarDate.year}.${m.solarDate.month}.${m.solarDate.day} · ` : "";
   $("basis").textContent = sd + (s.hour === null ? "태어난 시를 몰라 시주 없이 여섯 글자로 봤어요" : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime}` : `시계 시각 ${m.localSolarTime}`} 기준`) + ` · ${T.lab}`;
   $("flow").innerHTML = lines.map((l) => `<li>${esc(l)}</li>`).join("");
-  $("lockcap").textContent = focus ? `이 질문의 이어지는 이야기는 ‘${FOCUS[focus].ch}’ 장에 있어요. 리포트는 모두 여덟 장이에요.` : "리포트에서 이어지는 내용";
+  $("lockcap").textContent = focus ? `2027년 ${FOCUS[focus].word} 이야기는 ‘${FOCUS[focus].ch}’ 장에서 더 길게 풀어요. 리포트는 모두 여덟 장이에요.` : "리포트에서 이어지는 내용";
   $("more").textContent = focus ? `내 ${FOCUS[focus].ch}까지 이어서 보기` : "이어서 보기";
   const fut = (P.fut || [["이달의 총운", ""], ["이달의 재물운", ""], ["이달의 이동수", ""], ["이달의 개운법", ""]]).map((x) => x[0]);
   $("locked").innerHTML = fut.slice(0, 8).map((t) => `<li${focus && t === FOCUS[focus].ch ? ' class="hit"' : ""}>${esc(t)}</li>`).join("");
@@ -1055,7 +1092,7 @@ function appId() {
 function applicationText(key) {
   const s = state(), PR = PRODUCTS[key], P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--").join(" ");
   const bd = `${s.lunar ? "음력" : "양력"} ${s.year}-${s.leap ? "윤" : ""}${s.month}-${s.day} ${s.hour === null ? "시간 모름" : `${s.hour}:${String(s.minute).padStart(2, "0")}`}`;
-  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`올해 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...turns.map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
+  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`2026년에 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...turns.map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
 }
 async function copyFor(key) {
   let ok = false; try { await navigator.clipboard.writeText(applicationText(key)); ok = true; } catch {}
