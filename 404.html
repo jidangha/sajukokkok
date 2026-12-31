@@ -5,6 +5,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사주콕콕 · 올해, 애쓴 만큼 남으셨어요?</title>
+
 <meta name="description" content="같은 날 태어난 두 사람도 사주는 달라요. 내 사주부터 세어 보고, 지금 고민에 맞는 풀이를 찾아보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
@@ -172,6 +173,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 .copied[hidden]{display:none}
 @media(max-width:760px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bgrid .full{grid-column:span 2}details.more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.locked{grid-template-columns:minmax(0,1fr)}.choices,.own{margin-left:0}}
 /* ── 2026-12-23 새 순서: 질문 → 스스로 확인 → 되묻기 → 여덟 장 ── */
+.direct{display:grid;gap:8px;justify-items:start;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff26}.direct p{margin:0;font-size:14px;color:#d4c8ec}.direct small{font-size:13px;color:#d4c8ec;line-height:1.5}
 .others{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:#d4c8ec}
 .others button{background:transparent;border:1px solid #e3c27a55;color:var(--bandink);border-radius:99px;min-height:44px;padding:0 14px;font:400 14px "Noto Sans KR",sans-serif;cursor:pointer}
 .others button[aria-pressed=true]{background:var(--gold);color:#241246;border-color:var(--gold)}
@@ -301,6 +303,11 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
       <button type="button" data-t="jan" aria-pressed="false">1월 운세</button>
       <button type="button" data-t="match" aria-pressed="false">궁합</button>
     </div>
+    <div class="direct">
+      <p>셋 중 하나로 못 고르겠다면</p>
+      <button type="button" class="main" id="direct">2027년 한 해 통째로 보기 →</button>
+      <small id="directn">새해 계획 세우기 전에, 한 해를 한 번에.<br>재물·직업·연애에 건강·총운까지, 여덟 장.</small>
+    </div>
   </div>
 </section>
 
@@ -339,7 +346,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
     </div>
   </div>
 </section>
-<div class="paybar" id="paybar" hidden><span><span id="paybart"></span><small id="clock"></small></span><a class="main" id="paybarb" href="#" target="_blank" rel="noopener">이어서 보기</a></div>
+<div class="paybar" id="paybar" hidden><span><span id="paybart"></span><small id="clock"></small></span><a class="main" id="paybarb" href="#" target="_blank" rel="noopener">리포트 받기</a></div>
 
 <footer class="band">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
@@ -779,6 +786,7 @@ const WANT = {
   job: { year: "2027년 한 해가 궁금해요", job: "일·이직 이야기만 깊게요", biz: "제 사업 이야기예요" },
   love: { year: "2027년 한 해가 궁금해요", love: "제 연애가 궁금해요", reunion: "헤어진 사람이 있어요", match: "만나는 사람과 볼래요" },
   jan: { jan: "1월 한 달만 볼래요", year: "2027년 한 해가 궁금해요" },
+  year: { year: "2027년 한 해가 궁금해요", money: "돈 이야기만 깊게요", job: "일·이직 이야기만 깊게요", love: "제 연애가 궁금해요" }, // 1/1 "바로 보기" (천기문 벤치마킹: 대화 없이 풀이·가격으로)
   match: { match: "만나는 사람과 볼래요", reunion: "헤어진 사람이 있어요", love: "아직 혼자예요" },
 };
 const WANTQ = "지금 어느 쪽이 제일 궁금하세요?";
@@ -795,7 +803,7 @@ const WHY = {
 };
 // 풀이가 끊기는 자리: [이어질 말, 실제 장 이름]
 const CUT = {
-  get year() { return { money: ["2027년, 내 돈이 움직이는 모습은", "재물운"], job: ["2027년, 내 자리가 달라지는 모습은", "직업운"], love: ["2027년, 내 연애가 흘러가는 모습은", "연애운"] }[topic] || ["그런데 이 해에 꼭 알고 가야 할 것은", "2027 정미년 총운"]; }, // 고른 고민에서 끊어요
+  get year() { return { money: ["2027년, 내 돈이 움직이는 모습은", "재물운"], job: ["2027년, 내 자리가 달라지는 모습은", "직업운"], love: ["2027년, 내 연애가 흘러가는 모습은", "연애운"] }[topic] || ["그럼 이 해에 돈·일·사랑은 각각 어떨까요", "2027 정미년 총운"]; }, // 고른 고민에서 끊어요
   jan: ["그래서 이 달에 먼저 챙길 일은", "이달의 총운"],
   money: ["나에게 돈이 들어오기 쉬운 때는", "나에게 돈이 들어오는 타이밍"], job: ["내가 움직이기 좋은 때는", "이직·승진·커리어 상승 타이밍"],
   biz: ["내 사업을 넓힐 때는", "사업이 커지는 시기와 흔들리는 시기"], love: ["나와 잘 맞는 사람은", "나와 잘 어울리는 사람과 데이트 주기"],
@@ -839,6 +847,9 @@ function choose(t, f = null) {
 }
 $("focus").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) choose(null, b.dataset.f); });
 $("topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.t); });
+// 1/1: 고민·대화 없이 바로 신년운세 추천 화면으로 (12/26~1/1 풀이 14명 → 결제 버튼 0명, 천기문은 입력 직후 풀이·가격을 바로 보여 줌)
+$("direct").addEventListener("click", () => { if (busy) return; topic = "year"; focus = null; markPicks(); turns = []; $("log").innerHTML = ""; $("choices").innerHTML = ""; hideFrom(["sc2"]); recommend("year"); $("reck").textContent = "2027년 한 해를 한 번에 보는 풀이예요"; });
+$("directn").innerHTML += ` ${PRODUCTS.year.price.toLocaleString("ko-KR")}원.`;
 function openForm(scroll = true) {
   hideFrom(["sg", "sq", "sc2", "sp"]); $("paybar").hidden = true;
   show("sb", scroll);
@@ -1019,8 +1030,8 @@ function recommend(key, scroll = true) {
   const tp = parts(key), head = key === "year" ? "나에게 2027년은 " : key === "jan" ? "나에게 2027년 1월은 " : "나는 ";
   $("recf").textContent = P.pair ? `나는 ${T.extra.split(", ").pop()}` : `${head}‘${tp.kw}’\u2060${ieyo(tp.kw).slice(tp.kw.length)}. ${tp.good}`;
   $("cutq").textContent = `${CUT[key][0]}…`;
-  $("cutc").textContent = `‘${CUT[key][1]}’ 장에서 이어져요`;
-  $("paymid").textContent = `이어서 보기 · ${won}`;
+  $("cutc").textContent = key === "year" && !["money", "job", "love"].includes(topic) ? `여기까지가 무료예요. 돈은 재물운, 일은 직업운, 사랑은 연애운 장에 따로 담겨 있어요.` : `여기까지가 무료예요. ${NUM} 장 리포트 중 ‘${CUT[key][1]}’ 장에서 풀어 드려요.`;
+  $("paymid").textContent = `${NUM} 장 리포트 받기 · ${won}`;
   $("rect").textContent = "이런 이야기도 이어져요";
   $("pprice").textContent = won;
   $("pby").textContent = key === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : P.pair ? "두 사람의 생년월일시로 뽑은 풀이예요." : "생년월일시로 뽑은 풀이예요.";
@@ -1040,6 +1051,7 @@ function recommend(key, scroll = true) {
   tick();
   show("sp", scroll);
   $("paybar").hidden = false;
+  hit("offer");
 }
 // 줄어드는 시계: 실제 절기 시각까지 남은 시간 (정미년 시작 = 2/4 10:46 입춘, 명리의 1월 시작 = 1/5 23:10 소한)
 function tick() {
