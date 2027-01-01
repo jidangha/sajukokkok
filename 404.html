@@ -5,7 +5,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>사주콕콕 · 올해, 애쓴 만큼 남으셨어요?</title>
-
 <meta name="description" content="같은 날 태어난 두 사람도 사주는 달라요. 내 사주부터 세어 보고, 지금 고민에 맞는 풀이를 찾아보세요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
@@ -214,6 +213,7 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
 .rec-k{margin:0;font-size:14px;font-weight:700;color:var(--acc)}.rec h2{margin:2px 0 12px}.rec-b{margin:0 0 10px;font-size:15px;font-weight:700}.rec-f{margin:10px 0 0;font-size:15px}
 #sp .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:680px;margin-inline:auto}
 #palt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}#palt span{font-size:14px;color:var(--mute)}
+.lnk{background:none;border:0;padding:10px 4px;font:inherit;color:var(--mute);text-decoration:underline;cursor:pointer}.promise:empty,.rec-s:empty,.clock2:empty{display:none}.resbox .rec-f{margin:0 0 14px;font-size:17px;line-height:1.55}.rec-s{margin:12px 0 0;font-size:15px;font-weight:700;color:var(--gold);word-break:keep-all}.rec-s small{display:block;font-size:13px;font-weight:400;color:var(--bandink);opacity:.8}.fend{margin:16px 0 12px;padding:14px 0 0;border-top:1.5px dashed #b9a2ff}.fend b{display:block;font-size:19px}.fend span{display:block;margin-top:4px;font-size:15px;line-height:1.55;word-break:keep-all}.left{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}.left li{background:#ffffff14;border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.45;word-break:keep-all}.left small{display:block;margin-top:3px;font-size:14px;opacity:.85}.must{margin:12px 0 0;font-size:15px;line-height:1.55;word-break:keep-all}.gett{margin:0;font-size:21px;line-height:1.4;word-break:keep-all}.toc8 li small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.st3t{margin:22px 0 0;font-weight:700}.st3{list-style:none;counter-reset:s;padding:0;margin:10px 0 0;display:grid;gap:14px}.st3 li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;column-gap:10px;font-size:16px;line-height:1.5}.st3 li:before{content:counter(s);grid-row:1/span 2;width:28px;height:28px;border-radius:50%;background:var(--band);color:var(--bandink);font-weight:700;display:grid;place-items:center;font-size:14px}.st3 b,.st3 span{grid-column:2}.st3 span{font-size:14px;color:var(--mute);word-break:keep-all}.st3 a{color:var(--acc)}
 .paybar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--band);color:var(--bandink);font-weight:700}.paybar[hidden]{display:none}.paybar .main{margin:0;padding:12px 20px}
 </style>
 </head>
@@ -328,29 +328,25 @@ details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px
       <p class="rec-k" id="reck"></p>
       <h2 id="pname"></h2>
     </div>
-    <div class="resbox"><p class="rec-b" id="recb"></p><div class="pillars" id="pillars"></div><p class="basis" id="basis"></p><p class="rec-f" id="recf"></p><p class="cutq" id="cutq"></p><div class="bars" aria-hidden="true"><i></i><i></i><i></i></div><p class="cutc" id="cutc"></p><a class="main" id="paymid" href="#" target="_blank" rel="noopener"></a><p class="clock2" id="clock2"></p><p class="cutc" style="margin:10px 0 0">결제 후 PDF로 만들어 이메일로 보내 드려요. 늦어도 3영업일 안에 도착해요.</p></div>
-    <div class="rec"><p class="rec-t" id="rect"></p><ul class="flow" id="recwhy"></ul></div>
+    <div class="resbox"><p class="rec-b" id="recb"></p><p class="rec-f" id="recf"></p><div class="pillars" id="pillars"></div><p class="basis" id="basis"></p><p class="rec-s" id="recs"></p><div class="fend"><b>여기까지가 무료예요</b><span id="fendt"></span></div><ul class="left" id="recwhy"></ul><a class="main" id="paymid" href="#" target="_blank" rel="noopener"></a><p class="clock2" id="clock2"></p><p class="must"><b>결제한 뒤 카카오톡으로 생일 정보를 보내 주셔야 만들기 시작해요.</b> 보통 24시간, 늦어도 3영업일 안에 이메일로 도착해요.</p></div>
     <div>
-      <div class="price"><span id="pprice"></span><small>PDF · 이메일</small></div>
-      <div class="vs" id="pvs">
-        <div><b>무료로 본 것</b><ul><li id="pvs8"></li><li>다섯 기운이 몇 개 있는지</li><li id="pvsf"></li></ul></div>
-        <div class="paid"><b id="pvsn"></b><ul><li id="pvsc"></li><li id="pvsw"></li><li>이메일로 받아 두고 보는 PDF</li></ul></div>
-      </div>
+      <h3 class="gett" id="gett"></h3>
       <p class="promise" id="pby"></p>
-      <div class="toc8" id="ptoc"><p id="ptoct"></p><ol id="ptocl"></ol></div>
-      <p class="moment" id="moment"></p>
+      <div class="toc8" id="ptoc"><ol id="ptocl"></ol></div>
+      <div class="price" style="margin-top:22px"><span id="pprice"></span><small>PDF · 이메일</small></div>
       <div class="go pay">
-        <a class="main" id="paybtn" href="#" target="_blank" rel="noopener">결제하러 가기 →</a>
-        <small>사주콕콕 스토어(식스샵) 결제 페이지가 새 창으로 열려요.</small>
+        <a class="main" id="paybtn" href="#" target="_blank" rel="noopener"></a>
+        <small>결제 화면(식스샵)이 새 창으로 열려요. 회원가입 없이 ‘비회원 구매’로 하셔도 돼요.</small>
         <small class="keep" id="keep"></small>
       </div>
       <p class="copied" id="copied" hidden></p>
+      <p class="st3t">결제하고 나서 할 일</p>
+      <ol class="st3"><li><b><a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>에 생일 정보 보내기</b><span id="st3m"></span></li><li><b>이메일로 PDF 받기</b><span>결제와 생일 정보를 확인한 뒤 보통 24시간, 늦어도 3영업일 안에 도착해요. 그 안에 못 받으시면 전액 환불하거나 다시 보내 드려요.</span></li></ol>
       <div class="alt" id="palt"></div>
-      <p class="note">결제 후 <a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>로 생일 정보를 보내 주시면 리포트를 만들어 드려요. PDF는 결제와 생일 정보를 확인한 뒤 보통 24시간, 늦어도 3영업일 안에 이메일로 도착해요. 그 안에 못 받으시면 전액 환불하거나 다시 보내 드려요.</p>
     </div>
   </div>
 </section>
-<div class="paybar" id="paybar" hidden><span><span id="paybart"></span><small id="clock"></small></span><a class="main" id="paybarb" href="#" target="_blank" rel="noopener">리포트 받기</a></div>
+<div class="paybar" id="paybar" hidden><span><span id="paybart"></span><small id="clock"></small></span><a class="main" id="paybarb" href="#" target="_blank" rel="noopener">결제하기</a></div>
 
 <footer class="band">
   <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
@@ -586,7 +582,7 @@ const PRODUCTS = {
     h1: "내 사주에 돈 글자는 몇 개일까요?", lede: lede("내 원국의 돈 글자(재성) 풀이"), cap: "생일만 알려 주시면 돈이 모이는 방식을 콕 짚어 드릴게요.", go: "무료로 내 돈 글자 보기",
     desc: "내 원국의 돈 글자를 읽고, 돈이 들어오는 때와 조심할 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
     toc: ["재물운이 강한 황금돼지 사주의 특징", "내 사주 속 재물운 찾기", "나에게 돈이 들어오는 타이밍", "돈 버는 나만의 방법", "내 사주에 맞는 투자 방법", "내가 조심해야 할 시기", "내 재물운을 늘리려면"],
-    fut: [["내 사주 속 재물운 찾기", "내 원국의 돈 글자 읽기"], ["나에게 돈이 들어오는 타이밍", "돈이 들어오기 쉬운 해와 달"], ["돈 버는 나만의 방법", "내 기질에 맞는 버는 방식"], ["내 사주에 맞는 투자 방법", "공격형인지 지키는 형인지"], ["내가 조심해야 할 시기", "돈이 새기 쉬운 때"], ["내 재물운을 늘리려면", "지금 바로 할 행동"]],
+    fut: [["재물운이 강한 황금돼지 사주의 특징", "재물운이 강한 사주는 어떤 모습인지 먼저 보는 장"], ["내 사주 속 재물운 찾기", "여기서부터 내 사주. 내 돈 글자 읽기"], ["나에게 돈이 들어오는 타이밍", "돈이 들어오기 쉬운 때"], ["돈 버는 나만의 방법", "내 기질에 맞는 버는 방식"], ["내 사주에 맞는 투자 방법", "공격형인지 지키는 형인지"], ["내가 조심해야 할 시기", "돈이 새기 쉬운 때"], ["내 재물운을 늘리려면", "지금 바로 할 행동"]],
     t: "돈 문제에서 놓치기 쉬운 것", q: ["버는 만큼 모이지 않는다고 느끼나요?", "투자나 부업을 시작할지 고민 중인가요?"],
     s4: "내 돈의 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "돈이 들어오는 해와 달, 새는 구멍", focus: "돈이 들어오는 때와 새는 때, 나에게 맞는 투자 방식",
     w1t: "돈 글자는 숨어 있기도 해요", w1: "재성은 천간에 드러나기도 하고, 지지 속에 숨어 있기도 해요. 숨은 글자까지 세야 내 돈 그릇이 보여요. " + W1_TERM, w3: W3_ONE,
@@ -798,7 +794,7 @@ const WANTQ = "지금 어느 쪽이 제일 궁금하세요?";
 const WHY = {
   year: () => [[`${Y1} 애쓴 일은 2027년에 어떻게 이어질까요?`, "2027 정미년 총운"], ...({ money: [["2027년, 내 돈은 어떻게 움직일까요?", "재물운"]], job: [["2027년, 내 자리는 어떻게 달라질까요?", "직업운"]], love: [["2027년, 내 연애는 어떻게 흘러갈까요?", "연애운"]] }[topic] || [["2026년은 나에게 어떤 해였을까요?", "지난 2026년 돌아보기"]])],
   jan: () => [["1월, 무엇을 먼저 챙기면 좋을까요?", "이달의 총운"], ["1월의 돈은 어떻게 움직일까요?", "이달의 재물운"]],
-  money: () => [["돈은 언제 들어올까요?", "나에게 돈이 들어오는 타이밍"], ["어느 때 새기 쉬울까요?", "내가 조심해야 할 시기"]],
+  money: () => [["돈은 언제 들어올까요?", "나에게 돈이 들어오는 타이밍"], ["그 돈이 새기 쉬운 때는 언제일까요?", "내가 조심해야 할 시기"]],
   job: () => [["나에게 맞는 자리는 어디일까요?", "나에게 맞는 직업과 커리어 방향"], ["움직일 때는 언제일까요?", "이직·승진·커리어 상승 타이밍"]],
   biz: () => [["돈은 어디서 막힐까요?", "돈이 들어오는 구조와 막히는 구조"], ["넓힐 때는 언제, 지킬 때는 언제일까요?", "사업이 커지는 시기와 흔들리는 시기"]],
   love: () => [["나는 어떤 사람과 잘 맞을까요?", "나와 잘 어울리는 사람과 데이트 주기"], ["앞으로 어떤 만남이 다가올까요?", "다가올 연애 시나리오와 조언"]],
@@ -814,7 +810,7 @@ const CUT = {
   reunion: ["우리가 엇갈린 진짜 이유는", "우리가 헤어진 이유"], match: ["우리가 자주 부딪히는 자리는", "잘 맞는 점과 부딪히는 점"],
 };
 // 이어지는 다른 궁금증 하나 더 (실제 장 이름)
-const EXTRA = { year: ["나는 어떤 사람이라 이렇게 애쓰는 걸까요?", "나의 성격"], jan: ["1월에 옮기거나 떠날 일이 있을까요?", "이달의 이동수"], money: ["나는 어떻게 벌어야 남을까요?", "돈 버는 나만의 방법"], job: ["직장 사람들과는 어떻게 맞춰 가면 좋을까요?", "직장 안에서의 운과 인간관계"], biz: ["나는 어떤 사업에서 힘이 날까요?", "어떤 사업에서 강하게 터지는가"], love: ["사람들은 나의 어디에 끌릴까요?", "나의 성향과 매력 포인트"], reunion: ["다시 다가가려면 무엇부터 해야 할까요?", "재회를 위한 전략"], match: ["두 사람의 기운은 서로 채워 줄까요?", "음양오행으로 본 조화"] };
+const EXTRA = { year: ["나는 어떤 사람이라 이렇게 애쓰는 걸까요?", "나의 성격"], jan: ["1월에 옮기거나 떠날 일이 있을까요?", "이달의 이동수"], money: ["나는 어떻게 벌어야 손에 남을까요?", "돈 버는 나만의 방법"], job: ["직장 사람들과는 어떻게 맞춰 가면 좋을까요?", "직장 안에서의 운과 인간관계"], biz: ["나는 어떤 사업에서 힘이 날까요?", "어떤 사업에서 강하게 터지는가"], love: ["사람들은 나의 어디에 끌릴까요?", "나의 성향과 매력 포인트"], reunion: ["다시 다가가려면 무엇부터 해야 할까요?", "재회를 위한 전략"], match: ["두 사람의 기운은 서로 채워 줄까요?", "음양오행으로 본 조화"] };
 const DAY = ["큰 나무", "풀과 덩굴", "한낮의 해", "촛불", "큰 산", "논밭의 흙", "바위와 쇠", "보석", "큰 물", "비와 이슬"];
 const JAN = {
   비견: ["나와 닮은 사람이 늘어나는 달", "경쟁과 협력이 함께 와요. 혼자 다 하려다 몫을 놓칠 수도 있어요.", "함께할 사람과 역할을 먼저 나누기"],
@@ -997,7 +993,8 @@ function say() {
     const y = parts("year");
     return { say: two ? [`바로 ‘${DAY[(d + 5) % 10]}’의 글자예요.`, turns[0].a === "지금은 혼자예요" ? "이 글자를 가진 사람에게 마음이 가기 쉬워요." : "그 사람도 이 글자로 태어났을까요?", t.open()] : [MEET[el], `그래서 손님에게 ${topic === "jan" ? "정미년" : "2027년"}은 ‘${y.kw}’${ieyo(y.kw).slice(y.kw.length)}.`, t.open()], question: WANTQ, choices: Object.values(WANT[topic]) };
   }
-  return { say: ["그 이야기는 여기서부터예요. 이어서 펼쳐 볼게요."], pick: want };
+  const only = { money: "돈", biz: "사업", job: "일", love: "연애" }[want]; // 재물운·직업운 같은 풀이는 2027년 한 해 풀이가 아니에요
+  return { say: [only ? `네, 그럼 2027년 한 해 말고, 손님 사주의 ${only} 이야기를 깊게 볼게요.` : want === "reunion" || want === "match" ? "네, 그럼 두 사람 이야기로 볼게요." : "그 이야기는 여기서부터예요. 이어서 펼쳐 볼게요."], pick: want };
 }
 let want = null, picked = null; // 손님이 고른 쪽, 추천한 풀이
 const toMsg = (d) => d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
@@ -1029,17 +1026,54 @@ function answer(a) {
 $("choices").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) answer(b.textContent); });
 
 // ── 4. 추천 + 결제 ──
+// 추천 화면 제목: 손님 말로 된 질문 (답은 실제 장에 있는 것만)
+const ASK = { money: "내 돈은 언제 들어오고, 언제 샐까요?", job: "지금은 버틸 때일까요, 움직일 때일까요?", biz: "내 사업은 언제 넓히고, 언제 지킬까요?", love: "나는 어떤 사람과 잘 맞을까요?", reunion: "우리는 왜 엇갈렸고, 연락은 언제가 좋을까요?", match: "우리는 어디서 맞고, 어디서 부딪힐까요?", jan: "1월, 나는 무엇부터 챙기면 좋을까요?", year: "2027년, 내 돈·일·사랑은 어떻게 흐를까요?" };
+const GOD_EASY = { 식상: "만들고 표현하는", 재성: "돈과 성과를 챙기는", 관성: "자리와 책임을 맡는", 인성: "배우고 파고드는", 비겁: "스스로 끌고 가는" };
+// 재물운·연애운에서 보는 내 글자(다섯 기운 중 하나)와 개수
+function ownEl(key) {
+  const el = STEM_EL[res.dayStem], e = key === "money" ? (el + 2) % 5 : key === "love" ? (el + (gender === "f" ? 3 : 2)) % 5 : -1;
+  return e < 0 ? null : { e, n: res.elements[e], what: key === "money" ? "돈" : "짝" };
+}
+// 첫 번째 잠긴 질문: 방금 본 내 결과에서 이어져요
+function firstAsk(key) {
+  const k = parts(key).kw, own = ownEl(key), me = own ? `‘${EL_EASY[own.e]}’ 글자가 ${own.n ? `${own.n}개인` : "하나도 없는"} 나는` : `‘${k}’${/[사람형]$/.test(k) ? "인 나는" : ""}`;
+  if (key === "money") return `${me}, 언제 돈이 들어올까요?`;
+  if (key === "love") return `${me}, 어떤 사람과 잘 맞을까요?`;
+  if (key === "job") return `${me}, 언제 움직이면 좋을까요?`;
+  if (key === "biz") return `${me}, 언제 넓히면 좋을까요?`;
+  if (key === "jan") return `‘${k}’에 내가 먼저 챙길 일은 무엇일까요?`;
+  if (key === "year") return `‘${k}’에 ${{ money: "내 돈은 어떻게 움직일까요?", job: "내 자리는 어떻게 달라질까요?", love: "내 연애는 어떻게 흘러갈까요?" }[topic] || "내 돈·일·사랑은 각각 어떨까요?"}`;
+  return key === "reunion" ? "우리가 엇갈린 진짜 이유는 무엇일까요?" : "우리가 자주 부딪히는 자리는 어디일까요?";
+}
+// 여덟 글자 표에서 무엇을 보고 한 말인지 한 줄
+function readLine(key) {
+  const own = ownEl(key);
+  if (own) {
+    const E = EL_EASY[own.e], B = ieyo(E).slice(E.length) === "이에요", six = state().hour === null ? "여섯" : "여덟";
+    return own.n ? `아래 표에서 손님의 ${own.what} 글자는 ‘${E}’${B ? "이고" : "고"}, ${own.n}개 있어요.` : `아래 표에서 손님의 ${own.what} 글자는 ‘${E}’인데, 겉에 보이는 ${six} 글자에는 하나도 없어요.`;
+  }
+
+
+  if (PRODUCTS[key].pair) return "아래 표에서 ‘일주 · 나’ 칸의 아래 글자가 짝의 자리예요.";
+  if (key === "job" || key === "biz") { const g = T.lab.match(/원국에서 (.+?) 기운/); return g ? `아래 표의 글자를 하는 일로 나눠 보면 ‘${GOD_EASY[g[1]]}’ 기운이 가장 두드러져요.` : ""; }
+  return `아래 표에서 ‘일주 · 나’ 칸의 위 글자가 손님이에요. 이 글자로 ${key === "jan" ? "1월" : "2027년"}을 봤어요.`;
+}
 function tile(ch, el, ko) { return `<div class="ch" style="background:${EL_COL[el]}">${ch}<small>${ko}·${EL_KO[el]}</small></div>`; }
 function recommend(key, scroll = true) {
   picked = key;
   const s = state(), m = res.meta, P = PRODUCTS[key], n = s.hour === null ? "여섯" : "여덟", won = `${P.price.toLocaleString("ko-KR")}원`;
   T = teaser(key, res, gender, JAN);
   const why = WHY[key](), NUM = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"][P.toc.length];
-  $("reck").textContent = `“${WANT[topic][key]}”에 맞는 풀이예요`;
-  $("pname").textContent = P.name;
-  $("recwhy").innerHTML = [...why.filter((w) => w[1] !== CUT[key][1]), ...(EXTRA[key] ? [EXTRA[key]] : [])].map(([q, ch]) => `<li><b>${esc(q)}</b><span class="lock">답은 ‘${esc(ch)}’ 장에서 이어져요</span></li>`).join("");
+  $("reck").textContent = turns[0] ? `${turns[0].q} “${turns[0].a}”` : `${P.name} 풀이예요`;
+  $("pname").textContent = ASK[key];
+  // 아직 안 나온 이야기: 궁금한 말 + 실제 장 번호·이름
+  const all = key === "year" && !["money", "job", "love"].includes(topic); // 고민을 고르지 않고 바로 온 손님
+  const at = (ch) => `PDF ${["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"][P.toc.indexOf(ch)]} 번째 이야기`;
+  $("recwhy").innerHTML = [[firstAsk(key), all ? "PDF 네·다섯·여섯 번째 이야기" : at(CUT[key][1])], ...[...why.filter((w) => w[1] !== CUT[key][1]), EXTRA[key]].map(([q, ch]) => [q, at(ch)])].map(([q, ch]) => `<li><b>${esc(q)}</b><small>${esc(ch)}</small></li>`).join("");
   // 실제 생년월일시로 계산한 내 사주
-  $("recb").textContent = `‘${typeName()}’ · ` + (rare() ? `${rare()} 내 사주예요` : "넣어 주신 생년월일로 뽑은 내 사주예요") + (BEST ? ` · ${BEST}` : "");
+  $("recb").textContent = `‘${typeName()}’ 손님 사주예요`;
+  const few = [rare() && `${rare().replace(/인$/, "")}`, BEST].filter(Boolean).join(" · ");
+  $("recs").innerHTML = few ? `${esc(few)}<small>1960~2005년 생일과 시간 201,624가지를 모두 세어 견준 값이에요.</small>` : "";
   $("pillars").innerHTML = [["hour", "시주"], ["day", "일주 · 나"], ["month", "월주"], ["year", "연주"]].map(([k, lab]) => {
     const p = pillarText(res.pillars[k]);
     if (!p) return `<div class="pil"><div class="lab">${lab}</div><div class="ch none">시간 모름</div><div class="ch none">-</div></div>`;
@@ -1047,29 +1081,26 @@ function recommend(key, scroll = true) {
   }).join("");
   const sd = m.solarDate ? `음력 ${s.year}.${s.leap ? "윤" : ""}${s.month}.${s.day} = 양력 ${m.solarDate.year}.${m.solarDate.month}.${m.solarDate.day} · ` : "";
   $("basis").textContent = sd + (s.hour === null ? "태어난 시를 몰라 시주 없이 여섯 글자로 봤어요" : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime}` : `시계 시각 ${m.localSolarTime}`} 기준`);
-  const tp = parts(key), head = key === "year" ? "나에게 2027년은 " : key === "jan" ? "나에게 2027년 1월은 " : "나는 ";
-  $("recf").textContent = P.pair ? `나는 ${T.extra.split(", ").pop()}` : `${head}‘${tp.kw}’\u2060${ieyo(tp.kw).slice(tp.kw.length)}. ${tp.good}`;
-  $("cutq").textContent = `${CUT[key][0]}…`;
-  $("cutc").textContent = key === "year" && !["money", "job", "love"].includes(topic) ? `여기까지가 무료예요. 돈은 재물운, 일은 직업운, 사랑은 연애운 장에 따로 담겨 있어요.` : `여기까지가 무료예요. ${NUM} 장 리포트 중 ‘${CUT[key][1]}’ 장에서 풀어 드려요.`;
-  $("paymid").textContent = `${NUM} 장 리포트 받기 · ${won}`;
-  $("rect").textContent = "이런 이야기도 이어져요";
+  const tp = parts(key), head = key === "year" ? "손님에게 2027년은 " : key === "jan" ? "손님에게 2027년 1월은 " : "손님은 ";
+  const heard = turns.length > 0 && key === topic; // 대화에서 이미 들은 풀이는 되풀이하지 않아요
+  const own = ownEl(key), kind = tp.kw.split(", ").pop(); // "돈 글자가 둘, 움직이는 만큼 버는 형" → 뒤쪽만
+  const mean = P.pair ? `손님은 ${T.extra.split(", ").pop()}` : own ? (own.n ? `그래서 ‘${kind}’\u2060${ieyo(kind).slice(kind.length)}.` : heard ? "그래서 해마다 바뀌는 운을 같이 봐야 해요." : "") : `${head}‘${tp.kw}’\u2060${ieyo(tp.kw).slice(tp.kw.length)}.`;
+  $("recf").textContent = [readLine(key), mean, ...(heard || P.pair ? [] : [tp.good, tp.good ? `다만 ${tp.miss}` : tp.miss])].filter(Boolean).join(" ");
+  $("fendt").textContent = P.pair ? "손님 쪽만 본 거예요. 두 사람을 함께 본 이야기는 PDF에서 이어져요." : key === "year" || key === "jan" ? `${key === "year" ? "2027년이 어떤 해" : "1월이 어떤 달"}인지만 본 거예요. 아래 이야기는 PDF에서 이어져요.` : "손님이 어떤 사람인지만 본 거예요. 아래 이야기는 PDF에서 이어져요.";
+  const short = P.name.replace(/^2027(년| 정미년) /, "").replace(/ ?\(2인\)$/, "");
+  $("paymid").textContent = $("paybtn").textContent = `${short} PDF 결제하기 · ${won}`;
+  $("gett").textContent = `${short} PDF에 담기는 ${NUM} 가지`;
+  $("st3m").textContent = `결제 버튼을 누르면 생일 정보가 저절로 복사돼요. 대화창에 붙여 넣고 ${P.pair ? "상대방 생일과 " : ""}PDF 받을 이메일만 덧붙여 주세요.`;
   $("pprice").textContent = won;
-  $("pby").textContent = key === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : P.pair ? "두 사람의 생년월일시로 뽑은 풀이예요." : "생년월일시로 뽑은 풀이예요.";
+  $("pby").textContent = key === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : P.pair ? "두 사람의 생년월일시로 만들어요." : key === "money" ? "" : "손님 생년월일시로 만들어요.";
   $("paybtn").href = $("paybarb").href = $("paymid").href = P.url;
-  $("pvs8").textContent = `내 사주 ${n} 글자`;
-  $("pvsf").textContent = P.pair ? "내가 원하는 관계 한\u00a0줄" : key === "year" ? "2027년이 나에게 어떤 해인지 한\u00a0줄" : key === "jan" ? "1월이 나에게 어떤 달인지 한\u00a0줄" : "내 사주의 특징 한\u00a0줄";
-  $("pvsn").textContent = "리포트에 있는 것";
-  $("pvsc").textContent = `‘${why[1][1]}’ 포함 ${NUM} 가지 주제`;
-  $("pvsw").textContent = P.pair ? "두 사람 생일로 만든 풀이" : "내 생년월일시로 만든 풀이";
-  $("ptoct").textContent = `이렇게 ${NUM} 장이에요`;
   $("ptoc").classList.toggle("one", key !== "year");
-  $("ptocl").innerHTML = P.toc.map((x) => `<li${[CUT[key][1], EXTRA[key][1], ...why.map((w) => w[1])].includes(x) ? ' class="hit"' : ""}>${esc(x)}</li>`).join("");
-  $("moment").textContent = key === "year" ? `${Y2} 계획을 세우기 전에, 내 흐름부터 보세요.` : key === "jan" ? "1월 계획을 세우기 전에, 내 흐름부터 보세요." : P.pair ? "다음 말을 꺼내기 전에, 두 사람의 흐름부터 보세요." : "다음 결정을 하기 전에, 내 흐름부터 보세요.";
-  $("palt").innerHTML = "<span>다른 쪽이 더 궁금하면</span>" + Object.keys(WANT[topic]).filter((k) => k !== key).map((k) => `<button type="button" class="chip" data-alt="${k}">${esc(PRODUCTS[k].name)}</button>`).join("");
+  const memo = Object.fromEntries(P.fut || []); // 장마다 무엇이 적히는지
+  $("ptocl").innerHTML = P.toc.map((x) => `<li>${esc(x)}${memo[x] ? `<small>${esc(memo[x])}</small>` : ""}</li>`).join("");
+  $("palt").innerHTML = "다른 풀이 보기: " + Object.keys(WANT[topic]).filter((k) => k !== key).map((k) => `<button type="button" class="lnk" data-alt="${k}">${esc(PRODUCTS[k].chip)}</button>`).join(" · ");
   $("copied").hidden = true;
   $("paybart").textContent = `${P.name} ${won}`;
-  $("keep").textContent = `이 결과는 저장되지 않아요. 창을 닫으면 ‘${typeName()}’도 사라져요. 리포트로 받으면 ${NUM} 장으로 남아요. 결제는 새 창에서 열려서 이 화면은 그대로 있어요.`;
-  $("paybtn").textContent = `${NUM} 장 리포트 받기 · ${won} →`;
+  $("keep").textContent = `‘${typeName()}’ 풀이는 저장되지 않아서 창을 닫으면 사라져요. PDF로 받으면 이메일에 남아요.`;
   tick();
   show("sp", scroll);
   $("paybar").hidden = false;
@@ -1080,9 +1111,9 @@ function tick() {
   if (!picked) return;
   const jan = picked === "jan", left = Math.floor((Date.parse(jan ? "2027-01-05T23:10:00+09:00" : "2027-02-04T10:46:00+09:00") - Date.now()) / 1000);
   const p2 = (n) => String(n).padStart(2, "0"), h = left % 86400;
-  $("clock").textContent = left > 0 ? `${jan ? "1월 운 시작" : "정미년 시작"}까지 ${Math.floor(left / 86400)}일 ${p2(Math.floor(h / 3600))}:${p2(Math.floor(h / 60) % 60)}:${p2(h % 60)}` : "";
-  const rest = `${Math.floor(left / 86400)}일 ${p2(Math.floor(h / 3600))}:${p2(Math.floor(h / 60) % 60)}:${p2(h % 60)}`;
-  $("clock2").innerHTML = left > 0 ? `⏰ ${jan ? "1월 운은 1월 5일 밤 11시 10분(소한)" : "정미년 운은 2월 4일 오전 10시 46분(입춘)"}에 시작돼요 · 남은 시간 ${rest}${left > 3 * 86400 ? `<br>${jan ? "한 달 치" : "1년 치"}를 시작 전에 미리 읽어 두세요. 보통 24시간 안에 메일로 와요.` : "<br>보통 24시간 안에 메일로 와요."}` : "";
+  const rest = `${Math.floor(left / 86400)}일 ${p2(Math.floor(h / 3600))}:${p2(Math.floor(h / 60) % 60)}:${p2(h % 60)}`, yr = left > 0 && (jan || picked === "year"); // 시계는 그 날짜와 이어진 풀이(신년운세·1월)에만
+  $("clock").textContent = yr ? `${jan ? "1월 운 시작(1/5)" : "정미년 시작(2/4)"}까지 ${rest}` : "";
+  $("clock2").innerHTML = yr ? `⏰ ${jan ? "1월 운은 1월 5일 밤 11시 10분(소한)" : "정미년 운은 2월 4일 오전 10시 46분(입춘)"}에 시작돼요 · 남은 시간 ${rest}${left > 3 * 86400 ? `<br>${jan ? "한 달 치" : "1년 치"}를 시작 전에 미리 읽어 두세요.` : ""}` : "";
 }
 setInterval(tick, 1000);
 // 결제 버튼이 화면에 보이면 아래 고정 버튼은 숨겨요
@@ -1097,11 +1128,12 @@ function appId() {
 function applicationText(key) {
   const s = state(), PR = PRODUCTS[key], P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--").join(" ");
   const bd = `${s.lunar ? "음력" : "양력"} ${s.year}-${s.leap ? "윤" : ""}${s.month}-${s.day} ${s.hour === null ? "시간 모름" : `${s.hour}:${String(s.minute).padStart(2, "0")}`}`;
-  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`2026년에 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...[turns[0], turns[LAST]].map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
+  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`2026년에 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...[turns[0], turns[LAST]].filter(Boolean).map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
 }
 async function copyFor(key) {
   let ok = false; try { await navigator.clipboard.writeText(applicationText(key)); ok = true; } catch {}
-  $("copied").textContent = ok ? "생일 정보를 복사해 뒀어요. 결제를 마치면 카카오톡 채널에 붙여 넣어 보내 주세요." : "결제를 마치면 카카오톡 채널로 생년월일·태어난 시·성별을 보내 주세요.";
+  $("copied").textContent = ok ? "생일 정보를 복사해 뒀어요. 결제를 마치면 카카오톡 채널에 붙여 넣어 보내 주세요." : `결제를 마치면 카카오톡 채널로 ${PRODUCTS[key].pair ? "두 사람의 " : ""}생년월일·태어난 시·성별과 PDF 받을 이메일을 적어 보내 주세요.`;
+  if (!ok) $("st3m").textContent = `이 휴대폰에서는 자동 복사가 안 됐어요. ${PRODUCTS[key].pair ? "두 사람의 " : ""}생년월일·태어난 시·성별과 PDF 받을 이메일을 적어 보내 주세요.`;
   $("copied").hidden = false;
 }
 for (const id of ["paybtn", "paybarb", "paymid"]) $(id).addEventListener("click", () => { hit("pay"); copyFor(picked).then(() => id !== "paybtn" && $("copied").scrollIntoView({ block: "center" })); }); // 돌아왔을 때 복사 안내가 보이게
