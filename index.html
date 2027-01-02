@@ -2,364 +2,245 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>사주콕콕 · 올해, 애쓴 만큼 남으셨어요?</title>
-
-<meta name="description" content="같은 날 태어난 두 사람도 사주는 달라요. 내 사주부터 세어 보고, 지금 고민에 맞는 풀이를 찾아보세요.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>사주콕콕 · 나에게 2027년은 어떤 해일까요?</title>
+<meta name="description" content="생일만 넣으면 나에게 2027년이 어떤 해인지 한 줄로 바로 보여 드려요. 무료이고 가입도 필요 없어요.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://jidangha.github.io/sajukokkok/">
 <link rel="canonical" href="https://jidangha.github.io/sajukokkok/">
 <meta property="og:site_name" content="사주콕콕">
-<meta property="og:title" content="사주콕콕 · 올해, 애쓴 만큼 남으셨어요?">
-<meta property="og:description" content="같은 날 태어난 두 사람도 사주는 달라요. 그럼 나는요? 무료로 먼저 세어 보세요.">
-<meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png?v=1225">
+<meta property="og:title" content="사주콕콕 · 나에게 2027년은 어떤 해일까요?">
+<meta property="og:description" content="생일만 넣으면 2027년 한 줄을 무료로 바로 보여 드려요.">
+<meta property="og:image" content="https://jidangha.github.io/sajukokkok/og.png?v=270102">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#121a17">
+<meta name="theme-color" content="#2a1650">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23121a17'/%3E%3Ctext x='32' y='44' font-size='34' text-anchor='middle' fill='%23e0482d' font-family='serif' font-weight='900'%3E%E9%81%8B%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@600;900&family=Noto+Sans+KR:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@900&display=swap" rel="stylesheet">
 <style>
-/* VOICE everyday, quiet and trustworthy — a counsellor's desk, not a carnival
-   IDEA the 명식지: the slip a 명리 상담사 writes your four pillars on, ink on white, each character stamped in its 오행 colour
-   PICTURE the live 원국표 — four pillars, eight large stamped characters that change as the birth data changes
-   COLOUR 먹 ground band #121a17, white paper below, 오행 inks: 목 #2f8f5b 화 #e0482d 토 #c8962a 금 #8d97a0 수 #2b4c7e; accent 연지 #e0482d
-   TYPE Noto Serif KR 900 for hanja and titles + Noto Sans KR for text
-   LAYOUT laptop: title row, pillars full width, inputs in one row under them; phone: title, pillars 4-up, inputs stacked, steps one column */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#120d1c);--ink:light-dark(#191919,#ece6f6);--mute:light-dark(#5f5870,#b3a9c6);--line:light-dark(#e4def0,#2e2444);--card:light-dark(#f6f3fb,#1c1530);--band:#2a1650;--bandink:#f4effc;--acc:light-dark(#6b3fb5,#c7a6ff);--gold:#e3c27a;--cta:#fee500;--ctaink:#191919;--e0:#2f8f5b;--e1:#e0482d;--e2:#c8962a;--e3:#8d97a0;--e4:#2b4c7e}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+/* 2027-01-02 새 화면: 생일 → 2027년 한 줄 → 궁금한 것 → 그 풀이 → 값. 큰 글씨, 한 화면에 할 일 하나. */
+:root{color-scheme:light;--bg:#fff;--ink:#1f1a2b;--mute:#5a5269;--line:#d9d1e8;--card:#f6f3fb;--band:#2a1650;--bandink:#f4effc;--soft:#dcd1f2;--acc:#5b2fa8;--gold:#f0cf87;--cta:#fee500;--e0:#23764a;--e1:#c43a21;--e2:#8a6005;--e3:#5d6872;--e4:#2b4c7e}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all;overflow-wrap:anywhere}
-.band{padding:clamp(22px,4vw,48px) max(5vw,16px)}
-.wrap{max-width:1080px;margin:0 auto}
-.top{background:radial-gradient(2px 2px at 12% 18%,#fffc 50%,#0000 51%),radial-gradient(1.5px 1.5px at 72% 12%,#fffa 50%,#0000 51%),radial-gradient(1.5px 1.5px at 40% 8%,#fff9 50%,#0000 51%),radial-gradient(2px 2px at 88% 40%,#fff8 50%,#0000 51%),radial-gradient(1.5px 1.5px at 25% 60%,#fff7 50%,#0000 51%),linear-gradient(160deg,#241246 0%,#3a1d6b 55%,#55298a 100%);color:var(--bandink)}
-.hero{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:20px;align-items:end;margin-bottom:18px}
-.guide{margin:0;position:relative;text-align:center}
-.guide img{width:100%;height:auto;display:block;filter:drop-shadow(0 10px 24px #0007)}
-.guide figcaption{background:#fffdf6;color:#191919;border-radius:14px;padding:10px 12px;font-size:14px;line-height:1.45;text-align:left;margin-top:-26px;position:relative;box-shadow:0 6px 18px #0005}
-.guide figcaption b{display:inline-block;background:var(--cta);border-radius:99px;padding:0 8px;font-size:12px;margin-bottom:4px}
-.brand{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:18px}
-.brand b{font:900 20px "Noto Serif KR",serif;letter-spacing:-.02em;color:var(--gold)}
-.tag{font-size:13px;border:1px solid #e3c27a80;border-radius:99px;padding:3px 10px;color:#f1e3bd}
-h1{font:900 clamp(30px,5vw,46px)/1.1 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-.lede{color:#ddd3f0;margin:0 0 22px;max-width:52ch}
-.pillars{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(6px,1.4vw,14px)}
-.pil{background:#ffffff14;border:1px solid #e3c27a33;border-radius:14px;padding:10px 8px 12px;text-align:center}
-.pil .lab{font-size:13px;color:#d4c8ec}
-.ch{display:grid;place-items:center;aspect-ratio:1;max-height:112px;width:100%;border-radius:10px;margin-top:8px;font:900 clamp(34px,7vw,64px)/1 "Noto Serif KR",serif;color:#fff;position:relative}
-.ch small{position:absolute;bottom:6px;right:8px;font:600 12px "Noto Sans KR",sans-serif;opacity:.85}
-.ch.none{background:repeating-linear-gradient(135deg,#3a2a5e 0 8px,#2f2150 8px 16px);color:#a99bc8;font-size:16px}
-.pil.day .lab{color:#fff;font-weight:700}
-.pil.day{box-shadow:inset 0 0 0 2px var(--gold)}
-.basis{margin-top:12px;font-size:13px;color:#d4c8ec}
-form.in{background:var(--card);border-bottom:1px solid var(--line)}
-.grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:12px;align-items:end}
-.grid label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.grid .wide{grid-column:span 2}
-input,select{font:16px "Noto Sans KR",sans-serif;height:46px;padding:0 10px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);width:100%}
-input:focus-visible,select:focus-visible,button:focus-visible,.chip:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-.worry{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
-.chip{border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:99px;padding:10px 16px;font:600 15px "Noto Sans KR",sans-serif;min-height:44px;cursor:pointer}
-.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.cal{display:flex;gap:16px;align-items:center;flex-wrap:wrap;margin:0 0 12px}
-.seg{display:inline-flex;border:1px solid var(--line);border-radius:12px;overflow:hidden}
-.seg button{border:0;background:var(--bg);color:var(--ink);font:600 15px "Noto Sans KR",sans-serif;min-height:44px;padding:0 18px;cursor:pointer}
-.seg button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
-.leap{display:flex;gap:6px;align-items:center;font-size:14px;color:var(--mute)}
-.leap input{width:18px;height:18px}
-.leap[hidden]{display:none}
-.opts{display:flex;flex-wrap:wrap;gap:16px;margin-top:12px;font-size:14px;color:var(--mute)}
-.opts label{display:flex;gap:6px;align-items:center}
-.opts input{width:18px;height:18px}
-.go{margin-top:16px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-button.main,a.main{background:var(--cta);color:var(--ctaink);border:0;border-radius:999px;padding:0 22px;min-height:52px;font:700 17px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-button.ghost,a.ghost{background:transparent;color:var(--ink);border:1px solid var(--ink);border-radius:12px;padding:0 18px;min-height:52px;font:600 16px "Noto Sans KR",sans-serif;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center}
-.note{font-size:13px;color:var(--mute)}
-.step{border-top:1px solid var(--line)}
-.step[hidden]{display:none}
-.step h2{font:900 clamp(24px,3.4vw,32px)/1.2 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
-.mg{display:none;font-size:13px;font-weight:700;color:var(--acc);margin-bottom:6px}
-body.ops .mg{display:block}
-.two{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px)}
-.els{display:grid;gap:8px}
-.el{display:grid;grid-template-columns:3.2em minmax(0,1fr) 2em;gap:10px;align-items:center;font-size:15px}
-.el .bar{height:14px;border-radius:7px;background:var(--line);overflow:hidden}
-.el .bar i{display:block;height:100%;border-radius:7px}
-.el b{text-align:right;font-variant-numeric:tabular-nums}
-.key{background:var(--card);border-radius:14px;padding:18px}
-.key .big{font:900 22px/1.3 "Noto Serif KR",serif;margin:4px 0 8px}
-ul.tidy{margin:8px 0 0;padding-left:1.1em}
-ul.tidy li{margin:4px 0}
-.qs{display:grid;gap:16px;max-width:680px}
-.q p{margin:0 0 8px;font-weight:600}
-.ans{display:flex;gap:8px;flex-wrap:wrap}
-.reflect{max-width:680px;background:var(--card);border-left:4px solid var(--acc);border-radius:8px;padding:14px 16px;margin-top:16px}
-.lock{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.lock div{background:var(--card);border-radius:14px;padding:16px}
-.lock b{display:block;margin-bottom:6px}
-.lock .blur{filter:blur(5px);user-select:none;color:var(--mute)}
-.why{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-.why div{border:1px solid var(--line);border-radius:14px;padding:16px}
-.why b{display:block;font-size:17px;margin-bottom:6px}
-.pbox{border:1px solid var(--line);border-radius:12px;padding:12px;margin:0;display:grid;gap:8px}
-.pbox[hidden]{display:none}
-.pbox legend{font-size:14px;color:var(--mute);padding:0 4px}
-.pbox .row{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.pick{margin:0 0 6px;font-size:14px;color:var(--mute)}
-#prods .chip{padding:8px 13px;min-height:40px;font-size:14px}
-.prod{width:100%;max-width:300px;height:auto;border-radius:14px;display:block;margin:0 0 14px;box-shadow:0 8px 22px #2a165040}
-.promise{font-size:14px;color:var(--mute);margin:8px 0 0}
-.offer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(18px,3vw,40px);align-items:start}
-.price{font:900 clamp(34px,5vw,48px)/1 "Noto Serif KR",serif;margin:6px 0 4px}
-.price s{font-size:.5em;font-weight:600;color:var(--mute);margin-right:6px}.psale{margin:2px 0 10px;font-size:14px;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}.psale:empty{display:none}.price .was{font-size:14px;font-weight:600;color:var(--mute);margin-left:8px}.paybar .was{display:none}.salebar{margin:0;padding:9px 16px;text-align:center;font-size:14px;background:var(--gold);color:#2a1b00;word-break:keep-all}
-.price small{font:600 15px "Noto Sans KR",sans-serif;color:var(--mute);margin-left:6px}
-.inc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 16px;margin:12px 0 0;padding:0;list-style:none}
-.inc li::before{content:"·";color:var(--acc);font-weight:900;margin-right:6px}
-.apply{display:grid;gap:10px;margin-top:14px}
-.apply[hidden]{display:none}
-.apply label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.agree{display:flex!important;grid-template-columns:none;gap:8px!important;align-items:flex-start;font-size:13px}
-.agree input{width:18px;height:18px;margin-top:2px;flex:none}
-.done{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:14px}
-.done[hidden]{display:none}
-.code{font:700 18px ui-monospace,Consolas,monospace;letter-spacing:.04em}
-.err{color:#d93a2b;font-size:14px;min-height:1.2em;margin:0}
-footer{background:var(--band);color:#aeb9b4;font-size:13px}
-footer a{color:#e8ece9}
-@media(max-width:760px){.hero{grid-template-columns:minmax(0,1fr) 128px;gap:10px;align-items:start}.guide figcaption{display:none}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.grid .wide{grid-column:span 3}.two,.offer{grid-template-columns:minmax(0,1fr)}.lock,.why{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:420px){select{padding:0 2px 0 6px;font-size:15px}.pil{padding:8px 4px 10px}.ch small{display:none}.inc{grid-template-columns:minmax(0,1fr)}}
-@media(prefers-reduced-motion:no-preference){.ch.stamp{animation:stamp .45s ease-out}@keyframes stamp{from{transform:scale(1.18);opacity:.2}to{transform:none;opacity:1}}}
-/* ── 2026-12-20 생일 → 고민 대화 → 추천 → 결제 ── */
-.topics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:6px}
-.topic{display:grid;gap:2px;text-align:left;background:#ffffff14;border:1px solid #e3c27a55;color:var(--bandink);border-radius:16px;padding:14px 16px;min-height:76px;cursor:pointer;font:700 17px "Noto Sans KR",sans-serif}
-.topic small{font:400 13px "Noto Sans KR",sans-serif;color:#d4c8ec}
-.topic:hover{background:#ffffff22}
-.topic[aria-pressed=true]{background:var(--gold);color:#241246;border-color:var(--gold)}
-.topic[aria-pressed=true] small{color:#3a2a5e}
-.bgrid{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr) minmax(0,1fr);gap:12px;align-items:end;max-width:720px}
-.bgrid label{display:grid;gap:4px;font-size:14px;color:var(--mute)}
-.bgrid .seg{width:100%}.bgrid .seg button{flex:1}
-details.more{margin-top:14px;max-width:720px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--bg)}
-details.more summary{cursor:pointer;font-weight:600;font-size:15px}
-details.more .grid{grid-template-columns:repeat(3,minmax(0,1fr));margin-top:10px}
-.err2{color:#d93a2b;font-size:14px;margin:8px 0 0;min-height:1.2em}
-.chat{max-width:680px;display:grid;gap:10px}
-.msg{display:flex;gap:10px;align-items:flex-start}
-.msg img{width:40px;height:40px;border-radius:50%;object-fit:cover;flex:none;background:var(--card)}
-.msg p{margin:0;background:var(--card);border-radius:4px 16px 16px 16px;padding:10px 14px;max-width:560px}
-.msg.me{justify-content:flex-end}
-.msg.me p{background:var(--band);color:var(--bandink);border-radius:16px 4px 16px 16px}
-.msg .q{display:block;font-weight:700;margin-top:4px}
-.dots{display:inline-flex;gap:4px}.dots i{width:6px;height:6px;border-radius:50%;background:var(--mute);animation:dot 1s infinite}.dots i:nth-child(2){animation-delay:.15s}.dots i:nth-child(3){animation-delay:.3s}
-@keyframes dot{50%{opacity:.25}}
-.choices{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 0 50px}
-.own{display:flex;gap:8px;margin:8px 0 0 50px;max-width:520px}
-.own input{height:44px}
-.own button{min-height:44px;padding:0 14px;border-radius:10px;border:1px solid var(--ink);background:transparent;color:var(--ink);font:600 15px "Noto Sans KR",sans-serif;cursor:pointer;flex:none}
-.resbox{background:linear-gradient(160deg,#241246 0%,#3a1d6b 100%);color:var(--bandink);border-radius:18px;padding:18px}
-.resbox .basis{margin:8px 0 0}
-.flow{margin:16px 0 0;padding:0;list-style:none;display:grid;gap:8px;max-width:680px}
-.flow li{background:var(--card);border-radius:12px;padding:12px 14px}
-.flow li:last-child{border-left:4px solid var(--acc)}
-.locked{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;max-width:680px}
-.locked li{border:1px dashed var(--line);border-radius:12px;padding:10px 12px;color:var(--mute);filter:blur(1.6px);user-select:none}
-.locked-cap{font-size:13px;color:var(--mute);margin:14px 0 0}
-.pay{display:grid;gap:4px;justify-items:start}
-.pay small{font-size:13px;color:var(--mute)}
-.alt{font-size:14px;margin:10px 0 0}
-.alt a,.note a{color:var(--acc)}
-.copied{font-size:14px;background:var(--card);border-radius:10px;padding:10px 12px;margin:10px 0 0}
-.copied[hidden]{display:none}
-@media(max-width:760px){.topics{grid-template-columns:repeat(2,minmax(0,1fr))}.bgrid{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.bgrid .full{grid-column:span 2}details.more .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.locked{grid-template-columns:minmax(0,1fr)}.choices,.own{margin-left:0}}
-/* ── 2026-12-23 새 순서: 질문 → 스스로 확인 → 되묻기 → 여덟 장 ── */
-.direct{display:grid;gap:8px;justify-items:start;margin-top:22px;padding-top:18px;border-top:1px solid #ffffff26}.direct p{margin:0;font-size:14px;color:#d4c8ec}.direct small{font-size:13px;color:#d4c8ec;line-height:1.5}
-.others{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:16px;font-size:14px;color:#d4c8ec}
-.others button{background:transparent;border:1px solid #e3c27a55;color:var(--bandink);border-radius:99px;min-height:44px;padding:0 14px;font:400 14px "Noto Sans KR",sans-serif;cursor:pointer}
-.others button[aria-pressed=true]{background:var(--gold);color:#241246;border-color:var(--gold)}
-.own[hidden]{display:none}
-.flow li:last-child{font-weight:700}
-.locked li{filter:none;user-select:auto}
-.locked li.hit{border:2px solid var(--acc);color:var(--ink);font-weight:700}
-@media(max-width:760px){#focus{grid-template-columns:minmax(0,1fr)}#focus .topic{min-height:64px}.locked{grid-template-columns:repeat(2,minmax(0,1fr))}}
-/* ── 2026-12-25 첫 화면: 같은 날, 다른 사주 비교 → 입력 → 몇 개 → 애쓴 것 ── */
-.cmp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:14px clamp(20px,4vw,48px)}
-.cmp-t{align-self:end}.cmp-b{align-self:start}
-.cards{grid-column:2;grid-row:1/span 2;align-self:center;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-.card{margin:0;background:#ffffff14;border:1px solid #e3c27a55;border-radius:16px;padding:14px 12px;text-align:center}
-.card .d{font-size:13px;color:#d4c8ec}
-.card .w{font:900 clamp(18px,2.2vw,24px)/1.3 "Noto Serif KR",serif;color:var(--gold)}
-.mini{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px;margin:10px 0}
-.mini span{display:grid;place-items:center;aspect-ratio:1;border-radius:6px;color:#fff;font:900 clamp(17px,2.4vw,26px)/1 "Noto Serif KR",serif}
-.card .e{font-weight:700;font-size:15px;line-height:1.4}
-#h1{margin:0}.cmp .lede{margin:8px 0 0;font-size:18px}
-.fact{font:700 18px/1.5 "Noto Sans KR",sans-serif;margin:0 0 12px}
-.src{font-size:12px;line-height:1.55;color:#d4c8ec;margin:12px 0 0;max-width:46ch}
-.hint{margin:10px 0 0}
-.cnt{font:900 clamp(28px,5vw,42px)/1.25 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0}
-.ctype{margin:0 0 6px;font:700 15px "Noto Sans KR",sans-serif;color:var(--gold);letter-spacing:.02em}.stat{margin:18px 0 4px;padding:14px 16px;border-radius:16px;background:#ffffff12}.stat-b{margin:10px 0 0;font-size:14px;font-weight:700}.stat-h{margin:0 0 10px;font-weight:800}.srow{display:grid;grid-template-columns:5.5em 1fr auto;gap:10px;align-items:center;margin:8px 0;font-size:15px}.srow i{display:block;height:10px;border-radius:9px;background:#ffffff1f;overflow:hidden}.srow i b{display:block;height:100%;border-radius:9px;background:var(--gold)}.srow.best span{font-weight:800}.srow.best i{height:14px}.srow em{font-style:normal;font-weight:800;color:var(--gold);font-variant-numeric:tabular-nums}.clock2{margin:10px 0 0;font-size:14px;font-weight:700;color:var(--gold);font-variant-numeric:tabular-nums}.keep{display:block;margin-top:6px;color:var(--gold)}
-.cnt-t{margin:10px 0 0;font-size:17px}.cnt-t b{font-size:18px}
-.vs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:16px 0 0}.vs[hidden],.toc8[hidden]{display:none}
-.vs>div{border:1px solid #8886;border-radius:12px;padding:12px}.vs b{display:block;font-size:15px;margin:0 0 6px}.vs ul{margin:0;padding-left:1.1em;font-size:14px;line-height:1.5}.vs li{margin:3px 0}
-.vs .paid{border:2px solid var(--gold)}
-.toc8{margin:16px 0 0}.toc8 p{font-weight:700;margin:0 0 6px}.toc8 ol{margin:0;padding-left:1.5em;columns:2;column-gap:18px;font-size:15px}.toc8 li{margin:0 0 5px;break-inside:avoid}.toc8 li.hit{font-weight:700}
-.cnt-e{font-weight:700;font-size:18px;margin:6px 0 0}.cnt-n{margin:6px 0 0}.cnt-q{font-weight:700;margin:14px 0 0}.cnt-q[hidden]{display:none}
-#sq[hidden]{display:none}
-.h1{font:900 clamp(28px,5vw,42px)/1.15 "Noto Serif KR",serif;letter-spacing:-.02em;margin:0 0 6px;text-wrap:balance}
-@media(max-width:760px){.cmp{grid-template-columns:minmax(0,1fr)}.cards{grid-column:1;grid-row:auto;gap:8px}.card{padding:10px 8px}.mini{gap:3px;margin:8px 0}.cmp .main{width:100%;justify-content:center}.cmp .lede{margin-top:4px}}
-.msg{scroll-margin-top:14px}.linkbtn{background:none;border:0;padding:6px 2px;font:inherit;color:var(--acc);text-decoration:underline;cursor:pointer}.msg a{color:inherit;font-weight:700}
-.lock{display:block;margin-top:4px;font-size:14px;font-weight:400;color:var(--mute)}.rec .flow li{font-weight:400;border-left:4px solid var(--acc)}.toc8.one ol{columns:1;grid-template-columns:1fr}.moment{margin:20px 0 0;font-weight:700;font-size:17px}.msg p,.rec h2,.rec-f,.moment,.vs li,.rec-k,.flow b,.lock{word-break:keep-all;text-wrap:pretty}.paybar .main{white-space:nowrap;flex:none}
-.cnt-r{margin:14px 0 2px;font-size:20px;font-weight:800;color:var(--acc)}.paybar small{display:block;font-size:13px;font-weight:600;color:var(--gold);font-variant-numeric:tabular-nums}
-.cutq{margin:14px 0 8px;font-size:17px;font-weight:800;word-break:keep-all}.bars{display:grid;gap:9px;margin:0 0 12px;-webkit-mask:linear-gradient(#000,#0003);mask:linear-gradient(#000,#0003)}.bars i{height:13px;border-radius:7px;background:#fff6;filter:blur(3px)}.bars i:nth-child(2){width:88%}.bars i:nth-child(3){width:62%}.cutc{margin:0 0 12px;font-size:14px;opacity:.85;word-break:keep-all}.rec-t{margin:0 0 8px;font-weight:700}.rec .flow{margin-top:0}
-.rec-k{margin:0;font-size:14px;font-weight:700;color:var(--acc)}.rec h2{margin:2px 0 12px}.rec-b{margin:0 0 10px;font-size:15px;font-weight:700}.rec-f{margin:10px 0 0;font-size:15px}
-#sp .offer{display:grid;grid-template-columns:minmax(0,1fr);gap:22px;max-width:680px;margin-inline:auto}
-#palt{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px}#palt span{font-size:14px;color:var(--mute)}
-.lnk{background:none;border:0;padding:10px 4px;font:inherit;color:var(--mute);text-decoration:underline;cursor:pointer}.promise:empty,.rec-s:empty,.clock2:empty{display:none}.resbox .rec-f{margin:0 0 14px;font-size:17px;line-height:1.55}.rec-s{margin:12px 0 0;font-size:15px;font-weight:700;color:var(--gold);word-break:keep-all}.rec-s small{display:block;font-size:13px;font-weight:400;color:var(--bandink);opacity:.8}.fend{margin:16px 0 12px;padding:14px 0 0;border-top:1.5px dashed #b9a2ff}.fend b{display:block;font-size:19px}.fend span{display:block;margin-top:4px;font-size:15px;line-height:1.55;word-break:keep-all}.left{list-style:none;margin:0 0 16px;padding:0;display:grid;gap:8px}.left li{background:#ffffff14;border-radius:12px;padding:11px 13px;font-size:16px;line-height:1.45;word-break:keep-all}.left small{display:block;margin-top:3px;font-size:14px;opacity:.85}.must{margin:12px 0 0;font-size:15px;line-height:1.55;word-break:keep-all}.gett{margin:0;font-size:21px;line-height:1.4;word-break:keep-all}.toc8 li small{display:block;font-size:14px;font-weight:400;color:var(--mute)}.st3t{margin:22px 0 0;font-weight:700}.st3{list-style:none;counter-reset:s;padding:0;margin:10px 0 0;display:grid;gap:14px}.st3 li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;column-gap:10px;font-size:16px;line-height:1.5}.st3 li:before{content:counter(s);grid-row:1/span 2;width:28px;height:28px;border-radius:50%;background:var(--band);color:var(--bandink);font-weight:700;display:grid;place-items:center;font-size:14px}.st3 b,.st3 span{grid-column:2}.st3 span{font-size:14px;color:var(--mute);word-break:keep-all}.st3 a{color:var(--acc)}
-.paybar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;gap:12px;align-items:center;justify-content:center;padding:10px 16px calc(10px + env(safe-area-inset-bottom));background:var(--band);color:var(--bandink);font-weight:700}.paybar[hidden]{display:none}.paybar .main{margin:0;padding:12px 20px}
+body{background:var(--bg);color:var(--ink);font:18px/1.6 "Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere;-webkit-text-size-adjust:100%}
+[hidden]{display:none!important}
+.wrap{max-width:560px;margin:0 auto;padding:0 18px}
+.night{background:var(--band);background:linear-gradient(165deg,#241246 0%,#3a1d6b 60%,#4b2580 100%);color:var(--bandink)}
+.brand{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:12px 0 0}
+.brand b{font-size:19px;color:var(--gold)}
+.tag{font-size:14px;color:var(--bandink);border:1px solid #e3c27a80;border-radius:99px;padding:3px 11px;white-space:nowrap}
+h1,h2,.big{font-family:"Noto Serif KR","Apple SD Gothic Neo","Noto Sans KR",serif;font-weight:900;letter-spacing:-.02em;margin:0}
+h1{font-size:32px;line-height:1.28;padding:14px 0 4px}
+h2{font-size:26px;line-height:1.35}
+h3{font-size:21px;line-height:1.4;margin:0}
+p{margin:0}
+.lede{font-size:18px;color:var(--bandink);padding-bottom:14px}
+.step{padding:26px 0;scroll-margin-top:0}
+/* 생일 칸 */
+.form>*+*{margin-top:13px}
+.form{background:#fff;color:var(--ink);border-radius:20px;padding:16px 16px 18px}
+.seg{display:flex;gap:8px}
+.seg button{flex:1 1 0;width:50%;padding:13px 4px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font-weight:700;font-size:19px;line-height:1.4;text-align:center;font-family:inherit;cursor:pointer}
+.seg button[aria-pressed=true]{background:var(--acc);border-color:var(--acc);color:#fff}
+.lab{display:block;font-size:18px;font-weight:700;margin-bottom:6px}
+.lab small{font-weight:400;font-size:16px;color:var(--mute)}
+input[type=text],select{width:100%;min-height:60px;border:2px solid var(--line);border-radius:14px;background:#fff;color:var(--ink);font:inherit;font-size:22px;padding:0 14px}
+select{font-size:19px}
+input[type=text]::placeholder{color:#857c95}
+.help{font-size:16px;color:var(--mute);margin-top:6px}
+.ok{background:#f3edff;border-radius:14px;padding:12px 14px;margin-top:10px}
+.ok b{display:block;font-size:20px}
+.ok span{font-size:16px;color:var(--mute)}
+.leap{display:flex;align-items:center;gap:10px;min-height:48px;font-size:17px;margin-top:6px}
+.leap input{width:24px;height:24px;flex:none}
+.err{color:#b3261e;font-size:17px;font-weight:700}
+.two{display:flex;gap:8px}
+.two select{flex:3 1 0}.two select+select{flex:2 1 0}
+details summary{cursor:pointer;font-size:17px;color:var(--mute);min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px;list-style:none}
+details summary::-webkit-details-marker{display:none}
+.main{display:block;text-align:center;width:100%;border:0;border-radius:16px;background:var(--cta);color:#191919;font-weight:800;font-size:20px;line-height:1.35;font-family:inherit;padding:17px 12px;cursor:pointer;text-decoration:none}
+.safe{font-size:16px;color:var(--mute);text-align:center}
+button:focus-visible,a:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #8a4dff;outline-offset:2px}
+/* 2027년 한 줄 */
+.who{font-size:18px;color:var(--soft)}
+.big{font-size:31px;line-height:1.35;color:var(--gold);padding:6px 0 14px}
+.say{font-size:19px;line-height:1.65}
+.todo{margin-top:14px;padding:13px 15px;border-radius:14px;background:#ffffff1a;font-size:18px}
+.todo b{display:block;font-size:16px;color:var(--gold)}
+.why{margin-top:14px;font-size:17px;color:var(--soft)}
+.night details summary{color:var(--soft)}.night .form details summary{color:var(--mute)}
+.pillars{display:flex;gap:7px;margin:4px 0 10px}
+.pil{flex:1 1 0;text-align:center;font-size:14px;color:var(--soft)}
+.ch{border-radius:10px;color:#fff;margin-top:5px;padding:7px 0 6px;font:900 28px/1.15 "Noto Serif KR",serif}
+.ch small{display:block;font:600 14px/1.3 "Apple SD Gothic Neo","Noto Sans KR",sans-serif}
+.ch.none{background:#ffffff1f;color:var(--soft)}
+.fine{font-size:16px;color:var(--mute)}
+.night .fine{color:var(--soft)}
+/* 궁금한 것 */
+.ask h2{flex:1}
+.ask{display:flex;gap:12px;align-items:center}
+.ask img{width:76px;height:76px;border-radius:50%;object-fit:cover;object-position:50% 12%;background:var(--card);flex:none}
+.topics{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.topic{width:calc(50% - 5px);border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);text-align:left;padding:12px 14px;font-family:inherit;font-weight:800;font-size:21px;line-height:1.35;cursor:pointer}
+.topic small{display:block;font-weight:400;font-size:16px;color:var(--mute)}
+.topic[aria-pressed=true]{border-color:var(--acc);background:#f3edff}
+.others{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:14px;font-size:16px;color:var(--mute)}
+.others button{min-height:48px;padding:0 16px;border:1.5px solid var(--line);border-radius:99px;background:#fff;color:var(--ink);font:inherit;font-size:17px;cursor:pointer}
+.others button[aria-pressed=true]{border-color:var(--acc);background:#f3edff}
+.gen{margin-top:16px;padding:16px;border-radius:16px;background:var(--card)}
+.gen p{font-weight:700;margin-bottom:10px}
+/* 풀이와 이어지는 이야기 */
+.read{background:var(--card);border-radius:18px;padding:18px 16px;margin-top:12px}
+.read .todo{background:#fff}.read .todo b{color:var(--acc)}
+.end{margin-top:24px;padding-top:20px;border-top:2px dashed var(--line)}
+.left{list-style:none;margin:12px 0 0;padding:0}
+.left li{margin-top:8px;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;font-weight:700;line-height:1.45}
+.left small{display:block;font-weight:400;font-size:16px;color:var(--mute);margin-top:2px}
+/* 고르고 결제하기 */
+.pick{margin-top:14px}
+.opt{display:block;position:relative;width:100%;margin-top:10px;text-align:left;border:2px solid var(--line);border-radius:16px;background:#fff;color:var(--ink);padding:14px 14px 14px 54px;font-family:inherit;font-size:18px;line-height:1.45;cursor:pointer}
+.opt i{position:absolute;left:14px;top:16px;width:26px;height:26px;border-radius:50%;border:2px solid var(--mute)}
+.opt[aria-checked=true]{border-color:var(--acc);background:#f9f6ff}
+.opt[aria-checked=true] i{border:8px solid var(--acc)}
+.opt b,.opt span,.opt em{display:block}.opt b{font-size:20px}.opt span{color:var(--mute);font-size:17px}
+.opt em{font-style:normal;font-weight:800;font-size:20px}
+.opt em small,.was{font-weight:400;font-size:16px;color:var(--mute)}
+.toc{margin:10px 0 0;padding-left:1.5em;font-size:18px}
+.toc li{margin:5px 0}
+.toc small{display:block;font-size:16px;color:var(--mute)}
+.box{border:1.5px solid var(--line);border-radius:16px;padding:15px 16px;margin-top:18px}
+.box>b{display:block;margin-bottom:6px}
+.price{font-size:30px;font-weight:900;margin-top:20px;line-height:1.3}
+.sale{font-size:17px;font-weight:700;color:#8a4b00}
+.steps{list-style:none;counter-reset:s;margin:10px 0 0;padding:0}
+.steps li{counter-increment:s;position:relative;padding-left:42px;margin-top:10px}
+.steps li:before{position:absolute;left:0;top:0;content:counter(s);width:30px;height:30px;border-radius:50%;background:var(--band);color:#fff;font-weight:700;font-size:16px;text-align:center;line-height:30px}
+.steps b,.steps span{display:block}.steps span{font-size:16px;color:var(--mute)}
+.ghost{display:block;text-align:center;width:100%;border:2px solid var(--acc);border-radius:14px;background:#fff;color:var(--acc);font-weight:700;font-size:18px;line-height:1.35;font-family:inherit;cursor:pointer;text-decoration:none;margin-top:10px;padding:13px 8px}
+.after{background:#fffbe0;border:2px solid #e8d23a;border-radius:16px;padding:16px;margin-top:16px}
+.memo{white-space:pre-wrap;font-size:16px;line-height:1.55;font-family:inherit;background:#fff;border-radius:10px;padding:10px 12px;margin:10px 0 0;user-select:all;-webkit-user-select:all}
+.sample{width:100%;height:auto;border:1px solid var(--line);border-radius:10px;margin-top:8px}
+a{color:var(--acc)}
+footer{font-size:15px;padding:24px 0 30px}
+footer a{color:var(--bandink)}
+.paybar{position:fixed;left:0;right:0;bottom:0;z-index:9;background:var(--band);color:#fff;padding:10px 14px;padding-bottom:calc(10px + env(safe-area-inset-bottom))}
+.paybar div{max-width:560px;margin:0 auto;display:flex;gap:10px;align-items:center}
+.paybar span{flex:1 1 0;font-size:16px;line-height:1.35}.paybar b{display:block;font-size:20px}
+.paybar .main{flex:0 0 150px;width:150px;padding:14px 6px;font-size:18px}
+body.bar{padding-bottom:84px}
+@media(max-width:345px){h1{font-size:29px}.big{font-size:27px}.topic{font-size:19px}.tag{font-size:13px}}
 </style>
 </head>
 <body>
-<p class="salebar" id="salebar" hidden></p>
-<header class="band top">
+<section class="step" id="back" hidden style="padding:16px 0"><div class="wrap"><h3>결제하고 돌아오셨나요?</h3></div></section>
+<header class="night">
   <div class="wrap">
-    <div class="brand"><b>사주콕콕 <small style="font:600 13px 'Noto Sans KR',sans-serif;color:#d4c8ec;margin-left:6px">콕 집어서 알려주는 사주풀이</small></b><span class="tag">명리심리상담사 1급 운영</span></div>
-    <div class="cmp">
-      <div class="cmp-t">
-        <h1 id="h1">올해, 애쓴 만큼<br>남으셨어요?</h1>
-        <p class="lede">같은 날 태어난 두 사람도 사주는 이렇게 달라요. 그럼 나는요?</p>
+    <div class="brand"><b>사주콕콕</b><span class="tag">명리심리상담사 1급 운영</span></div>
+    <h1 id="h1">나에게 2027년은<br>어떤 해일까요?</h1>
+    <p class="lede" id="lede">생일만 넣으면 바로 나와요. 무료예요.</p>
+    <form class="form" id="form" autocomplete="off" novalidate>
+      <div class="seg" id="cal" role="group" aria-label="생일이 양력인지 음력인지">
+        <button type="button" data-v="solar" aria-pressed="true">양력 생일</button>
+        <button type="button" data-v="lunar" aria-pressed="false">음력 생일</button>
       </div>
-      <div class="cards" id="cmpcards"></div>
-      <div class="cmp-b">
-        <p class="fact">다섯 기운이 다 있는 사주는<br>열 개 중 세 개쯤이에요.</p>
-        <button class="main" type="button" id="start">내 사주에는 몇 개 있을까? →</button>
-        <p class="src">1960~2005년 날짜와 태어난 시간을 모두 짝지어 세어 봤어요(30.5%). 사람을 조사한 건 아니에요. 위 두 사주는 예시예요.</p>
+      <div>
+        <label class="lab" for="bd">태어난 날</label>
+        <input id="bd" type="text" inputmode="numeric" maxlength="16" placeholder="예: 570312" aria-describedby="bdh ok err">
+        <p class="help" id="bdh">1957년 3월 12일이면 570312</p>
+        <div class="ok" id="ok" aria-live="polite" hidden><b id="okb"></b><span id="oks"></span></div>
+        <label class="leap" id="leapbox" hidden><input type="checkbox" id="leap"><span id="leapt"></span></label>
       </div>
-    </div>
+      <div>
+        <label class="lab" for="hh">태어난 시간 <small>몰라도 돼요</small></label>
+        <div class="two" id="hbox"><select id="hh"></select><select id="mm" aria-label="태어난 분" hidden></select></div>
+      </div>
+      <details id="citybox" hidden><summary>태어난 곳도 고를래요 (안 골라도 돼요)</summary><select id="city" aria-label="태어난 곳"></select></details>
+      <p class="err" id="err" role="alert"></p>
+      <button class="main" type="submit" id="go">2027년 한 줄 무료로 보기</button>
+      <p class="safe">가입 없이 볼 수 있어요. 넣으신 생일은 손님 휴대폰 안에서만 계산하고, 밖으로 보내지 않아요.</p>
+    </form>
+    <div style="height:26px"></div>
   </div>
 </header>
 
-<form class="band step in" id="sb" autocomplete="off" hidden>
+<section class="night step" id="s1" hidden style="border-top:1px solid #ffffff2e">
   <div class="wrap">
-    <h2 id="sbt">생일과 태어난 시간을<br>알려 주세요</h2>
-    <div class="bgrid">
-      <label class="full">생년월일<input id="bd8" inputmode="numeric" maxlength="10" placeholder="예: 19950314" aria-describedby="berr"></label>
-      <label>태어난 시<select id="h"></select></label>
-      <label>성별<span class="seg" role="group" aria-label="성별"><button type="button" data-g="f" aria-pressed="true">여성</button><button type="button" data-g="m" aria-pressed="false">남성</button></span></label>
-    </div>
-    <p class="note hint">시간이 바뀌면 빠지는 기운이 달라질 수 있어요.</p>
-    <details class="more">
-      <summary>정확도 높이기 (선택)</summary>
-      <div class="cal" style="margin-top:10px">
-        <div class="seg" id="calseg" role="group" aria-label="생일 달력">
-          <button type="button" data-cal="solar" aria-pressed="true">양력</button>
-          <button type="button" data-cal="lunar" aria-pressed="false">음력</button>
-        </div>
-        <label class="leap" id="leapbox" hidden><input type="checkbox" id="leap"> 윤달 <span id="leaphint"></span></label>
-      </div>
-      <div class="grid">
-        <label>태어난 분<input id="mi" type="number" inputmode="numeric" min="0" max="59" placeholder="0"></label>
-        <label class="wide">태어난 곳<select id="city"></select></label>
-      </div>
-      <div class="opts">
-        <label><input type="checkbox" id="sc" checked> 태어난 곳 경도로 시간 보정</label>
-        <label><input type="checkbox" id="yj"> 야자시 적용 (밤 11시~12시생)</label>
-      </div>
+    <p class="who" id="who"></p>
+    <h2 class="big" id="kw" tabindex="-1"></h2>
+    <p class="say" id="line"></p>
+    <p class="todo"><b>올해 해 볼 것 하나</b><span id="todo"></span></p>
+    <p class="why" id="why"></p>
+    <p class="why"><b id="five" style="color:var(--gold)"></b> <span id="fivet"></span></p>
+    <details id="eight"><summary id="eights"></summary>
+      <div class="pillars" id="pillars"></div>
+      <p class="fine" id="count"></p>
+      <p class="fine" id="basis"></p>
     </details>
-    <p class="err2" id="berr" role="alert"></p>
-    <div class="go">
-      <button class="main" type="submit" id="go">내 기운 세어 보기</button>
-      <span class="note">태어난 시를 모르면 '모름'으로 두셔도 돼요. 넣은 생일은 이 화면에서 계산만 하고, 저장하거나 보내지 않아요.</span>
-      <span class="note">그다음, 월하낭자와 이어서 대화하세요.</span>
-    </div>
   </div>
-</form>
+</section>
 
-<section class="band step" id="sg" hidden>
+<section class="step" id="s2" hidden>
   <div class="wrap">
-    <p class="ctype" id="ctype" hidden></p>
-    <p class="cnt" id="cnt"></p>
-    <p class="cnt-t" id="cntt"></p>
-    <p class="cnt-e" id="cnte"></p>
-    <p class="cnt-n" id="cntn"></p>
-    <p class="cnt-r" id="cntr"></p>
-    <p class="note" id="cntrn">1960~2005년 생일과 시간 201,624가지를 모두 세어 본 값이에요.</p>
-    <div class="stat" id="stat" hidden><p class="stat-h">내가 타고난 힘</p><div id="statl"></div><p class="stat-b">내 성격 이야기는 리포트 ‘나의 성격’ 장에 담겨 있어요.</p><p class="note">1960~2005년 생일과 시간 201,624가지 가운데 내 기운이 몇 %에 드는지 센 값이에요.</p></div>
-    <p class="cnt-q" id="cntq"></p>
-    <p class="note" id="cnth" hidden>태어난 시를 빼고 여섯 글자로만 셌어요. 시간을 알면 개수가 달라질 수 있어요.</p>
+    <div class="ask"><img src="img/guide.webp" width="76" height="76" alt="사주콕콕 안내자 월하낭자"><h2>2027년, 무엇이<br>제일 궁금하세요?</h2></div>
+    <p class="help" style="font-size:17px">하나만 누르시면 손님 사주에서 그 이야기를 이어서 보여 드려요. 이것도 무료예요.</p>
+    <div class="topics" id="topics" role="group" aria-label="궁금한 것 고르기">
+      <button type="button" class="topic" data-t="money">돈<small>벌고 모으는 일</small></button>
+      <button type="button" class="topic" data-t="job">일<small>버틸지, 옮길지</small></button>
+      <button type="button" class="topic" data-t="love">사랑<small>만남과 마음</small></button>
+      <button type="button" class="topic" data-t="year">한 해 전체<small>골고루 볼래요</small></button>
+    </div>
+    <div class="others" id="others" role="group" aria-label="다른 것 고르기">
+      <button type="button" data-t="biz">내 사업</button>
+      <button type="button" data-t="match">궁합</button>
+      <button type="button" data-t="reunion">헤어진 사람</button>
+      <button type="button" data-t="jan">1월 운세</button>
+    </div>
+    <div class="gen" id="gen" hidden><p>사랑 이야기는 성별에 따라 보는 글자가 달라요.</p>
+      <div class="seg" data-gen><button type="button" data-v="f" aria-pressed="false">여성</button><button type="button" data-v="m" aria-pressed="false">남성</button></div></div>
   </div>
 </section>
 
-<section class="band top" id="sq" hidden>
+<section class="step" id="s3" hidden style="padding-top:0">
   <div class="wrap">
-    <div class="hero">
-      <div>
-        <h2 class="h1" id="sqt">올해 제일 애쓴 건<br>무엇이었나요?</h2>
-        <p class="lede">하나만 골라 주세요. 이야기를 듣고 지금 고민에 맞는 풀이를 골라 드려요. 회원가입은 필요 없어요.</p>
-      </div>
-      <figure class="guide"><img src="img/guide.webp" width="560" height="560" alt="사주콕콕 안내자 월하낭자" loading="lazy"><figcaption><b>월하낭자</b><br>하나만 골라 주세요</figcaption></figure>
-    </div>
-    <div class="topics" id="focus" role="group" aria-label="올해 제일 애쓴 것 고르기">
-      <button type="button" class="topic" data-f="money" aria-pressed="false">돈<small>벌고, 모으고, 메우느라</small></button>
-      <button type="button" class="topic" data-f="job" aria-pressed="false">일<small>버티고, 옮기고, 키우느라</small></button>
-      <button type="button" class="topic" data-f="love" aria-pressed="false">사랑<small>만나고, 맞추고, 기다리느라</small></button>
-    </div>
-    <div class="others" id="topics" role="group" aria-label="다른 운세 보기">
-      <span>다른 게 궁금하면</span>
-      <button type="button" data-t="jan" aria-pressed="false">1월 운세</button>
-      <button type="button" data-t="match" aria-pressed="false">궁합</button>
-    </div>
-    <div class="direct">
-      <p>셋 중 하나로 못 고르겠다면</p>
-      <button type="button" class="main" id="direct">2027년 한 해 통째로 보기 →</button>
-      <small id="directn">새해 계획 세우기 전에, 한 해를 한 번에.<br>재물·직업·연애에 건강·총운까지, 여덟 장.</small>
-    </div>
+    <div id="read"><h2 id="rt"></h2>
+    <div class="read"><p class="say" id="rb"></p><p class="todo"><b id="rdh">해 볼 것 하나</b><span id="rd"></span></p></div></div>
+    <div class="end"><h3>여기까지가 무료예요</h3><p class="help" style="font-size:17px" id="endt"></p><ul class="left" id="left"></ul></div>
   </div>
 </section>
 
-<section class="band step" id="sc2" hidden>
+<section class="step" id="sp" hidden style="background:var(--card)">
   <div class="wrap">
-    <h2 id="sct">월하낭자와 이어서 대화하세요</h2>
-    <div class="chat" id="log" aria-live="polite"></div>
-    <div class="choices" id="choices" role="group" aria-label="답 고르기"></div>
+    <h2 id="pt">이어서 보시려면</h2>
+    <div class="pick" id="pick" role="radiogroup" aria-label="풀이 고르기"></div>
+    <div class="box" style="background:#fff"><b id="toch"></b><ol class="toc" id="toc"></ol><p class="fine" id="tocn"></p></div>
+    <div class="box" id="samplebox" style="background:#fff" hidden><b>결과지는 이렇게 생겼어요</b><p class="fine" id="samplet"></p><img class="sample" id="sample" alt="결과지 견본 한 쪽" loading="lazy"></div>
+    <div class="box" style="background:#fff" id="infobox"><b>풀이에 쓸 정보, 맞으세요?</b><p id="info"></p><p id="genq" style="margin-top:10px;font-weight:700">성별을 골라 주세요. 풀이에 필요해요.</p><p class="err" id="generr" role="alert"></p>
+      <div data-gen class="seg" style="margin-top:10px"><button type="button" data-v="f" aria-pressed="false">여성</button><button type="button" data-v="m" aria-pressed="false">남성</button></div>
+      <button type="button" class="ghost" id="again">생일 다시 적기</button></div>
+    <p class="price" id="price"></p>
+    <p class="sale" id="sale"></p>
+    <p id="before" style="margin-top:12px;font-weight:700"></p>
+    <a class="main" id="pay" href="#" target="_blank" rel="noopener" style="margin-top:12px"></a>
+    <p class="help" id="guest"></p>
+    <div class="after" id="after" hidden><b id="afterb"></b><pre class="memo" id="memo"></pre><button type="button" class="ghost" id="recopy">생일 정보 다시 복사하기</button><a class="ghost" id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널 열기</a></div>
+    <div class="box" style="background:#fff"><b>받으시는 순서</b><ol class="steps" id="steps"></ol></div>
+    <div class="box" style="background:#fff"><b>환불과 판매자</b>
+      <p class="fine">만들기 시작하기 전에는 전액 환불해 드려요. 만들기 시작한 뒤에는 마음이 바뀌어서 하는 환불은 어려워요. 생일 정보를 받은 뒤 3영업일 안에 못 보내 드렸거나 잘못된 점이 있으면 전액 환불하거나 다시 보내 드려요.</p>
+      <p class="fine" style="margin-top:8px">사주콕콕 · 사업자등록번호 842-04-03277 · 통신판매업 2026-경남밀양-30 · <a href="https://deoworks.sixshop.site" target="_blank" rel="noopener">사업자 정보 모두 보기</a></p></div>
   </div>
 </section>
+<div class="paybar" id="paybar" hidden><div><span id="bart"></span><a class="main" id="barb" href="#">결제 보기</a></div></div>
 
-<section class="band step" id="sp" hidden>
-  <div class="wrap offer">
-    <div class="rec">
-      <p class="rec-k" id="reck"></p>
-      <h2 id="pname"></h2>
-    </div>
-    <div class="resbox"><p class="rec-b" id="recb"></p><p class="rec-f" id="recf"></p><div class="pillars" id="pillars"></div><p class="basis" id="basis"></p><p class="rec-s" id="recs"></p><div class="fend"><b>여기까지가 무료예요</b><span id="fendt"></span></div><ul class="left" id="recwhy"></ul><a class="main" id="paymid" href="#" target="_blank" rel="noopener"></a><p class="clock2" id="clock2"></p><p class="must"><b>결제한 뒤 카카오톡으로 생일 정보를 보내 주셔야 만들기 시작해요.</b> 보통 24시간, 늦어도 3영업일 안에 이메일로 도착해요.</p></div>
-    <div>
-      <h3 class="gett" id="gett"></h3>
-      <p class="promise" id="pby"></p>
-      <div class="toc8" id="ptoc"><ol id="ptocl"></ol></div>
-      <div class="price" style="margin-top:22px"><span id="pprice"></span><small>PDF · 이메일</small></div><p class="psale" id="psale"></p>
-      <div class="go pay">
-        <a class="main" id="paybtn" href="#" target="_blank" rel="noopener"></a>
-        <small>결제 화면(식스샵)이 새 창으로 열려요. 회원가입 없이 ‘비회원 구매’로 하셔도 돼요.</small>
-        <small class="keep" id="keep"></small>
-      </div>
-      <p class="copied" id="copied" hidden></p>
-      <p class="st3t">결제하고 나서 할 일</p>
-      <ol class="st3"><li><b><a id="kakao" href="#" target="_blank" rel="noopener">카카오톡 채널</a>에 생일 정보 보내기</b><span id="st3m"></span></li><li><b>이메일로 PDF 받기</b><span>결제와 생일 정보를 확인한 뒤 보통 24시간, 늦어도 3영업일 안에 도착해요. 그 안에 못 받으시면 전액 환불하거나 다시 보내 드려요.</span></li></ol>
-      <div class="alt" id="palt"></div>
-    </div>
-  </div>
-</section>
-<div class="paybar" id="paybar" hidden><span><span id="paybart"></span><small id="clock"></small></span><a class="main" id="paybarb" href="#" target="_blank" rel="noopener">결제하기</a></div>
-
-<footer class="band">
-  <div class="wrap" style="display:flex;flex-wrap:wrap;gap:12px 24px;justify-content:space-between">
-    <span>사주콕콕 · 계산 기준: 절기 시각(분 단위), 한국 표준시·서머타임 이력, 한국 음력, 출생지 경도 보정, 밤 11시부터 다음 날(기본) · <a href="privacy.html">개인정보 처리방침</a> · 운영: 사주콕콕(데오웍스) · <a href="https://deoworks.sixshop.site" rel="noopener">사업자 정보</a></span>
-  </div>
-</footer>
-
-<script type="module">
-// Generated by build_data.cjs — do not edit.
-// JIE: 節 instants in UTC minutes since 1900-01-01Z (lunar-javascript, cross-checked with PyEphem: max diff 0.84 min).
-// TZ: Asia/Seoul UTC offset history (IANA tzdata via ICU).
+<footer class="night"><div class="wrap">
+  <div id="paid" style="margin-bottom:18px"><p style="font-size:18px;font-weight:700">이미 결제하셨나요?</p><button type="button" class="ghost" id="reopen" hidden>보내실 생일 글 다시 보기</button><a class="ghost" id="kakao2" href="#" target="_blank" rel="noopener">카카오톡으로 생일 정보 보내기</a></div>
+  <p>사주 풀이는 참고용 해석이에요. 중요한 결정은 손님의 판단으로 해 주세요.</p>
+  <p style="margin-top:8px"><a href="privacy.html">개인정보 처리방침</a> · <a href="https://deoworks.sixshop.site" target="_blank" rel="noopener">사업자 정보</a> · 운영: 사주콕콕(데오웍스)</p>
+  <p style="margin-top:8px">계산 기준: 절기 시각(분 단위), 한국 표준시와 서머타임 이력, 한국 음력, 태어난 곳의 해 시각, 밤 11시부터 다음 날</p>
+</div></footer>
+<script>
+(function () {
+"use strict";
 const JIE = [6844,49312,92182,135713,179995,224919,270190,315411,360197,404293,447640,490376,532793,575260,618131,661664,705950,750876,796148,841366,886150,930246,973594,1016333,1058752,1101218,1144088,1187617,1231899,1276820,1322086,1367302,1412086,1456185,1499538,1542281,1584704,1627171,1670039,1713566,1757845,1802767,1848037,1893256,1938042,1982142,2025493,2068235,2110657,2153124,2195992,2239519,2283799,2328721,2373992,2419212,2463998,2508096,2551445,2594185,2636607,2679076,2721946,2765474,2809754,2854674,2899940,2945157,2989942,3034040,3077390,3120131,3162553,3205024,3247896,3291427,3335708,3380629,3425895,3471112,3515896,3559995,3603347,3646089,3688511,3730979,3773847,3817375,3861654,3906573,3951839,3997056,4041842,4085943,4129296,4172039,4214461,4256927,4299794,4343320,4387598,4432519,4477788,4523007,4567792,4611891,4655242,4697984,4740405,4782873,4825741,4869269,4913551,4958474,5003744,5048962,5093747,5137843,5181193,5223935,5266358,5308827,5351697,5395223,5439499,5484416,5529681,5574897,5619682,5663781,5707133,5749877,5792301,5834770,5877639,5921165,5965440,6010358,6055625,6100844,6145633,6189735,6233087,6275828,6318247,6360714,6403581,6447108,6491387,6536307,6581577,6626797,6671586,6715687,6759039,6801779,6844198,6886663,6929529,6973056,7017335,7062253,7107519,7152736,7197522,7241624,7284978,7327721,7370143,7412609,7455476,7499002,7543280,7588200,7633467,7678685,7723472,7767575,7810931,7853677,7896100,7938565,7981428,8024949,8069223,8114140,8159408,8204628,8249417,8293521,8336878,8379624,8422048,8464514,8507377,8550898,8595170,8640086,8685354,8730575,8775365,8819468,8862822,8905566,8947989,8990458,9033325,9076850,9121126,9166043,9211310,9256530,9301319,9345422,9388777,9431521,9473944,9516413,9559281,9602805,9647078,9691991,9737252,9782467,9827255,9871360,9914719,9957466,9999891,10042359,10085225,10128749,10173022,10217937,10263201,10308418,10353208,10397313,10440672,10483418,10525841,10568306,10611171,10654695,10698971,10743890,10789159,10834378,10879167,10923269,10966625,11009370,11051794,11094260,11137125,11180649,11224924,11269841,11315107,11360323,11405110,11449211,11492566,11535311,11577737,11620206,11663074,11706598,11750873,11795790,11841057,11886277,11931066,11975169,12018525,12061271,12103694,12146160,12189024,12232546,12276818,12321734,12367002,12412224,12457017,12501123,12544480,12587225,12629646,12672110,12714972,12758493,12802766,12847682,12892949,12938172,12982966,13027072,13070429,13113173,13155593,13198057,13240920,13284442,13328718,13373636,13418905,13464127,13508920,13553027,13596386,13639132,13681554,13724018,13766880,13810398,13854668,13899582,13944846,13990064,14034856,14078965,14122328,14165079,14207505,14249970,14292830,14336346,14380613,14425525,14470790,14516011,14560805,14604915,14648277,14691026,14733451,14775916,14818777,14862295,14906563,14951477,14996744,15041968,15086762,15130870,15174230,15216977,15259402,15301869,15344732,15388251,15432520,15477431,15522692,15567909,15612700,15656807,15700167,15742916,15785343,15827811,15870677,15914197,15958467,16003378,16048640,16093857,16138648,16182757,16226120,16268871,16311296,16353761,16396622,16440140,16484410,16529322,16574586,16619805,16664597,16708707,16752070,16794820,16837245,16879709,16922569,16966086,17010355,17055268,17100532,17145752,17190543,17234650,17278010,17320758,17363183,17405649,17448511,17492030,17536302,17581217,17626484,17671706,17716497,17760604,17803963,17846711,17889136,17931604,17974466,18017984,18062251,18107161,18152424,18197644,18242436,18286545,18329907,18372657,18415082,18457549,18500410,18543926,18588192,18633102,18678366,18723588,18768384,18812496,18855858,18898605,18941027,18983489,19026349,19069867,19114137,19159051,19204318,19249543,19294341,19338452,19381815,19424562,19466984,19509446,19552304,19595821,19640091,19685003,19730266,19775485,19820279,19864391,19907755,19950506,19992931,20035395,20078254,20121769,20166035,20210947,20256211,20301433,20346228,20390341,20433708,20476462,20518888,20561350,20604206,20647717,20691981,20736892,20782158,20827383,20872182,20916297,20959664,21002417,21044844,21087308,21130164,21173675,21217936,21262844,21308108,21353331,21398129,21442242,21485607,21528358,21570784,21613250,21656110,21699625,21743890,21788799,21834063,21879286,21924084,21968198,22011564,22054316,22096742,22139209,22182069,22225584,22269847,22314753,22360012,22405230,22450026,22494142,22537511,22580267,22622695,22665160,22708019,22751531,22795793,22840699,22885959,22931179,22975975,23020090,23063459,23106213,23148639,23191103,23233960,23277474,23321740,23366651,23411916,23457139,23501936,23546049,23589415,23632168,23674594,23717059,23759918,23803432,23847697,23892605,23937867,23983085,24027878,24071989,24115354,24158108,24200536,24243004,24285865,24329379,24373641,24418549,24463811,24509032,24553827,24597941,24641307,24684060,24726486,24768950,24811808,24855320,24899583,24944491,24989756,25034981,25079781,25123897,25167264,25210016,25252440,25294902,25337758,25381269,25425532,25470440,25515703,25560926,25605725,25649840,25693207,25735958,25778381,25820843,25863699,25907212,25951477,25996387,26041652,26086875,26131674,26175791,26219160,26261913,26304339,26346801,26389655,26433164,26477425,26522331,26567593,26612815,26657614,26701732,26745104,26787862,26830290,26872753,26915607,26959113,27003369,27048273,27093534,27138757,27183558,27227676,27271047,27313802,27356230,27398693,27441547,27485055,27529314,27574220,27619485,27664711,27709514,27753632,27797002,27839756,27882182,27924646,27967502,28011013,28055272,28100176,28145435,28190655,28235453,28279570,28322941,28365697,28408125,28450591,28493449,28536959,28581218,28626121,28671379,28716599,28761398,28805517,28848891,28891648,28934076,28976538,29019391,29062899,29107158,29152063,29197326,29242550,29287352,29331472,29374845,29417603,29460030,29502492,29545344,29588851,29633110,29678016,29723278,29768500,29813299,29857416,29900786,29943542,29985970,30028435,30071290,30114799,30159058,30203965,30249228,30294452,30339252,30383370,30426740,30469496,30511924,30554389,30597245,30640752,30685009,30729912,30775173,30820397,30865199,30909319,30952692,30995450,31037878,31080342,31123197,31166703,31210959,31255860,31301120,31346344,31391148,31435270,31478642,31521397,31563822,31606283,31649136,31692644,31736903,31781809,31827073,31872300,31917105,31961229,32004602,32047358,32089783,32132242,32175095,32218602,32262861,32307766,32353027,32398248,32443049,32487171,32530546,32573306,32615735,32658197,32701049,32744554,32788809,32833711,32878971,32924194,32968995,33013118,33056495,33099257,33141686,33184148,33226997,33270499,33314752,33359654,33404918,33450145,33494952,33539076,33582452,33625213,33667642,33710105,33752956,33796458,33840711,33885612,33930872,33976096,34020899,34065022,34108395,34151153,34193582,34236046,34278901,34322407,34366662,34411562,34456821,34502045,34546848,34590971,34634347,34677106,34719534,34761998,34804851,34848356,34892610,34937510,34982767,35027989,35072792,35116917,35160295,35203058,35245488,35287951,35330802,35374305,35418557,35463456,35508713,35553935,35598738,35642861,35686237,35728997,35771426,35813887,35856738,35900241,35944496,35989399,36034662,36079887,36124691,36168814,36212189,36254948,36297377,36339839,36382691,36426195,36470450,36515351,36560612,36605834,36650635,36694757,36738131,36780891,36823322,36865786,36908638,36952142,36996394,37041292,37086551,37131774,37176578,37220702,37264078,37306837,37349265,37391725,37434575,37478076,37522328,37567229,37612491,37657720,37702530,37746659,37790037,37832796,37875222,37917680,37960528,38004029,38048281,38093182,38138443,38183668,38228475,38272602,38315979,38358739,38401165,38443624,38486473,38529974,38574226,38619127,38664387,38709613,38754419,38798547,38841928,38884690,38927120,38969580,39012427,39055925,39100174,39145072,39190331,39235557,39280365,39324495,39367878,39410645,39453078,39495539,39538386,39581882,39626127,39671022,39716279,39761505,39806313,39850442,39893823,39936586,39979017,40021479,40064328,40107826,40152074,40196971,40242231,40287458,40332268,40376398,40419779,40462541,40504971,40547433,40590284,40633786,40678036,40722932,40768188,40813410,40858216,40902344,40945726,40988491,41030923,41073387,41116238,41159739,41203989,41248883,41294137,41339358,41384162,41428291,41471674,41514440,41556872,41599332,41642180,41685678,41729927,41774825,41820085,41865311,41910120,41954250,41997633,42040398,42082829,42125289,42168136,42211635,42255884,42300784,42346044,42391269,42436073,42480199,42523578,42566341,42608773,42651235,42694085,42737585,42781835,42826733,42871992,42917217,42962023,43006150,43049528,43092291,43134723,43177185,43220035,43263533,43307780,43352676,43397935,43443162,43487972,43532102,43575484,43618248,43660679,43703140,43745987,43789484,43833731,43878626,43923883,43969110,44013920,44058051,44101432,44144194,44186621,44229079,44271925,44315422,44359671,44404569,44449829,44495058,44539870,44584003,44627386,44670148,44712575,44755032,44797876,44841374,44885623,44930520,44975779,45021004,45065813,45109945,45153329,45196096,45238528,45280988,45323832,45367326,45411571,45456464,45501721,45546946,45591755,45635887,45679273,45722041,45764473,45806932,45849774,45893264,45937506,45982399,46027659,46072889,46117704,46161840,46205226,46247992,46290424,46332883,46375727,46419219,46463462,46508355,46553613,46598840,46643652,46687785,46731169,46773934,46816366,46858827,46901674,46945170,46989414,47034305,47079559,47124784,47169594,47213727,47257114,47299881,47342313,47384774,47427619,47471113,47515355,47560246,47605500,47650726,47695537,47739674,47783064,47825834,47868268,47910728,47953572,47997065,48041307,48086198,48131453,48176677,48221487,48265621,48309008,48351776,48394209,48436668,48479512,48523005,48567249,48612142,48657400,48702627,48747438,48791571,48834957,48877724,48920157,48962617,49005463,49048957,49093202,49138095,49183352,49228578,49273388,49317520,49360906,49403674,49446108,49488571,49531418,49574912,49619154,49664045,49709299,49754524,49799335,49843469,49886856,49929623,49972054,50014513,50057356,50100848,50145090,50189982,50235241,50280472,50325289,50369427,50412816,50455582,50498011,50540468,50583310,50626802,50671046,50715941,50761200,50806429,50851242,50895379,50938767,50981534,51023964,51066422,51109264,51152756,51196999,51241893,51287149,51332376,51377189,51421325,51464715,51507485,51549918,51592377,51635217,51678705,51722943,51767833,51813090,51858320,51903136,51947276,51990668,52033442,52075877,52118337,52161178,52204665,52248901,52293789,52339045,52384274,52429090,52473228,52516618,52559387,52601821,52644280,52687123,52730612,52774850,52819739,52864994,52910223,52955039,52999178,53042568,53085337,53127769,53170229,53213072,53256564,53300805,53345694,53390947,53436172,53480986,53525125,53568517,53611289,53653724,53696184,53739028,53782518,53826757,53871645,53916896,53962119,54006931,54051069,54094462,54137234,54179668,54222125,54264965,54308452,54352690,54397580,54442836,54488064,54532880,54577021,54620413,54663185,54705619,54748076,54790916,54834403,54878642,54923534,54968791,55014020,55058833,55102969,55146359,55189129,55231563,55274023,55316865,55360354,55404593,55449482,55494737,55539963,55584777,55628913,55672302,55715073,55757507,55799967,55842809,55886296,55930531,55975417,56020671,56065901,56110719,56154861,56198255,56241027,56283460,56325918,56368758,56412245,56456480,56501367,56546622,56591851,56636669,56680811,56724204,56766974,56809405,56851860,56894699,56938186,56982423,57027312,57072567,57117796,57162614,57206757,57250151,57292922,57335354,57377810,57420648,57464134,57508371,57553259,57598513,57643741,57688558,57732700,57776096,57818872,57861309,57903768,57946606,57990091,58034324,58079209,58124462,58169689,58214505,58258646,58302043,58344818,58387255,58429713,58472550,58516032,58560263,58605147,58650402,58695633,58740454,58784599,58827995,58870769,58913204,58955662,58998501,59041986,59086220,59131106,59176361,59221591,59266409,59310552,59353946,59396719,59439154,59481613,59524455,59567942,59612178,59657063,59702315,59747540,59792356,59836499,59879894,59922669,59965104,60007563,60050402,60093887,60138119,60183003,60228255,60273482,60318301,60362448,60405847,60448624,60491061,60533518,60576356,60619839,60664073,60708958,60754212,60799441,60844260,60888403,60931799,60974573,61017008,61059466,61102304,61145788,61190022,61234909,61280163,61325393,61370211,61414353,61457748,61500521,61542956,61585414,61628253,61671737,61715971,61760857,61806111,61851340,61896159,61940302,61983698,62026473,62068909,62111369,62154208,62197693,62241925,62286809,62332062,62377291,62422110,62466255,62509652,62552426,62594859,62637314,62680150,62723631,62767863,62812746,62858001,62903233,62948057,62992206,63035604,63078379,63120810,63163263,63206097,63249578,63293811,63338698,63383954,63429186,63474008,63518155,63561554,63604330,63646763,63689219,63732054,63775535,63819767,63864652,63909905,63955134,63999953,64044099,64087499,64130277,64172714,64215171,64258004,64301480,64345706,64390586,64435838,64481069,64525892,64570042,64613446,64656226,64698665,64741123,64783956,64827433,64871659,64916538,64961791,65007023,65051847,65095996,65139396,65182173,65224609,65267067,65309903,65353382,65397610,65442490,65487740,65532969,65577791,65621940,65665340,65708117,65750553,65793010,65835847,65879329,65923557,65968437,66013685,66058912,66103732,66147881,66191284,66234065,66276503,66318962,66361799,66405280,66449509,66494388,66539637,66584863,66629681,66673829,66717232,66760013,66802450,66844906,66887740,66931218,66975445,67020326,67065577,67110807,67155628,67199777,67243179,67285958,67328395,67370851,67413685,67457163,67501392,67546276,67591530,67636761,67681582,67725729,67769127,67811905,67854342,67896801,67939638,67983118,68027348,68072230,68117482,68162712,68207532,68251678,68295077,68337854,68380291,68422748,68465583,68509061,68553286,68598165,68643415,68688647,68733473,68777625,68821029,68863808,68906243,68948698,68991531,69035008,69079235,69124116,69169369,69214603,69259430,69303583,69346986,69389763,69432196,69474649,69517480,69560958,69605186,69650068,69695321,69740553,69785378,69829530,69872934,69915713,69958148,70000602,70043432,70086908,70131134,70176013,70221265,70266496,70311320,70355474,70398881,70441665,70484105,70526561,70569392,70612866,70657089,70701967,70747218,70792449,70837274,70881427,70924834,70967617,71010056,71052512,71095342,71138814,71183035,71227911,71273161,71318394,71363223,71407378,71450784,71493566,71536004,71578460,71621292,71664766,71708989,71753867,71799118,71844349,71889175,71933329,71976735,72019516,72061954,72104412,72147246,72190724,72234949,72279827,72325075,72370303,72415126,72459278,72502684,72545467,72587907,72630364,72673196,72716669,72760891,72805766,72851013,72896241,72941066,72985222,73028631,73071416,73113857,73156313,73199143,73242616,73286838,73331716,73376966,73422198,73467024,73511177,73554583,73597365,73639804,73682260,73725091,73768566,73812789,73857668,73902919,73948150,73992974,74037126,74080529,74123310,74165748,74208205,74251038,74294513,74338735,74383610,74428859,74474089,74518914,74563067,74606473,74649256,74691695,74734153,74776986,74820461,74864683,74909558,74954807,75000039,75044866,75089021,75132428,75175209,75217645,75260099,75302928,75346400,75390622,75435498,75480748,75525981,75570810,75614968,75658376,75701157,75743593,75786044,75828872,75872343,75916566,75961444,76006696,76051929,76096757,76140913,76184322,76227105,76269543,76311996,76354825,76398297,76442520,76487397,76532648,76577880,76622706,76666861,76710270,76753056,76795496,76837951,76880778,76924245,76968461,77013332,77058580,77103813,77148643,77192803,77236214,77279001,77321442,77363898,77406725,77450193,77494409,77539281,77584531,77629766,77674598,77718758,77762167,77804951,77847389,77889845,77932674,77976145,78020365,78065238,78110487,78155719,78200548,78244707,78288117,78330901,78373339,78415793,78458623,78502094,78546313,78591184,78636429,78681658,78726486,78770645,78814059,78856847,78899288,78941744,78984573,79028043,79072262,79117135,79162382,79207613,79252441,79296600,79340014,79382802,79425242,79467696,79510522,79553990,79598207,79643081,79688330,79733562,79778391,79822551,79865962,79908749,79951189,79993643,80036470,80079937,80124155,80169030,80214280,80259513,80304342,80348500,80391910,80434696,80477136,80519593,80562423,80605895,80650114,80694988,80740237,80785470,80830299,80874456,80917866,80960652,81003092,81045548,81088376,81131843,81176058,81220928,81266174,81311407,81356240,81400402,81443816,81486604,81529043,81571496,81614322,81657788,81702004,81746876,81792125,81837361,81882196,81926359,81969773,82012559,82054996,82097447,82140272,82183740,82227958,82272832,82318082,82363316,82408147,82452309,82495723,82538511,82580950,82623403,82666227,82709693,82753907,82798776,82844023,82889254,82934084,82978246,83021663,83064455,83106899,83149355,83192180,83235644,83279856,83324725,83369972,83415205,83460038,83504201,83547617,83590407,83632849,83675304,83718129,83761593,83805804,83850672,83895919,83941153,83985987,84030151,84073566,84116354,84158794,84201248,84244074,84287540,84331753,84376622,84421867,84467099,84511931,84556094,84599509,84642298];
 const TZ = [[0,508],[4336773,510],[6309570,540],[25462980,600],[25612680,540],[25903620,600],[26135400,540],[26426340,600],[26659560,540],[27002340,600],[27183720,540],[28514340,510],[29104770,570],[29287590,510],[29653410,570],[29844870,510],[30157410,570],[30358950,510],[30681570,570],[30883110,510],[31205730,570],[31407270,510],[31729890,570],[31931430,510],[32400930,540],[45942780,600],[46164540,540],[46466940,600],[46688700,540]];
 // LUNAR: Korean lunar calendar 1900–2050, one row per lunar year: [day number of 1/1 since 1900-01-01, leap month, 30-day bits].
@@ -439,7 +320,7 @@ function computeSaju(p) {
   const { year, month, day } = p;
   const timeKnown = p.hour !== null && p.hour !== undefined && p.hour !== "";
   const hour = timeKnown ? +p.hour : 12, minute = timeKnown ? +(p.minute || 0) : 0;
-  const lon = CITIES[p.city || "서울"] ?? 126.98;
+  const lon = CITIES[p.city || "서울"] || 126.98;
   const solar = p.solarCorrection !== false;
 
   const { utcMin, offset, gap } = koreaClockToUtcMinute(year, month, day, hour, minute);
@@ -551,97 +432,49 @@ function solarToLunar(y, m, d) {
   return null;
 }
 
-// 사주콕콕 상품별 퍼널 데이터. 링크 ?p=키 로 들어오면 그 상품으로 1~6단계를 설명해요.
-
-
 const SHOP = "https://deoworks.sixshop.site/products/";
-const W1_TERM = "월주는 절기가 바뀌는 시각에 넘어가요. 절기 앞뒤로 태어난 사람은 몇 분 차이로 월주가 바뀌어요. 이 페이지는 절기를 분 단위로 계산해요.";
-const W3_ONE = "태어난 시각이 달라지면 글자도 달라져요. 생년월일시를 한 번 더 확인해 주세요.";
-const W3_PAIR = "두 사람의 원국을 함께 읽어야 해서, 한쪽만 보면 엇갈려요.";
-const lede = (free, pair) => `${pair ? "내 생일만 넣어도" : "생일만 넣으면"} 내 사주 여덟 글자가 바로 나와요. 원국표와 ${free} 한 줄은 무료예요. 회원가입도 필요 없어요.`;
 
 const PRODUCTS = {
   jan: {
-    chip: "1월 운세", name: "2027년 1월 운세", price: 9900, url: SHOP + "wnl6g26t5v8j", img: "img/p-jan.jpg",
-    h1: "새해 첫 달, 내 운세부터 펼쳐 보세요", lede: lede("2027년 1월 흐름"), cap: "생일만 알려 주시면 1월 흐름을 콕 짚어 드릴게요.", go: "무료로 1월 흐름 보기",
-    desc: "명리 기준의 1월(1월 5일 소한 ~ 2월 4일 입춘)을 주 단위로 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "1월 운세", name: "2027년 1월 운세", price: 9900, url: SHOP + "wnl6g26t5v8j",
     toc: ["이달의 총운", "이달의 연애운", "이달의 건강운", "이달의 재물운", "이달의 이동수", "이달의 개운법"],
-    s4: "1월을 미리 알고 움직이면, 이런 것들이 달라져요", blur: "1월 첫째 주부터 넷째 주까지의 흐름과 날짜",
-    w1t: "절기는 날짜가 아니라 시각이에요", w1: "2027년 1월은 1월 5일 밤 11시 10분(소한)에 시작해요. 이 시각 앞뒤로 태어난 사람은 몇 분 차이로 월주가 바뀌어요. 이 페이지는 절기를 분 단위로 계산해요.", w3: W3_ONE,
   },
   year: {
-    chip: "신년운세", name: "2027 정미년 신년운세", price: 29900, url: SHOP + "zckbm984lny7", img: "img/p-year.jpg",
-    h1: "올해, 애쓴 만큼 남으셨어요?", lede: lede("2027년이 나에게 어떤 해인지"), cap: "생일만 알려 주시면 2027년이 어떤 해인지 콕 짚어 드릴게요.", go: "무료로 2027년 키워드 보기",
-    desc: "2027 정미년 한 해를 여덟 장으로 정리해 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "신년운세", name: "2027 정미년 신년운세", price: 29900, url: SHOP + "zckbm984lny7",
     toc: ["나의 성격", "지난 2026년 돌아보기", "2027 정미년 총운", "연애운", "재물운", "직업운", "건강운", "한 해 정리"],
     fut: [["나의 성격", ""], ["지난 2026년 돌아보기", ""], ["2027 정미년 총운", ""], ["연애운", ""], ["재물운", ""], ["직업운", ""], ["건강운", ""], ["한 해 정리", ""]],
-    t: "2027년, 놓치기 쉬운 것", q: ["그만큼 돌아왔다고 느끼세요?", "언제부터 그렇게 느끼셨어요?"],
-    s4: "2027년을 미리 알고 움직이면, 이런 것들이 달라져요", blur: "총운과 연애·재물·직업·건강", focus: "돈·일·사랑에서 2027년이 어떻게 나타나는지",
-    w1t: "사주의 새해는 1월 1일이 아니에요", w1: "사주의 해는 입춘에 바뀌어요. 2027년 정미년은 2월 4일에 시작해요. 1월생과 2월 초생은 입춘 시각에 따라 띠와 연주가 달라질 수 있어요. 이 페이지는 절기를 분 단위로 계산해요.", w3: W3_ONE,
   },
   money: {
-    chip: "재물운", name: "재물운", price: 19900, url: SHOP + "an7szjvaazyn", img: "img/p-money.jpg",
-    h1: "내 사주에 돈 글자는 몇 개일까요?", lede: lede("내 원국의 돈 글자(재성) 풀이"), cap: "생일만 알려 주시면 돈이 모이는 방식을 콕 짚어 드릴게요.", go: "무료로 내 돈 글자 보기",
-    desc: "내 원국의 돈 글자를 읽고, 돈이 들어오는 때와 조심할 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "재물운", name: "재물운", price: 19900, url: SHOP + "an7szjvaazyn",
     toc: ["재물운이 강한 황금돼지 사주의 특징", "내 사주 속 재물운 찾기", "나에게 돈이 들어오는 타이밍", "돈 버는 나만의 방법", "내 사주에 맞는 투자 방법", "내가 조심해야 할 시기", "내 재물운을 늘리려면"],
     fut: [["재물운이 강한 황금돼지 사주의 특징", "재물운이 강한 사주는 어떤 모습인지 먼저 보는 장"], ["내 사주 속 재물운 찾기", "여기서부터 내 사주. 내 돈 글자 읽기"], ["나에게 돈이 들어오는 타이밍", "돈이 들어오기 쉬운 때"], ["돈 버는 나만의 방법", "내 기질에 맞는 버는 방식"], ["내 사주에 맞는 투자 방법", "공격형인지 지키는 형인지"], ["내가 조심해야 할 시기", "돈이 새기 쉬운 때"], ["내 재물운을 늘리려면", "지금 바로 할 행동"]],
-    t: "돈 문제에서 놓치기 쉬운 것", q: ["버는 만큼 모이지 않는다고 느끼나요?", "투자나 부업을 시작할지 고민 중인가요?"],
-    s4: "내 돈의 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "돈이 들어오는 해와 달, 새는 구멍", focus: "돈이 들어오는 때와 새는 때, 나에게 맞는 투자 방식",
-    w1t: "돈 글자는 숨어 있기도 해요", w1: "재성은 천간에 드러나기도 하고, 지지 속에 숨어 있기도 해요. 숨은 글자까지 세야 내 돈 그릇이 보여요. " + W1_TERM, w3: W3_ONE,
   },
   love: {
-    chip: "연애운", name: "연애운", price: 19900, url: SHOP + "3jzf5prn8x36", img: "img/p-love.jpg",
-    h1: "내 사주에 인연은 어디쯤 있을까요?", lede: lede("배우자 별·도화"), cap: "생일만 알려 주시면 연애 스타일을 콕 짚어 드릴게요.", go: "무료로 내 연애 글자 보기",
-    desc: "내 원국으로 연애 스타일과 다가올 인연의 흐름을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "연애운", name: "연애운", price: 19900, url: SHOP + "3jzf5prn8x36",
     toc: ["나의 사주원국과 음양오행", "천간·지지로 본 나의 특징", "나의 성향과 매력 포인트", "나의 연애 스타일", "나와 잘 어울리는 사람과 데이트 주기", "다가올 연애 시나리오와 조언"],
     fut: [["천간·지지로 본 나의 특징", "겉과 속의 차이"], ["나의 성향과 매력 포인트", "사람을 끄는 지점"], ["나의 연애 스타일", "가까워지는 방식과 멀어지는 지점"], ["나와 잘 어울리는 사람과 데이트 주기", "맞는 사람과 만남의 리듬"], ["다가올 연애 시나리오와 조언", "다가올 흐름과 할 일"]],
-    t: "연애에서 놓치기 쉬운 것", q: ["좋은 사람인데 이어지지 않은 적이 있나요?", "요즘 마음이 가는 사람이 있나요?"],
-    s4: "내 연애 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "인연이 들어오는 때와 내가 놓치기 쉬운 지점", focus: "나와 맞는 사람과 인연이 들어오는 때",
-    w1t: "배우자 별은 성별마다 달라요", w1: "여성은 관성, 남성은 재성을 배우자 별로 봐요. 같은 생일이라도 성별에 따라 읽는 글자가 달라져요. " + W1_TERM, w3: W3_ONE,
   },
   reunion: {
-    chip: "재회운(2인)", name: "재회운(2인)", price: 24900, url: SHOP + "dajaf84yrlb4", img: "img/p-reunion.jpg", pair: true,
-    h1: "다시 이어질 인연인지, 사주로 먼저 살펴보세요", lede: lede("나와 합이 되는 일간", true) + " 리포트는 두 사람 생일로 봐요.", cap: "두 사람 사주로 엇갈린 이유와 때를 콕 짚어 드릴게요.", go: "무료로 내 인연 글자 보기",
-    desc: "두 사람의 사주로 엇갈린 이유와 연락하기 좋은 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요. 결과를 단정하지 않고, 관계를 이해하는 데 집중해요.",
+    chip: "재회운(2인)", name: "재회운(2인)", price: 24900, url: SHOP + "dajaf84yrlb4", pair: true,
     toc: ["나와 그대의 사주", "우리의 궁합과 재회 확률", "우리가 헤어진 이유", "실수, 그리고 연락 타이밍", "재회를 위한 전략", "당신만을 위한 조언"],
     fut: [["나와 그대의 사주", "두 사람의 여덟 글자"], ["우리가 헤어진 이유", "엇갈린 지점"], ["실수, 그리고 연락 타이밍", "피할 말과 연락하기 좋은 때"], ["재회를 위한 전략", "관계를 다시 여는 순서"], ["당신만을 위한 조언", "나를 지키며 기다리는 법"]],
-    t: "다시 이어지기 전에 놓치기 쉬운 것", q: ["헤어진 이유를 아직 정리하지 못했나요?", "먼저 연락할지 기다릴지 고민 중인가요?"],
-    s4: "두 사람의 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "엇갈린 지점과 연락하기 좋은 때", focus: "엇갈린 이유와 연락하기 좋은 때",
-    w1t: "한 사람 사주로는 반쪽만 보여요", w1: "관계는 두 사람의 원국이 만나는 자리에서 생겨요. 내 사주만으로는 상대가 어디서 멀어졌는지 알 수 없어요. 그래서 리포트는 두 사람 생일로 봐요.", w3: W3_PAIR,
   },
   match: {
-    chip: "궁합(2인)", name: "궁합운 (2인)", price: 29900, url: SHOP + "cuay3l28ymq7", img: "img/p-match.jpg", pair: true,
-    h1: "우리 둘, 사주로 보면 얼마나 잘 맞을까요?", lede: lede("나와 합이 되는 일간", true) + " 리포트는 두 사람 생일로 봐요.", cap: "두 사람 사주로 잘 맞는 점과 부딪히는 점을 콕 짚어 드릴게요.", go: "무료로 나와 맞는 일간 보기",
-    desc: "두 사람의 원국을 나란히 놓고 잘 맞는 점과 부딪히는 점을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "궁합(2인)", name: "궁합운 (2인)", price: 29900, url: SHOP + "cuay3l28ymq7", pair: true,
     toc: ["두 사람의 사주원국 비교", "음양오행으로 본 조화", "잘 맞는 점과 부딪히는 점", "관계를 오래 이어가는 방법"],
     fut: [["두 사람의 사주원국 비교", "두 사람의 여덟 글자 나란히"], ["음양오행으로 본 조화", "서로 채워 주는 기운"], ["잘 맞는 점과 부딪히는 점", "자주 부딪히는 지점"], ["관계를 오래 이어가는 방법", "둘에게 맞는 약속"]],
-    t: "두 사람 사이에서 놓치기 쉬운 것", q: ["같은 일로 자주 부딪히나요?", "이 관계를 오래 이어갈 수 있을지 궁금한가요?"],
-    s4: "두 사람의 조화를 알고 나면, 이런 것들이 달라져요", blur: "서로 채워 주는 기운과 부딪히는 지점", focus: "두 사람이 잘 맞는 점과 부딪히는 점",
-    w1t: "띠 궁합만으로는 부족해요", w1: "띠는 여덟 글자 중 한 글자예요. 궁합은 두 사람의 일간과 오행 전체가 어떻게 만나는지 봐야 해요. 그래서 리포트는 두 사람 생일로 봐요.", w3: W3_PAIR,
   },
   biz: {
-    chip: "사업운", name: "사업운", price: 19900, url: SHOP + "3ttn3b5pd7cr", img: "img/p-biz.jpg",
-    h1: "나는 어떤 사업에 맞는 사람일까요?", lede: lede("내 사주의 사업 유형"), cap: "생일만 알려 주시면 사업이 커지는 방식을 콕 짚어 드릴게요.", go: "무료로 내 사업 유형 보기",
-    desc: "내 원국의 사업 유형과 돈의 구조, 커지는 때와 흔들리는 때를 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "사업운", name: "사업운", price: 19900, url: SHOP + "3ttn3b5pd7cr",
     toc: ["나는 어떤 사업에 맞는 사람인가", "어떤 사업에서 강하게 터지는가", "돈이 들어오는 구조와 막히는 구조", "사업이 커지는 시기와 흔들리는 시기", "내 사업운을 살리는 실전 전략"],
     fut: [["어떤 사업에서 강하게 터지는가", "힘이 붙는 분야"], ["돈이 들어오는 구조와 막히는 구조", "남는 구조와 새는 구조"], ["사업이 커지는 시기와 흔들리는 시기", "넓힐 때와 지킬 때"], ["내 사업운을 살리는 실전 전략", "지금 바로 할 행동"]],
-    t: "사업에서 놓치기 쉬운 것", q: ["매출은 나는데 남는 돈이 적다고 느끼나요?", "사업을 넓힐지 지킬지 고민 중인가요?"],
-    s4: "내 사업 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "넓힐 때와 지킬 때, 남는 구조", focus: "사업이 커지는 때와 흔들리는 때",
-    w1t: "사업운은 한 글자로 정해지지 않아요", w1: "만드는 힘(식상), 돈(재성), 조직(관성), 신뢰(인성), 사람(비겁)이 어떻게 섞였는지 봐야 내 사업 유형이 보여요. " + W1_TERM, w3: W3_ONE,
   },
   job: {
-    chip: "직업운", name: "직업운", price: 19900, url: SHOP + "ja2lnbzcqtj6", img: "img/p-job.jpg",
-    h1: "나는 어떤 일을 할 때 빛날까요?", lede: lede("내 사주의 일하는 방식"), cap: "생일만 알려 주시면 맞는 일과 움직일 때를 콕 짚어 드릴게요.", go: "무료로 내 일하는 방식 보기",
-    desc: "내 원국으로 일하는 방식과 맞는 방향, 이직·승진 타이밍을 짚어서 PDF로 이메일 보내 드려요. 보통 24시간, 늦어도 3영업일 안에 도착해요.",
+    chip: "직업운", name: "직업운", price: 19900, url: SHOP + "ja2lnbzcqtj6",
     toc: ["나는 어떤 방식으로 일할 때 빛나는가", "나에게 맞는 직업과 커리어 방향", "직장 안에서의 운과 인간관계", "이직·승진·커리어 상승 타이밍", "내 직업운을 살리는 현실 전략"],
     fut: [["나에게 맞는 직업과 커리어 방향", "맞는 분야와 방향"], ["직장 안에서의 운과 인간관계", "윗사람·동료와의 흐름"], ["이직·승진·커리어 상승 타이밍", "움직이기 좋은 때"], ["내 직업운을 살리는 현실 전략", "지금 바로 할 행동"]],
-    t: "일에서 놓치기 쉬운 것", q: ["지금 일이 나와 맞는지 자주 고민하나요?", "이직이나 승진 시기를 재고 있나요?"],
-    s4: "내 일의 흐름을 알고 움직이면, 이런 것들이 달라져요", blur: "움직이기 좋은 때와 버티는 게 나은 때", focus: "움직이기 좋은 때와 나에게 맞는 방향",
-    w1t: "적성은 한 글자로 정해지지 않아요", w1: "만드는 힘(식상), 성과(재성), 조직(관성), 배움(인성), 독립(비겁)이 어떻게 섞였는지 봐야 일하는 방식이 보여요. " + W1_TERM, w3: W3_ONE,
   },
 };
-const PRODUCT_KEYS = Object.keys(PRODUCTS);
-// 받침에 맞춘 "이에요/예요", "이라/라"
 const hasB = (w) => { const c = w.charCodeAt(w.length - 1) - 0xac00; return c >= 0 && c <= 11171 && c % 28 !== 0; };
 const ieyo = (w) => w + (hasB(w) ? "이에요" : "예요");
 const ira = (w) => w + (hasB(w) ? "이라" : "라");
@@ -742,86 +575,9 @@ function teaser(key, res, gender, JAN) {
   return { lab: `원국에서 ${g} 기운이 가장 두드러져요 (${sumLine(c)})`, kw, line, todo };
 }
 
-// 다섯 기운 배치(목화토금수 개수)별로 1,000명 중 몇 명꼴인지. 1960~2005년 모든 날 × 12시진 201,624가지를 이 사이트 엔진으로 실제로 센 값이에요(2026-12-28). 엔진이 바뀌면 다시 세요.
-const RARE = {"10007":0,"10016":0.1,"10025":0.3,"10034":0.4,"10043":0.4,"10052":0.1,"10061":0.1,"10106":0.3,"10115":0.9,"10124":1.8,"10133":2.2,"10142":1.6,"10151":0.7,"10160":0.1,"10205":0.7,"10214":2.5,"10223":4.7,"10232":4.9,"10241":2.7,"10250":0.5,"10304":1.1,"10313":3.9,"10322":6.1,"10331":4.6,"10340":1.1,"10403":1.1,"10412":3.5,"10421":4.1,"10430":1.5,"10502":0.8,"10511":2,"10520":1.1,"10601":0.4,"10610":0.5,"10700":0.1,"11006":0.1,"11015":0.5,"11024":0.9,"11033":1.2,"11042":1,"11051":0.5,"11060":0,"11105":0.8,"11114":3.3,"11123":5.8,"11132":6.3,"11141":3.7,"11150":0.7,"11204":2.4,"11213":8.6,"11222":13.5,"11231":10.2,"11240":2.6,"11303":3.7,"11312":11.5,"11321":13.6,"11330":4.6,"11402":3.6,"11411":8.5,"11420":4.6,"11501":2.2,"11510":2.5,"11600":0.7,"12005":0.2,"12014":0.9,"12023":1.7,"12032":1.8,"12041":1.1,"12050":0.2,"12104":1.5,"12113":5.6,"12122":9.2,"12131":6.6,"12140":1.7,"12203":3.9,"12212":12.9,"12221":14.1,"12230":4.9,"12302":5.4,"12311":13,"12320":6.7,"12401":4.3,"12410":4.6,"12500":1.4,"13004":0.3,"13013":1.2,"13022":1.9,"13031":1.5,"13040":0.4,"13103":1.8,"13112":6,"13121":6.2,"13130":2,"13202":4.1,"13211":8.9,"13220":4.3,"13301":4.3,"13310":4.1,"13400":1.6,"14003":0.4,"14012":1.2,"14021":1.1,"14030":0.3,"14102":1.6,"14111":3.2,"14120":1.5,"14201":2.3,"14210":2.1,"14300":1.1,"15002":0.2,"15011":0.4,"15020":0.2,"15101":0.7,"15110":0.6,"15200":0.5,"16001":0.1,"16010":0.1,"16100":0.1,"17000":0,"20006":0.1,"20015":0.3,"20024":0.5,"20033":0.6,"20042":0.5,"20051":0.2,"20060":0,"20105":0.6,"20114":1.9,"20123":3.2,"20132":3.1,"20141":1.7,"20150":0.4,"20204":1.5,"20213":4.5,"20222":6.7,"20231":4.6,"20240":1.3,"20303":2,"20312":5.7,"20321":6.1,"20330":2.2,"20402":1.8,"20411":4,"20420":2.2,"20501":1,"20510":1.2,"20600":0.3,"21005":0.4,"21014":1.1,"21023":1.9,"21032":1.9,"21041":1,"21050":0.3,"21104":1.9,"21113":6.1,"21122":9.1,"21131":6.6,"21140":1.8,"21203":4.7,"21212":13.6,"21221":14.4,"21230":5,"21302":6.2,"21311":13.3,"21320":7,"21401":4.5,"21410":4.9,"21500":1.6,"22004":0.6,"22013":1.8,"22022":2.9,"22031":2.1,"22040":0.6,"22103":3.1,"22112":9,"22121":9.7,"22130":3.3,"22202":6.9,"22211":13.8,"22220":7.1,"22301":7,"22310":6.7,"22400":2.8,"23003":0.8,"23012":2.1,"23021":2,"23030":0.7,"23102":3.3,"23111":6.2,"23120":2.9,"23201":4.8,"23210":4.3,"23300":2.3,"24002":0.6,"24011":1,"24020":0.4,"24101":1.6,"24110":1.4,"24200":1.1,"25001":0.3,"25010":0.2,"25100":0.3,"26000":0,"30005":0.2,"30014":0.5,"30023":0.7,"30032":0.6,"30041":0.3,"30050":0.1,"30104":0.9,"30113":2.3,"30122":3,"30131":2,"30140":0.6,"30203":1.9,"30212":4.5,"30221":4.7,"30230":1.7,"30302":2.3,"30311":4.3,"30320":2.3,"30401":1.6,"30410":1.6,"30500":0.6,"31004":0.5,"31013":1.4,"31022":1.9,"31031":1.4,"31040":0.4,"31103":2.6,"31112":6.4,"31121":6.4,"31130":2.3,"31202":5.3,"31211":9.7,"31220":5,"31301":5.4,"31310":4.9,"31400":2.1,"32003":0.8,"32012":2.1,"32021":2,"32030":0.7,"32102":3.6,"32111":6.4,"32120":3,"32201":5.5,"32210":4.7,"32300":2.7,"33002":0.8,"33011":1.3,"33020":0.6,"33101":2.3,"33110":1.8,"33200":1.6,"34001":0.4,"34010":0.3,"34100":0.5,"35000":0.1,"40004":0.1,"40013":0.3,"40022":0.4,"40031":0.3,"40040":0.1,"40103":0.8,"40112":1.6,"40121":1.5,"40130":0.5,"40202":1.6,"40211":2.4,"40220":1.1,"40301":1.5,"40310":1.2,"40400":0.6,"41003":0.5,"41012":1,"41021":0.9,"41030":0.3,"41102":2.1,"41111":3.2,"41120":1.5,"41201":3.1,"41210":2.5,"41300":1.6,"42002":0.6,"42011":0.9,"42020":0.4,"42101":1.8,"42110":1.5,"42200":1.4,"43001":0.3,"43010":0.2,"43100":0.4,"44000":0.1,"50003":0.1,"50012":0.2,"50021":0.1,"50030":0,"50102":0.4,"50111":0.6,"50120":0.2,"50201":0.7,"50210":0.4,"50300":0.3,"51002":0.2,"51011":0.3,"51020":0.1,"51101":0.7,"51110":0.5,"51200":0.6,"52001":0.1,"52010":0.1,"52100":0.2,"53000":0,"60002":0,"60011":0,"60020":0,"60101":0.1,"60110":0,"60200":0.1,"61001":0,"61010":0,"61100":0,"62000":0,"01304":1,"02303":1.7,"03203":1.1,"01403":1.1,"01223":5,"01205":0.5,"01502":0.9,"02402":1.8,"02312":6.1,"01412":4.3,"01313":4.3,"01214":2.4,"02105":0.3,"02204":0.9,"04103":0.4,"02123":3,"02222":7.4,"02411":4.7,"03212":4.3,"03221":4.8,"02321":7.3,"04211":2.3,"03311":4.3,"02501":1.2,"03401":1.4,"01601":0.5,"01421":5.3,"02213":4.2,"01322":7.5,"01511":2.6,"03302":1.7,"04202":0.9,"04301":1,"01331":5.3,"05201":0.5,"02231":5.3,"00323":2.7,"00143":0.6,"00224":1.7,"00125":0.5,"00422":2.6,"00521":1.3,"00341":1.3,"01232":5.7,"02132":3.4,"01241":2.7,"02141":1.8,"00332":2.8,"00431":1.7,"00242":1.5,"00134":0.7,"00233":2,"00152":0.3,"01133":2.4,"03122":3.3,"01124":1.6,"01142":1.7,"03032":0.7,"03041":0.3,"02042":0.6,"04031":0.4,"03131":2.3,"02033":0.6,"04022":0.6,"04121":1.6,"01151":0.6,"01034":0.3,"03023":0.6,"05021":0.2,"02051":0.2,"01025":0.2,"01043":0.3,"02114":1.4,"03014":0.3,"04112":1.5,"02024":0.5,"04013":0.3,"03113":1.8,"01115":0.8,"02015":0.2,"00314":1.3,"00413":1.5,"00512":1,"00215":0.8,"00116":0.3,"05012":0.3,"01016":0.1,"00611":0.5,"05111":0.7,"02330":2.3,"04220":1,"03320":2.1,"01340":1.1,"02240":1.2,"03140":0.5,"02420":2.5,"03230":1.5,"01520":1.4,"01430":1.7,"04130":0.4,"01250":0.4,"05120":0.3,"02150":0.3,"03410":1.5,"02510":1.4,"00530":0.4,"01610":0.6,"00710":0.1,"00620":0.3,"00350":0.2,"00440":0.3,"00251":0.4,"05102":0.3,"06101":0.1,"05003":0.1,"06002":0,"03104":0.3,"04004":0.1,"05210":0.4,"06011":0.1,"06020":0,"06110":0.1,"04310":1.1,"07010":0,"04040":0.1,"05030":0.1,"04400":0.4,"05300":0.2,"03500":0.5,"06200":0.1,"02600":0.3,"07100":0,"01106":0.1,"00260":0,"01160":0.1,"00161":0,"01052":0.1,"00044":0.1,"00035":0.1,"00053":0.1,"03005":0.1,"00026":0.1,"00017":0,"02006":0,"00107":0.1,"00206":0.2,"00305":0.3,"00404":0.3,"01007":0,"00503":0.3,"00602":0.2,"00701":0.1,"01700":0.1,"07001":0,"08000":0,"00800":0,"03050":0.1,"02060":0,"01061":0,"00062":0,"00008":0};
-
-// 2027-01-01 대표 결정: 신년맞이 할인(약 30%), 1월 8일(금) 밤 12시까지. 그 뒤에는 저절로 원래 값으로 돌아가요.
-// 식스샵 결제 가격도 같은 기간 같은 값이어야 해요 (1/9 0시에 식스샵 값을 원래대로 되돌리기).
 const SALE_END = Date.parse("2027-01-09T00:00:00+09:00");
 const SALE = { 29900: 19900, 24900: 16900, 19900: 13900, 9900: 6900 };
 if (Date.now() < SALE_END) for (const P of Object.values(PRODUCTS)) if (SALE[P.price]) { P.was = P.price; P.price = SALE[P.price]; }
-
-// 신년맞이 할인: 원래 값에 줄을 긋고 할인 값을 보여 줘요 (products.js SALE)
-const W = (n) => `${n.toLocaleString("ko-KR")}원`, OFF = (P) => (P.was - P.price === 10000 ? "1만 원" : W(P.was - P.price)), priceHtml = (P) => W(P.price) + (P.was ? ` <small class="was">1/9부터 ${W(P.was)}</small>` : "");
-const onSale = () => Date.now() < SALE_END && Object.values(PRODUCTS).some((P) => P.was);
-{
-const $ = (id) => document.getElementById(id);
-// ── 운영 설정 ──
-const CONFIG = {
-  COUNT_URL: "https://sajukokkok-count.pages.dev/hit",
-  KAKAO_URL: "https://pf.kakao.com/_JxjxkzX/chat",
-};
-// 해가 바뀌면(한국 시간 2027년 1월 1일) '올해·내년'을 '지난해·올해'로 바꿔 말해요.
-const NY = Date.now() >= Date.UTC(2026, 11, 31, 15), Y1 = NY ? "지난해" : "올해", Y2 = NY ? "올해" : "내년";
-const QS = new URLSearchParams(location.search);
-const UTM = Object.fromEntries(["utm_source", "utm_medium", "utm_campaign", "s"].map((k) => [k, QS.get(k) || sessionStorage.getItem(k) || ""]));
-for (const [k, v] of Object.entries(UTM)) if (v) sessionStorage.setItem(k, v);
-// 사람 수만 세기: "단계|들어온 곳"만 보내요. 생일·이름은 보내지 않고, 하루 한 번만 세려고 내 브라우저에 날짜만 적어 둬요.
-const counted = {};
-function hit(step) {
-  if (!CONFIG.COUNT_URL || location.hostname !== "jidangha.github.io") return;
-  const day = new Date(Date.now() + 324e5).toISOString().slice(0, 10), k = "sk-count-" + step;
-  try { if (counted[step] === day || localStorage.getItem(k) === day) return; localStorage.setItem(k, day); } catch {}
-  counted[step] = day;
-  try { fetch(CONFIG.COUNT_URL, { method: "POST", body: `${step}|${UTM.utm_source}`, keepalive: true, credentials: "omit" }).catch(() => {}); } catch {}
-}
-hit("visit");
-
-if (NY) {
-  document.title = document.title.replace("올해", Y1);
-  for (const id of ["h1", "sqt"]) $(id).innerHTML = $(id).innerHTML.replace("올해", Y1);
-  $("focus").setAttribute("aria-label", "지난해 제일 애쓴 것 고르기");
-}
-const TOPIC = {
-  year: { label: "신년운세", p: "year", alt: null },
-  jan: { label: "1월 운세", p: "jan", alt: null },
-  money: { label: "재물운", p: "money", alt: null },
-  love: { label: "연애운", p: "love", alt: ["reunion", "재회가 고민이라면"] },
-  job: { label: "직업·이직", p: "job", alt: ["biz", "사업이 고민이라면"] },
-  match: { label: "궁합", p: "match", alt: null },
-};
-const FROM_P = { year: "year", jan: "jan", money: "money", love: "love", reunion: "love", job: "job", biz: "job", match: "match" };
-// 두 번째 질문의 답 = 추천할 풀이
-const WANT = {
-  money: { year: "2027년 한 해가 궁금해요", money: "돈 이야기만 깊게요", biz: "제 사업 이야기예요" },
-  job: { year: "2027년 한 해가 궁금해요", job: "일·이직 이야기만 깊게요", biz: "제 사업 이야기예요" },
-  love: { year: "2027년 한 해가 궁금해요", love: "제 연애가 궁금해요", reunion: "헤어진 사람이 있어요", match: "만나는 사람과 볼래요" },
-  jan: { jan: "1월 한 달만 볼래요", year: "2027년 한 해가 궁금해요" },
-  year: { year: "2027년 한 해가 궁금해요", money: "돈 이야기만 깊게요", job: "일·이직 이야기만 깊게요", love: "제 연애가 궁금해요" }, // 1/1 "바로 보기" (천기문 벤치마킹: 대화 없이 풀이·가격으로)
-  match: { match: "만나는 사람과 볼래요", reunion: "헤어진 사람이 있어요", love: "아직 혼자예요" },
-};
-const WANTQ = "지금 어느 쪽이 제일 궁금하세요?";
-// 추천 카드: [궁금한 질문, 그 답이 이어지는 실제 장 이름(목차에 있는 것만)]
-const WHY = {
-  year: () => [[`${Y1} 애쓴 일은 2027년에 어떻게 이어질까요?`, "2027 정미년 총운"], ...({ money: [["2027년, 내 돈은 어떻게 움직일까요?", "재물운"]], job: [["2027년, 내 자리는 어떻게 달라질까요?", "직업운"]], love: [["2027년, 내 연애는 어떻게 흘러갈까요?", "연애운"]] }[topic] || [["2026년은 나에게 어떤 해였을까요?", "지난 2026년 돌아보기"]])],
-  jan: () => [["1월, 무엇을 먼저 챙기면 좋을까요?", "이달의 총운"], ["1월의 돈은 어떻게 움직일까요?", "이달의 재물운"]],
-  money: () => [["돈은 언제 들어올까요?", "나에게 돈이 들어오는 타이밍"], ["그 돈이 새기 쉬운 때는 언제일까요?", "내가 조심해야 할 시기"]],
-  job: () => [["나에게 맞는 자리는 어디일까요?", "나에게 맞는 직업과 커리어 방향"], ["움직일 때는 언제일까요?", "이직·승진·커리어 상승 타이밍"]],
-  biz: () => [["돈은 어디서 막힐까요?", "돈이 들어오는 구조와 막히는 구조"], ["넓힐 때는 언제, 지킬 때는 언제일까요?", "사업이 커지는 시기와 흔들리는 시기"]],
-  love: () => [["나는 어떤 사람과 잘 맞을까요?", "나와 잘 어울리는 사람과 데이트 주기"], ["앞으로 어떤 만남이 다가올까요?", "다가올 연애 시나리오와 조언"]],
-  reunion: () => [["우리는 어디서 엇갈렸을까요?", "우리가 헤어진 이유"], ["연락은 언제가 좋을까요?", "실수, 그리고 연락 타이밍"]],
-  match: () => [["어디서 잘 맞고, 어디서 부딪힐까요?", "잘 맞는 점과 부딪히는 점"], ["오래 가려면 무엇을 맞춰야 할까요?", "관계를 오래 이어가는 방법"]],
-};
-// 풀이가 끊기는 자리: [이어질 말, 실제 장 이름]
-const CUT = {
-  get year() { return { money: ["2027년, 내 돈이 움직이는 모습은", "재물운"], job: ["2027년, 내 자리가 달라지는 모습은", "직업운"], love: ["2027년, 내 연애가 흘러가는 모습은", "연애운"] }[topic] || ["그럼 이 해에 돈·일·사랑은 각각 어떨까요", "2027 정미년 총운"]; }, // 고른 고민에서 끊어요
-  jan: ["그래서 이 달에 먼저 챙길 일은", "이달의 총운"],
-  money: ["나에게 돈이 들어오기 쉬운 때는", "나에게 돈이 들어오는 타이밍"], job: ["내가 움직이기 좋은 때는", "이직·승진·커리어 상승 타이밍"],
-  biz: ["내 사업을 넓힐 때는", "사업이 커지는 시기와 흔들리는 시기"], love: ["나와 잘 맞는 사람은", "나와 잘 어울리는 사람과 데이트 주기"],
-  reunion: ["우리가 엇갈린 진짜 이유는", "우리가 헤어진 이유"], match: ["우리가 자주 부딪히는 자리는", "잘 맞는 점과 부딪히는 점"],
-};
-// 이어지는 다른 궁금증 하나 더 (실제 장 이름)
-const EXTRA = { year: ["나는 어떤 사람이라 이렇게 애쓰는 걸까요?", "나의 성격"], jan: ["1월에 옮기거나 떠날 일이 있을까요?", "이달의 이동수"], money: ["나는 어떻게 벌어야 손에 남을까요?", "돈 버는 나만의 방법"], job: ["직장 사람들과는 어떻게 맞춰 가면 좋을까요?", "직장 안에서의 운과 인간관계"], biz: ["나는 어떤 사업에서 힘이 날까요?", "어떤 사업에서 강하게 터지는가"], love: ["사람들은 나의 어디에 끌릴까요?", "나의 성향과 매력 포인트"], reunion: ["다시 다가가려면 무엇부터 해야 할까요?", "재회를 위한 전략"], match: ["두 사람의 기운은 서로 채워 줄까요?", "음양오행으로 본 조화"] };
 const DAY = ["큰 나무", "풀과 덩굴", "한낮의 해", "촛불", "큰 산", "논밭의 흙", "바위와 쇠", "보석", "큰 물", "비와 이슬"];
 const JAN = {
   비견: ["나와 닮은 사람이 늘어나는 달", "경쟁과 협력이 함께 와요. 혼자 다 하려다 몫을 놓칠 수도 있어요.", "함께할 사람과 역할을 먼저 나누기"],
@@ -835,331 +591,330 @@ const JAN = {
   편인: ["생각이 많아지고 배움이 들어오는 달", "직감이 좋아지는 때예요. 결정을 미루다 때를 놓칠 수도 있어요.", "미뤄 둔 결정 하나에 날짜 붙이기"],
   정인: ["도움과 문서가 들어오는 달", "계약·서류·윗사람의 도움이 들어오기 쉬워요. 기대기만 하면 늦어질 수도 있어요.", "서류는 그날 바로 확인하고 답하기"],
 };
-const EL_COL = ["var(--e0)", "var(--e1)", "var(--e2)", "var(--e3)", "var(--e4)"];
-const HOURS = [["", "모름"], ...Array.from({ length: 24 }, (_, h) => [String(h), `${h < 12 ? "오전" : "오후"} ${h % 12 === 0 ? 12 : h % 12}시`])];
-$("h").innerHTML = HOURS.map(([v, t]) => `<option value="${v}">${t}</option>`).join("");
-$("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
-$("kakao").href = CONFIG.KAKAO_URL;
-
-let preset = null, focus = null, topic = null, cal = "solar", gender = "f", res = null, T = null, turns = [], pending = null, busy = false;
-const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
-const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
-function show(id, scroll = true) { const el = $(id); el.hidden = false; if (scroll) el.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" }); }
-const hideFrom = (ids) => ids.forEach((x) => ($(x).hidden = true));
-
-// ── 1. 고민 버튼 ──
-const FOCUS = { money: { word: "돈", ch: "재물운" }, job: { word: "일", ch: "직업운" }, love: { word: "사랑", ch: "연애운" } };
-const markPicks = () => document.querySelectorAll("#focus .topic, #topics button").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.f ? b.dataset.f === focus : !focus && b.dataset.t === topic)));
-// 결과 한 줄을 본 뒤 고르는 곳: 고르면 바로 이야기로 이어져요.
-function choose(t, f = null) {
-  if (busy) return;
-  topic = f || t; focus = f; markPicks();
-  startChat();
-}
-$("focus").addEventListener("click", (e) => { const b = e.target.closest(".topic"); if (b) choose(null, b.dataset.f); });
-$("topics").addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.t); });
-// 1/1: 고민·대화 없이 바로 신년운세 추천 화면으로 (12/26~1/1 풀이 14명 → 결제 버튼 0명, 천기문은 입력 직후 풀이·가격을 바로 보여 줌)
-$("direct").addEventListener("click", () => { if (busy) return; topic = "year"; focus = null; markPicks(); turns = []; $("log").innerHTML = ""; $("choices").innerHTML = ""; hideFrom(["sc2"]); recommend("year"); $("reck").textContent = "2027년 한 해를 한 번에 보는 풀이예요"; });
-$("directn").innerHTML += PRODUCTS.year.was ? `<br>${W(PRODUCTS.year.price)} · 새해 선물로 ${OFF(PRODUCTS.year)} 빼 드려요 (1/8 밤 12시까지)` : ` ${W(PRODUCTS.year.price)}.`;
-if (onSale()) { $("salebar").hidden = false; $("salebar").innerHTML = "🎁 새해 첫 주 할인 · 신년운세 29,900 → 19,900원 · <b>1/8(금) 밤 12시까지</b>"; }
-function openForm(scroll = true) {
-  hideFrom(["sg", "sq", "sc2", "sp"]); $("paybar").hidden = true;
-  show("sb", scroll);
-  if (scroll) setTimeout(() => $("bd8").focus({ preventScroll: true }), reduce ? 0 : 400);
-}
-$("start").addEventListener("click", () => {
-  if (busy) return;
-  preset = null; topic = null; focus = null; markPicks();
-  $("sbt").innerHTML = "생일과 태어난 시간을<br>알려 주세요";
-  openForm();
-});
-// 비교 두 칸: 같은 1990.05.15, 시간만 다르게. 빈 기운도 엔진이 계산한 값을 그대로 써요.
+const MEET = ["나무가 불을 만나면 활활 타올라요. 가진 것을 밖으로 꺼내 쓰는 해예요.", "불이 불을 만나면 더 커져요. 나와 닮은 사람들이 곁에 모이는 해예요.", "불은 흙을 따뜻하게 데워요. 내 안이 채워지는 해예요.", "불은 쇠를 달궈 모양을 잡아요. 내가 다듬어지는 해예요.", "물은 불을 다룰 수 있어요. 움직인 만큼 손에 쥐는 해예요."];
+// 아직 안 나온 이야기: 첫 칸은 firstAsk가 이어지는 장, 그다음은 [손님 말, 실제 장 이름]
+const MORE = {
+  year: [null, ["2027년 한 해는 전체로 어떻게 흐를까요?", "2027 정미년 총운"], ["나는 어떤 사람일까요?", "나의 성격"]],
+  money: ["나에게 돈이 들어오는 타이밍", ["그 돈이 새기 쉬운 때는 언제일까요?", "내가 조심해야 할 시기"], ["나는 어떻게 벌어야 손에 남을까요?", "돈 버는 나만의 방법"]],
+  job: ["이직·승진·커리어 상승 타이밍", ["나에게 맞는 자리는 어디일까요?", "나에게 맞는 직업과 커리어 방향"], ["직장 사람들과는 어떻게 맞춰 가면 좋을까요?", "직장 안에서의 운과 인간관계"]],
+  biz: ["사업이 커지는 시기와 흔들리는 시기", ["돈은 어디서 막힐까요?", "돈이 들어오는 구조와 막히는 구조"], ["나는 어떤 사업에서 힘이 날까요?", "어떤 사업에서 강하게 터지는가"]],
+  love: ["나와 잘 어울리는 사람과 데이트 주기", ["앞으로 어떤 만남이 다가올까요?", "다가올 연애 시나리오와 조언"], ["사람들은 나의 어디에 끌릴까요?", "나의 성향과 매력 포인트"]],
+  reunion: ["우리가 헤어진 이유", ["연락은 언제가 좋을까요?", "실수, 그리고 연락 타이밍"], ["다시 다가가려면 무엇부터 해야 할까요?", "재회를 위한 전략"]],
+  match: ["잘 맞는 점과 부딪히는 점", ["두 사람의 기운은 서로 채워 줄까요?", "음양오행으로 본 조화"], ["오래 가려면 무엇을 맞춰야 할까요?", "관계를 오래 이어가는 방법"]],
+  jan: ["이달의 총운", ["1월의 돈은 어떻게 움직일까요?", "이달의 재물운"], ["1월에 옮기거나 떠날 일이 있을까요?", "이달의 이동수"]],
+};
 const EL_EASY = ["나무", "불", "흙", "쇠", "물"];
 const EL_GOOD = ["새로 시작하고 뻗어 나가는 힘", "마음먹은 걸 밖으로 드러내는 힘", "버티고 받아 주는 힘", "맺고 끊는 힘", "깊이 생각하고 스며드는 힘"];
-const empties = (r) => r.elements.map((n, i) => (n ? "" : EL_EASY[i])).filter(Boolean);
-$("cmpcards").innerHTML = [[8, "아침 8시생"], [16, "오후 4시생"]].map(([hour, w]) => {
-  const r = computeSaju({ lunar: false, leap: false, year: 1990, month: 5, day: 15, hour, minute: 0, city: "서울", solarCorrection: true, yajasi: false });
-  const ps = ["hour", "day", "month", "year"].map((k) => pillarText(r.pillars[k])), e = empties(r);
-  const cell = (c, el) => `<span style="background:${EL_COL[el]}">${c}</span>`;
-  return `<figure class="card"><div class="d">1990.05.15</div><div class="w">${w}</div><div class="mini" aria-hidden="true">${ps.map((p) => cell(p.hanja[0], STEM_EL[p.stem])).join("")}${ps.map((p) => cell(p.hanja[1], BRANCH_EL[p.branch])).join("")}</div><figcaption class="e">${e.length > 1 ? e.join("·") + "이" : e[0] + "만"}<br>비어 있음</figcaption></figure>`;
-}).join("");
-// 내 기운 배치가 얼마나 드문지 (실제로 센 값, 시간을 모르면 빈 글자)
-function rare() {
-  const v = state().hour === null ? null : RARE[res.elements.join("")];
-  return v == null ? "" : v < 1 ? "1,000명 중 한 명도 안 되는" : `1,000명 중 ${Math.round(v)}명꼴인`;
-}
-// 1/1 대표 "손님 심리 활용은 유연하게": 천기문식 유형 이름·능력치. 값은 모두 이 화면의 계산(201,624가지 실제 셈)에서 나와요.
-const SEASON = ["한겨울", "늦겨울", "초봄", "한봄", "늦봄", "초여름", "한여름", "늦여름", "초가을", "한가을", "늦가을", "초겨울"];
-const TRAIT = ["추진력", "표현력", "버티는 힘", "결단력", "통찰력"];
-const typeName = () => `${SEASON[res.pillars.month % 12]}의 ${DAY[res.dayStem]}`;
-function topShare(i, c) { let n = 0; for (const [k, v] of Object.entries(RARE)) if (+k[i] >= c) n += v; return n / 10; } // 같은 기운이 c개 이상인 사주의 %
-let BEST = ""; // 무료 결과의 가장 센 힘 (결제 화면 맨 위에 한 번 더)
-function showStats() {
-  BEST = "";
-  const ok = state().hour !== null;
-  $("ctype").hidden = false; $("ctype").textContent = `나는 ‘${typeName()}’`;
-  $("stat").hidden = !ok; if (!ok) return;
-  const rows = res.elements.map((c, i) => ({ i, c, p: c ? Math.max(1, Math.ceil(topShare(i, c))) : 100 })).filter((r) => r.c).sort((a, b) => a.p - b.p);
-  const top = rows.filter((r) => r.p <= 50).slice(0, 3), show = top.length ? top : rows.slice(0, 1);
-  if (top.length) BEST = `${TRAIT[top[0].i]} 상위 ${top[0].p}%`;
-  $("statl").innerHTML = show.map((r) => `<div class="srow${r === show[0] && top.length ? " best" : ""}"><span>${TRAIT[r.i]}</span><i><b style="width:${Math.max(8, 100 - r.p)}%"></b></i><em>${r.p <= 50 ? `상위 ${r.p}%` : `${EL_EASY[r.i]} ${r.c}개`}</em></div>`).join("");
-}
-function showCount() {
-  const e = empties(res), n = 5 - e.length, noHour = state().hour === null;
-  $("cnt").textContent = `다섯 기운 중 ${n}개`;
-  // 강점(가장 많은 기운) 먼저, 그다음 비어 있는 기운
-  const max = Math.max(...res.elements), top = res.elements.flatMap((c, i) => (c === max ? [i] : []));
-  $("cntt").innerHTML = top.length > 2 ? `<b>${e.length ? "네" : "여러"} 가지 기운이 고르게 들어 있어요.</b>` : `<b>가장 많은 기운: ${top.map((i) => EL_EASY[i]).join("·")} (${top.length > 1 ? "각각 " : ""}${max}개)</b><br>${top.map((i) => `${EL_EASY[i]}${i === 0 || i === 3 ? "는" : "은"} ${EL_GOOD[i]}`).join(", ")}으로 봐요.`;
-  $("cnte").textContent = e.length ? `비어 있는 기운: ${e.join("·")}` : noHour ? "여섯 글자 안에 다섯 기운이 다 있어요." : "다섯 기운이 다 있어요. 사주 열 개 중 세 개쯤이에요.";
-  $("cntn").textContent = e.length ? "비었다고 나쁜 건 아니에요." : "다 있다고 더 좋은 건 아니에요.";
-  const rr = rare(); $("cntr").hidden = $("cntrn").hidden = !rr;
-  $("cntr").textContent = rr && `이런 기운 배치는 ${rr.replace(/안 되는$/, "안 돼요").replace(/꼴인$/, "꼴이에요").replace(/ /g, "\u00a0")}.`;
-  $("cnth").hidden = !noHour; $("cntq").hidden = !!preset;
-  // 무료 풀이(year)가 실제로 쓰는 값: 태어난 날 천간 × 2027 정미년 천간(정화 = 불)
-  const me = EL_EASY[STEM_EL[res.dayStem]];
-  $("cntq").textContent = me === "불" ? "2027년은 나와 같은 ‘불’의 해예요. 나에게 어떤 해가 될까요?" : "2027년은 ‘불’의 해예요. 나에게는 어떤 해가 될까요?";
-}
+const TODO_EL = ["올해 새로 시작할 일 하나를 적어 보기", "하고 싶은 말 하나를 미루지 않고 전하기", "꾸준히 지킬 일 하나를 정해 두기", "올해 그만둘 일 하나를 정하기", "생각만 하던 일 하나를 말로 꺼내 보기"];
+const EASY = [["판이 커지는 만큼 무리하면 늦어질 수도 있어요.", "바깥에서 부르는 일과 돈이 들어올 기회가 늘기 쉬워요. 판이 커지는 만큼 무리하면 정작 큰 것을 놓칠 수도 있어요."], ["들어오는 때가 운에서 따로 와서, 그 시기를 모르면", "돈이 들어오는 때를 모르고 지나치면 모으는 게"], ["돈 글자가 없다고", "돈 글자가 안 보인다고"], ["인연이 원국보다 운에서 들어와요.", "인연이 타고난 글자보다 해마다 바뀌는 운에서 들어와요."]];
+const easy = (t) => EASY.reduce((x, [a, b]) => x.replace(a, b), t);
 
-// ── 2. 생일 3칸 ──
-document.querySelector(".bgrid .seg").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return; gender = b.dataset.g;
-  b.parentElement.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-});
-$("calseg").addEventListener("click", (e) => {
-  const b = e.target.closest("button"); if (!b) return; cal = b.dataset.cal;
-  b.parentElement.querySelectorAll("button").forEach((c) => c.setAttribute("aria-pressed", String(c === b)));
-  syncLeap();
-});
-function parseDate() {
-  const d = $("bd8").value.replace(/\D/g, "");
-  if (d.length !== 8) return null;
-  return { year: +d.slice(0, 4), month: +d.slice(4, 6), day: +d.slice(6, 8) };
-}
-function syncLeap() {
-  const box = $("leapbox"), p = parseDate(); box.hidden = cal !== "lunar";
-  const lm = p && p.year >= 1900 && p.year <= 2050 ? lunarLeapMonth(p.year) : 0, ok = lm && p && lm === p.month;
-  $("leap").disabled = !ok; if (!ok) $("leap").checked = false;
-  $("leaphint").textContent = p && lm ? `(${p.year}년은 윤${lm}월이 있어요)` : "";
-}
-$("bd8").addEventListener("input", syncLeap);
-function state() {
-  const p = parseDate(); if (!p) return null;
-  return { lunar: cal === "lunar", leap: cal === "lunar" && $("leap").checked, ...p, hour: $("h").value === "" ? null : +$("h").value, minute: +$("mi").value || 0, city: CITIES[$("city").value] ? $("city").value : "서울", solarCorrection: $("sc").checked, yajasi: $("yj").checked };
-}
-const valid = (s) => s && (s.lunar ? (s.year >= 1900 && s.year <= 2050 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= 30) : (s.year >= 1900 && s.year <= 2059 && s.month >= 1 && s.month <= 12 && s.day >= 1 && s.day <= new Date(Date.UTC(s.year, s.month, 0)).getUTCDate()));
-$("sb").addEventListener("submit", (e) => {
-  e.preventDefault();
-  const s = state();
-  if (!valid(s)) { $("berr").textContent = "생년월일 8자리를 확인해 주세요 (예: 19950314)."; $("bd8").focus(); return; }
-  if (busy) return;
-  try { res = computeSaju(s); } catch (err) { $("berr").textContent = err.message; return; }
-  $("berr").textContent = "";
-  hit("result");
-  showCount(); showStats(); hideFrom(["sq", "sc2", "sp"]); $("paybar").hidden = true;
-  if (preset) { topic = preset; focus = null; startChat(false); }
-  else { topic = null; focus = null; markPicks(); $("sq").hidden = false; }
-  show("sg");
-});
-
-// ── 3. 대화 ──
-const GUIDE = "img/guide.webp";
-function addMsg(html, me = false) {
-  const d = document.createElement("div"); d.className = "msg" + (me ? " me" : "");
-  d.innerHTML = me ? `<p>${html}</p>` : `<img src="${GUIDE}" alt="" width="40" height="40"><p>${html}</p>`;
-  $("log").append(d); return d;
-}
-function startChat(scroll = true) {
-  turns = []; $("log").innerHTML = ""; $("choices").innerHTML = "";
-  hideFrom(["sp"]); $("paybar").hidden = true;
-  want = picked = null;
-  $("sct").textContent = "월하낭자와 이어서 대화하세요";
-  show("sc2", scroll);
-  next(scroll);
-}
-// 대화는 모두 미리 써 둔 문장이에요. 이 화면이 계산한 내 사주 값에 따라 골라 나와요.
-// 순서: 내 사주의 좋은 점 → 질문 → 공감 → 그런데 놓치기 쉬운 것 하나 → 궁금한 것 → 추천
-const EASY = [["들어오는 때가 운에서 따로 와서, 그 시기를 모르면", "돈이 들어오는 때를 모르고 지나치면 모으는 게"], ["재성이 원국에 드러나지 않은 사주", "돈 글자가 겉에 안 보이는 사주"], ["돈 글자가 없다고", "돈 글자가 안 보인다고"], ["인연이 원국보다 운에서 들어와요.", "인연이 타고난 글자보다 해마다 바뀌는 운에서 들어와요."]];
-const easy = (t) => EASY.reduce((x, [a, b]) => x.replace(a, b), t)
-  .replace(/([가-힣]) 수도 있어요/g, (_, c) => String.fromCharCode(c.charCodeAt(0) - 8) + "기 쉬워요"); // 놓칠 수도 있어요 → 놓치기 쉬워요
-// 풀이 한 줄은 "좋은 점. 놓치기 쉬운 것." 순서로 쓰여 있어요 (products.js)
-function parts(key) { const t = teaser(key, res, gender, JAN), l = easy(t.line).split(/(?<=[.])\s+/); return { kw: easy(t.kw), good: l.slice(0, -1).join(" "), miss: l[l.length - 1], extra: t.extra }; }
-const TALK = {
-  money: { q: "애쓴 만큼 통장에 남으셨어요?", a: { "남았어요": "남았다니 다행이에요.", "들어온 만큼 나갔어요": "벌어도 그대로면 힘이 빠지죠.", "오히려 줄었어요": "애썼는데 줄었으면 속상하셨겠어요." }, open: () => "그럼 2027년, 손님 돈은 어떻게 움직일까요?" },
-  job: { q: "애쓴 만큼 알아주는 사람이 있었어요?", a: { "있었어요": "알아주는 사람이 있어서 다행이에요.", "티가 안 났어요": "티가 안 나면 속상하죠.", "일만 더 늘었어요": "잘해서 일만 늘면 억울하죠." }, open: () => "그럼 지금은 버틸 때일까요, 움직일 때일까요?" },
-  love: { q: "마음 쓴 만큼 돌아왔어요?", a: { "돌아왔어요": "돌아왔다니 다행이에요.", "저만 애썼어요": "혼자 애쓰면 금방 지치죠.", "아직 모르겠어요": "아직 모르겠는 마음도 있죠." }, open: () => `그럼 ${Y2}에는 이 마음이 어디로 이어질까요?` },
-  jan: { q: "1월에 꼭 정해야 할 일이 있으세요?", a: { "있어요": "정할 일이 있으면 마음이 바쁘죠.", "몇 가지 겹쳤어요": "한꺼번에 겹치면 정신없죠.", "아직 없어요": "아직 여유가 있으시네요." }, open: () => "그럼 그 전에, 1월에는 무엇부터 챙기면 좋을까요?" },
-  match: { q: "마음 쓰이는 그 사람과, 같은 일로 자주 부딪히세요?", a: { "자주 그래요": "같은 일로 부딪히면 더 지치죠.", "가끔 그래요": "가끔이어도 마음에 남죠.", "거의 안 그래요": "잘 지내고 계시네요.", "지금은 혼자예요": "지금은 나에게 집중할 때네요." }, open: () => turns[0].a === "지금은 혼자예요" ? "그럼 손님은 어떤 사람과 잘 맞을까요?" : "그럼 그 사람은 어떤 관계를 원할까요?" },
+// ── 반영할 때 바꾸는 값은 여기 다섯 개뿐이에요 ──
+const CONFIG = {
+  COUNT_URL: "https://sajukokkok-count.pages.dev/hit",
+  KAKAO_URL: "https://pf.kakao.com/_JxjxkzX/chat",
+  BIRTH_AT: "kakao", // 상점 상품에 생일 적는 칸을 만든 뒤에는 "shop"으로 바꾸기
+  GUEST_ONLY: false, // 상점에서 바로구매를 숨기고 비회원 구매만 남긴 뒤에는 true로 바꾸기
+  SAMPLE: null,      // 결과지 견본이 생기면 { year: { img: "img/sample-year.jpg", pages: 20 } } 처럼 적기 (실제 쪽수만)
 };
-// 태어난 날의 기운이 2027년 ‘불’을 만나면 (오행 생극 그대로)
-const MEET = ["나무가 불을 만나면 활활 타올라요. 가진 것을 밖으로 꺼내 쓰는 해예요.", "불이 불을 만나면 더 커져요. 나와 닮은 사람들이 곁에 모이는 해예요.", "불은 흙을 따뜻하게 데워요. 내 안이 채워지는 해예요.", "불은 쇠를 달궈 모양을 잡아요. 내가 다듬어지는 해예요.", "물은 불을 다룰 수 있어요. 움직인 만큼 손에 쥐는 해예요."];
-const LAST = 3; // 마지막 질문(추천을 정하는 질문)의 순서
-// 풀이를 조금씩 들려주고, 매번 궁금한 데서 멈춰요
-function say() {
-  const st = turns.length, t = TALK[topic], p = parts(topic), d = res.dayStem, el = STEM_EL[d], me = DAY[d], two = topic === "match";
-  if (st === 0) return { say: [...(focus ? [`${Y1} ${FOCUS[focus].word}에 제일 애쓰셨군요.`] : []), ...(two ? [`손님은 ${p.extra.split(", ").pop()}`] : topic === "jan" ? [`손님에게 2027년 1월은 ‘${p.kw}’${ieyo(p.kw).slice(p.kw.length)}.`, p.good] : [`손님은 ‘${p.kw}’${ieyo(p.kw).slice(p.kw.length)}.`, p.good])], question: t.q, choices: Object.keys(t.a) };
-  if (st === 1) return { say: [t.a[turns[0].a], two ? "" : `그런데 ${p.miss}`], question: `${two ? (turns[0].a === "지금은 혼자예요" ? "나는 어떤 사람에게 끌릴까요?" : "두 사람은 왜 끌렸을까요?") : topic === "jan" ? "이 흐름이 계속 갈까요?" : "2027년에도 그럴까요?"} 태어난 날의 글자에 실마리가 있어요.`, choices: ["어떤 글자인데요?"] };
-  if (st === 2) return two
-    ? { say: [`손님은 ‘${me}’의 글자로 태어났어요.`], question: "이 글자와 서로 끌리는 글자가 딱 하나 있어요.", choices: ["그게 뭔데요?"] }
-    : { say: [`손님은 ‘${me}’의 글자로 태어났어요.`, topic === "jan" ? "2월 4일 입춘부터는 ‘불’의 해, 정미년이에요." : "그리고 2027년은 ‘불’의 해예요."], question: "이 둘이 만나면 이야기가 달라져요.", choices: ["어떻게 달라지는데요?"] };
-  if (st === LAST) {
-    const y = parts("year");
-    return { say: two ? [`바로 ‘${DAY[(d + 5) % 10]}’의 글자예요.`, turns[0].a === "지금은 혼자예요" ? "이 글자를 가진 사람에게 마음이 가기 쉬워요." : "그 사람도 이 글자로 태어났을까요?", t.open()] : [MEET[el], `그래서 손님에게 ${topic === "jan" ? "정미년" : "2027년"}은 ‘${y.kw}’${ieyo(y.kw).slice(y.kw.length)}.`, t.open()], question: WANTQ, choices: Object.values(WANT[topic]) };
-  }
-  const only = { money: "돈", biz: "사업", job: "일", love: "연애" }[want]; // 재물운·직업운 같은 풀이는 2027년 한 해 풀이가 아니에요
-  return { say: [only ? `네, 그럼 2027년 한 해 말고, 손님 사주의 ${only} 이야기를 깊게 볼게요.` : want === "reunion" || want === "match" ? "네, 그럼 두 사람 이야기로 볼게요." : "그 이야기는 여기서부터예요. 이어서 펼쳐 볼게요."], pick: want };
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const W = (n) => `${n.toLocaleString("ko-KR")}원`;
+const NOW = () => Date.now();
+const store = (k, v) => { try { if (v === undefined) return sessionStorage.getItem(k) || ""; sessionStorage.setItem(k, v); } catch (e) { return ""; } };
+const QS = new URLSearchParams(location.search), UTM = {};
+for (const k of ["utm_source", "utm_medium", "utm_campaign", "s"]) { UTM[k] = QS.get(k) || store(k) || ""; if (UTM[k]) store(k, UTM[k]); }
+
+// 사람 수만 세기: "단계|들어온 곳"만 보내요. 생일은 보내지 않아요. (지금 사이트와 같은 네 단계: visit, result, offer, pay)
+const counted = {};
+function hit(step) {
+  if (location.hostname !== "jidangha.github.io") return;
+  const day = new Date(NOW() + 324e5).toISOString().slice(0, 10), k = "sk-count-" + step;
+  try { if (counted[step] === day || localStorage.getItem(k) === day) return; localStorage.setItem(k, day); } catch (e) {}
+  counted[step] = day;
+  try { fetch(CONFIG.COUNT_URL, { method: "POST", body: `${step}|${UTM.utm_source}`, keepalive: true, credentials: "omit" }).catch(() => {}); } catch (e) {}
 }
-let want = null, picked = null; // 손님이 고른 쪽, 추천한 풀이
-const toMsg = (d) => d.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "start" });
-async function next(follow = true) {
-  if (busy) return; busy = true;
-  $("choices").innerHTML = "";
-  const wait = addMsg(`<span class="dots" aria-label="쓰는 중"><i></i><i></i><i></i></span>`);
-  if (turns.length) wait.scrollIntoView({ behavior: reduce ? "auto" : "smooth", block: "center" });
-  await new Promise((r) => setTimeout(r, reduce ? 0 : 700));
-  const o = say();
-  wait.remove(); busy = false;
-  if (turns.length <= LAST) {
-    pending = o.question;
-    const q = addMsg(`${o.say.filter(Boolean).map(esc).join("<br>")}<span class="q">${esc(o.question)}</span>`);
-    $("choices").innerHTML = o.choices.map((c) => `<button type="button" class="chip" aria-pressed="false">${esc(c)}</button>`).join("");
-    if (follow) toMsg(q); // 새 질문과 답 버튼이 화면 안에 들어오게
+hit("visit");
+
+let cal = "solar", gender = "", res = null, st = null, topic = "", key = "", preset = "", memo = "";
+const still = (() => { try { return matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) { return true; } })();
+const goTo = (el) => el.scrollIntoView({ behavior: still ? "auto" : "smooth", block: "start" });
+const press = (box, v) => box.querySelectorAll("button").forEach((b) => b.setAttribute("aria-pressed", String((b.dataset.v || b.dataset.t) === v)));
+
+// ── 1. 생일 ──
+const HOUR = (h) => h === 0 ? "밤 12시 (그날 0시)" : h < 6 ? `새벽 ${h}시` : h < 10 ? `아침 ${h}시` : h < 12 ? `오전 ${h}시` : h === 12 ? "낮 12시" : h < 18 ? `오후 ${h - 12}시` : h < 21 ? `저녁 ${h - 12}시` : `밤 ${h - 12}시`;
+$("hh").innerHTML = `<option value="">몰라요</option>` + Array.from({ length: 24 }, (_, h) => `<option value="${h}">${HOUR(h)}</option>`).join("");
+$("mm").innerHTML = Array.from({ length: 60 }, (_, m) => `<option value="${m}">${m ? `${m}분` : "분 모름"}</option>`).join("");
+$("city").innerHTML = Object.keys(CITIES).map((c) => `<option${c === "서울" ? " selected" : ""}>${c}</option>`).join("") + `<option value="해외">해외·모름 (서울 기준)</option>`;
+
+// 570312, 19570312, 57.3.12, 1957년 3월 12일을 모두 받아요. 두 자리 해는 올해보다 크면 1900년대로 봐요.
+function parseBirth(v) {
+  const t = String(v).normalize("NFKC").trim(), m = t.match(/^(\d{4}|\d{2})\s*[년.,\-\/ ]\s*(\d{1,2})\s*[월.,\-\/ ]\s*(\d{1,2})\s*[일.]?\s*생?$/), d = t.replace(/\D/g, "");
+  let y, mo, da;
+  if (m) { y = m[1]; mo = m[2]; da = m[3]; }
+  else if (/^\d+$/.test(t) && d.length === 8) { y = d.slice(0, 4); mo = d.slice(4, 6); da = d.slice(6); }
+  else if (/^\d+$/.test(t) && d.length === 6) { y = d.slice(0, 2); mo = d.slice(2, 4); da = d.slice(4); }
+  else return null;
+  const yy = new Date(NOW() + 324e5).getUTCFullYear() % 100;
+  return { year: y.length === 2 ? (+y > yy ? 1900 : 2000) + +y : +y, month: +mo, day: +da };
+}
+// 날짜가 맞으면 {p, solar, lunar}, 아니면 {msg}
+function check() {
+  const v = $("bd").value.trim();
+  if (!v) return { msg: "태어난 날을 먼저 적어 주세요. 예: 570312", empty: true };
+  const p = parseBirth(v);
+  if (!p) return { msg: "생일을 여섯 자리로 적어 주세요. 1957년 3월 12일이면 570312예요.", empty: true };
+  if (p.year < 1900) return { msg: "1900년 뒤에 태어난 생일부터 볼 수 있어요." };
+  if ((p.month < 1 || p.month > 12 || p.day < 1) && /^(19|20)\d{4}$/.test(v)) return { msg: "월과 일을 두 자리씩 적어 주세요. 1957년 3월 1일이면 570301이에요." };
+  if (p.month < 1 || p.month > 12) return { msg: `${p.month}월은 없어요. 월을 다시 적어 주세요.` };
+  let solar, lunar;
+  if (cal === "lunar") {
+    lunar = { ...p, leap: $("leap").checked && lunarLeapMonth(p.year) === p.month };
+    try { solar = lunarToSolar(p.year, p.month, p.day, lunar.leap); } catch (e) { return { msg: e.message + "." }; }
   } else {
-    addMsg(o.say.filter(Boolean).map(esc).join("<br>"));
-    recommend(o.pick);
+    const last = new Date(Date.UTC(p.year, p.month, 0)).getUTCDate();
+    if (p.day < 1 || p.day > last) return { msg: `${p.month}월은 ${last}일까지예요. 날짜를 다시 적어 주세요.` };
+    solar = p; lunar = solarToLunar(p.year, p.month, p.day);
   }
+  if (Date.UTC(solar.year, solar.month - 1, solar.day) > NOW() + 324e5) return { msg: "아직 오지 않은 날짜예요. 태어난 해를 다시 봐 주세요." };
+  return { p, solar, lunar };
 }
-function answer(a) {
-  if (busy) return;
-  addMsg(esc(a), true);
-  if (turns.length === LAST) want = Object.keys(WANT[topic]).find((k) => WANT[topic][k] === a) || null;
-  turns.push({ q: pending, a });
-  next();
+// 결과를 본 뒤 생일이나 시간을 고치면, 예전 결과를 접고 다시 누르시게 해요 (고치기 전 생일로 신청되지 않게)
+function stale(who) {
+  if (who === true && gender) { gender = ""; document.querySelectorAll("[data-gen]").forEach((x) => press(x, "")); $("genq").hidden = false; $("generr").textContent = ""; } // 다른 분 생일이면 성별도 새로 골라요
+  if (!res) return;
+  res = null; topic = key = "";
+  for (const id of ["s1", "s2", "s3", "sp", "paybar"]) $(id).hidden = true;
+  document.body.classList.remove("bar");
 }
-$("choices").addEventListener("click", (e) => { const b = e.target.closest(".chip"); if (b) answer(b.textContent); });
-
-// ── 4. 추천 + 결제 ──
-// 추천 화면 제목: 손님 말로 된 질문 (답은 실제 장에 있는 것만)
-const ASK = { money: "내 돈은 언제 들어오고, 언제 샐까요?", job: "지금은 버틸 때일까요, 움직일 때일까요?", biz: "내 사업은 언제 넓히고, 언제 지킬까요?", love: "나는 어떤 사람과 잘 맞을까요?", reunion: "우리는 왜 엇갈렸고, 연락은 언제가 좋을까요?", match: "우리는 어디서 맞고, 어디서 부딪힐까요?", jan: "1월, 나는 무엇부터 챙기면 좋을까요?", year: "2027년, 내 돈·일·사랑은 어떻게 흐를까요?" };
-const GOD_EASY = { 식상: "만들고 표현하는", 재성: "돈과 성과를 챙기는", 관성: "자리와 책임을 맡는", 인성: "배우고 파고드는", 비겁: "스스로 끌고 가는" };
-// 재물운·연애운에서 보는 내 글자(다섯 기운 중 하나)와 개수
-function ownEl(key) {
-  const el = STEM_EL[res.dayStem], e = key === "money" ? (el + 2) % 5 : key === "love" ? (el + (gender === "f" ? 3 : 2)) % 5 : -1;
-  return e < 0 ? null : { e, n: res.elements[e], what: key === "money" ? "돈" : "짝" };
-}
-// 첫 번째 잠긴 질문: 방금 본 내 결과에서 이어져요
-function firstAsk(key) {
-  const k = parts(key).kw, own = ownEl(key), me = own ? `‘${EL_EASY[own.e]}’ 글자가 ${own.n ? `${own.n}개인` : "하나도 없는"} 나는` : `‘${k}’${/[사람형]$/.test(k) ? "인 나는" : ""}`;
-  if (key === "money") return `${me}, 언제 돈이 들어올까요?`;
-  if (key === "love") return `${me}, 어떤 사람과 잘 맞을까요?`;
-  if (key === "job") return `${me}, 언제 움직이면 좋을까요?`;
-  if (key === "biz") return `${me}, 언제 넓히면 좋을까요?`;
-  if (key === "jan") return `‘${k}’에 내가 먼저 챙길 일은 무엇일까요?`;
-  if (key === "year") return `‘${k}’에 ${{ money: "내 돈은 어떻게 움직일까요?", job: "내 자리는 어떻게 달라질까요?", love: "내 연애는 어떻게 흘러갈까요?" }[topic] || "내 돈·일·사랑은 각각 어떨까요?"}`;
-  return key === "reunion" ? "우리가 엇갈린 진짜 이유는 무엇일까요?" : "우리가 자주 부딪히는 자리는 어디일까요?";
-}
-// 여덟 글자 표에서 무엇을 보고 한 말인지 한 줄
-function readLine(key) {
-  const own = ownEl(key);
-  if (own) {
-    const E = EL_EASY[own.e], B = ieyo(E).slice(E.length) === "이에요", six = state().hour === null ? "여섯" : "여덟";
-    return own.n ? `아래 표에서 손님의 ${own.what} 글자는 ‘${E}’${B ? "이고" : "고"}, ${own.n}개 있어요.` : `아래 표에서 손님의 ${own.what} 글자는 ‘${E}’인데, 겉에 보이는 ${six} 글자에는 하나도 없어요.`;
+const ymd = (d, y = true) => `${y ? `${d.year}년 ` : ""}${d.leap ? "윤" : ""}${d.month}월 ${d.day}일`;
+function live() {
+  const q = parseBirth($("bd").value), lm = cal === "lunar" && q && q.year >= 1900 && q.year <= 2050 ? lunarLeapMonth(q.year) : 0, can = !!lm && lm === q.month;
+  $("leapbox").hidden = !can; if (!can) $("leap").checked = false;
+  if (can) $("leapt").textContent = `윤${lm}월에 태어났어요 (그냥 ${lm}월이면 비워 두세요)`;
+  const c = check(), ok = !!c.p;
+  $("ok").hidden = !ok;
+  if (ok) {
+    $("okb").textContent = `${cal === "lunar" ? "음력" : "양력"} ${ymd(cal === "lunar" ? c.lunar : c.solar)}, 맞으세요?`;
+    const o = cal === "lunar" ? c.solar : c.lunar;
+    $("oks").textContent = o ? `${cal === "lunar" ? "양력" : "음력"}으로는 ${ymd(o, o.year !== c.p.year)}이에요.` : "";
+    $("err").textContent = "";
   }
-
-
-  if (PRODUCTS[key].pair) return "아래 표에서 ‘일주 · 나’ 칸의 아래 글자가 짝의 자리예요.";
-  if (key === "job" || key === "biz") { const g = T.lab.match(/원국에서 (.+?) 기운/); return g ? `아래 표의 글자를 하는 일로 나눠 보면 ‘${GOD_EASY[g[1]]}’ 기운이 가장 두드러져요.` : ""; }
-  return `아래 표에서 ‘일주 · 나’ 칸의 위 글자가 손님이에요. 이 글자로 ${key === "jan" ? "1월" : "2027년"}을 봤어요.`;
+  $("go").textContent = ok ? "맞아요, 무료로 보기" : "2027년 한 줄 무료로 보기";
 }
-function tile(ch, el, ko) { return `<div class="ch" style="background:${EL_COL[el]}">${ch}<small>${ko}·${EL_KO[el]}</small></div>`; }
-function recommend(key, scroll = true) {
-  picked = key;
-  const s = state(), m = res.meta, P = PRODUCTS[key], n = s.hour === null ? "여섯" : "여덟", won = `${P.price.toLocaleString("ko-KR")}원`;
-  T = teaser(key, res, gender, JAN);
-  const why = WHY[key](), NUM = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"][P.toc.length];
-  $("reck").textContent = turns[0] ? `${turns[0].q} “${turns[0].a}”` : `${P.name} 풀이예요`;
-  $("pname").textContent = ASK[key];
-  // 아직 안 나온 이야기: 궁금한 말 + 실제 장 번호·이름
-  const all = key === "year" && !["money", "job", "love"].includes(topic); // 고민을 고르지 않고 바로 온 손님
-  const at = (ch) => `PDF ${["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"][P.toc.indexOf(ch)]} 번째 이야기`;
-  $("recwhy").innerHTML = [[firstAsk(key), all ? "PDF 네·다섯·여섯 번째 이야기" : at(CUT[key][1])], ...[...why.filter((w) => w[1] !== CUT[key][1]), EXTRA[key]].map(([q, ch]) => [q, at(ch)])].map(([q, ch]) => `<li><b>${esc(q)}</b><small>${esc(ch)}</small></li>`).join("");
-  // 실제 생년월일시로 계산한 내 사주
-  $("recb").textContent = `‘${typeName()}’ 손님 사주예요`;
-  const few = [rare() && `${rare().replace(/인$/, "")}`, BEST].filter(Boolean).join(" · ");
-  $("recs").innerHTML = few ? `${esc(few)}<small>1960~2005년 생일과 시간 201,624가지를 모두 세어 견준 값이에요.</small>` : "";
-  $("pillars").innerHTML = [["hour", "시주"], ["day", "일주 · 나"], ["month", "월주"], ["year", "연주"]].map(([k, lab]) => {
+$("bd").addEventListener("input", () => { stale(true); $("err").textContent = ""; live(); });
+$("leap").addEventListener("change", () => { stale(); live(); });
+for (const id of ["mm", "city"]) $(id).addEventListener("change", stale);
+$("cal").addEventListener("click", (e) => { const b = e.target.closest("button"); if (!b) return; if (b.dataset.v !== cal) stale(true); cal = b.dataset.v; press($("cal"), cal); $("err").textContent = ""; live(); });
+$("hh").addEventListener("change", () => { stale(); const on = $("hh").value !== ""; $("mm").hidden = !on; $("citybox").hidden = !on; if (!on) $("mm").value = "0"; });
+
+$("form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const c = check();
+  if (!c.p) { $("err").textContent = c.msg; $("bd").focus(); return; }
+  const city = $("city").value;
+  st = { lunar: cal === "lunar", leap: cal === "lunar" && !!c.lunar.leap, ...c.p, hour: $("hh").value === "" ? null : +$("hh").value, minute: +$("mm").value || 0, city: CITIES[city] ? city : "서울", solarCorrection: true, yajasi: false, solar: c.solar };
+  res = computeSaju(st);
+  hit("result");
+  topic = key = ""; $("after").hidden = $("back").hidden = true; $("gen").hidden = true; press($("topics"), ""); press($("others"), "");
+  for (const id of ["s3", "sp", "paybar"]) $(id).hidden = true;
+  document.body.classList.remove("bar");
+  $("bd").blur();
+  showYear(); $("s1").hidden = $("s2").hidden = false;
+  if (preset) choose(preset, false);
+  goTo($("s1")); $("kw").focus({ preventScroll: true });
+});
+
+// ── 2. 2027년 한 줄 ──
+const q = (w) => `‘${w}’${ieyo(w).slice(w.length)}`;
+function parts(k) { // "좋은 점. 놓치기 쉬운 것." 순서로 쓰인 글을 나눠요
+  const t = teaser(k, res, gender || "f", JAN), l = easy(t.line).match(/[^.]+\./g).map((x) => x.trim());
+  return { kw: easy(t.kw), good: l.slice(0, -1).join(" "), miss: l[l.length - 1], todo: easy(t.todo), lab: t.lab, extra: t.extra || "" };
+}
+const butNow = (p) => [p.good, p.good ? `다만 ${p.miss}` : p.miss].filter(Boolean).join(" ");
+const dayName = () => DAY[res.dayStem], dayEl = () => STEM_EL[res.dayStem];
+function showYear() {
+  const y = parts("year"), six = st.hour === null, e = res.elements;
+  $("who").textContent = `${st.lunar ? "음력 " : ""}${ymd(st)}생 손님에게 2027년은`;
+  $("kw").textContent = `${ieyo(y.kw)}.`;
+  $("line").textContent = butNow(y);
+  $("todo").textContent = y.todo;
+  $("why").textContent = `손님은 ‘${dayName()}’의 글자로 태어났고, 2027년은 ‘불’의 해예요. ${MEET[dayEl()]}`;
+  $("eights").textContent = `내 사주 ${six ? "여섯" : "여덟"} 글자 보기`;
+  $("eight").open = false;
+  $("pillars").innerHTML = [["hour", "태어난 시"], ["day", "날 (나)"], ["month", "달"], ["year", "해"]].map(([k, lab]) => {
     const p = pillarText(res.pillars[k]);
-    if (!p) return `<div class="pil"><div class="lab">${lab}</div><div class="ch none">시간 모름</div><div class="ch none">-</div></div>`;
-    return `<div class="pil${k === "day" ? " day" : ""}"><div class="lab">${lab}</div>${tile(p.hanja[0], STEM_EL[p.stem], STEMS_KO[p.stem])}${tile(p.hanja[1], BRANCH_EL[p.branch], BRANCHES_KO[p.branch])}</div>`;
+    if (!p) return `<div class="pil">${lab}<div class="ch none">?<small>모름</small></div><div class="ch none">?<small>모름</small></div></div>`;
+    const tile = (ch, el, ko) => `<div class="ch" style="background:var(--e${el})">${ch}<small>${ko} ${EL_EASY[el]}</small></div>`;
+    return `<div class="pil">${lab}${tile(p.hanja[0], STEM_EL[p.stem], STEMS_KO[p.stem])}${tile(p.hanja[1], BRANCH_EL[p.branch], BRANCHES_KO[p.branch])}</div>`;
   }).join("");
-  const sd = m.solarDate ? `음력 ${s.year}.${s.leap ? "윤" : ""}${s.month}.${s.day} = 양력 ${m.solarDate.year}.${m.solarDate.month}.${m.solarDate.day} · ` : "";
-  $("basis").textContent = sd + (s.hour === null ? "태어난 시를 몰라 시주 없이 여섯 글자로 봤어요" : `${m.solarCorrection ? `${s.city} 태양시 ${m.localSolarTime}` : `시계 시각 ${m.localSolarTime}`} 기준`);
-  const tp = parts(key), head = key === "year" ? "손님에게 2027년은 " : key === "jan" ? "손님에게 2027년 1월은 " : "손님은 ";
-  const heard = turns.length > 0 && key === topic; // 대화에서 이미 들은 풀이는 되풀이하지 않아요
-  const own = ownEl(key), kind = tp.kw.split(", ").pop(); // "돈 글자가 둘, 움직이는 만큼 버는 형" → 뒤쪽만
-  const mean = P.pair ? `손님은 ${T.extra.split(", ").pop()}` : own ? (own.n ? `그래서 ‘${kind}’\u2060${ieyo(kind).slice(kind.length)}.` : heard ? "그래서 해마다 바뀌는 운을 같이 봐야 해요." : "") : `${head}‘${tp.kw}’\u2060${ieyo(tp.kw).slice(tp.kw.length)}.`;
-  $("recf").textContent = [readLine(key), mean, ...(heard || P.pair ? [] : [tp.good, tp.good ? `다만 ${tp.miss}` : tp.miss])].filter(Boolean).join(" ");
-  $("fendt").textContent = P.pair ? "손님 쪽만 본 거예요. 두 사람을 함께 본 이야기는 PDF에서 이어져요." : key === "year" || key === "jan" ? `${key === "year" ? "2027년이 어떤 해" : "1월이 어떤 달"}인지만 본 거예요. 아래 이야기는 PDF에서 이어져요.` : "손님이 어떤 사람인지만 본 거예요. 아래 이야기는 PDF에서 이어져요.";
-  const short = P.name.replace(/^2027(년| 정미년) /, "").replace(/ ?\(2인\)$/, "");
-  $("paymid").textContent = $("paybtn").textContent = `${short} PDF 결제하기 · ${won}`;
-  $("gett").textContent = `${short} PDF에 담기는 ${NUM} 가지`;
-  $("st3m").textContent = `결제 버튼을 누르면 생일 정보가 저절로 복사돼요. 대화창에 붙여 넣고 ${P.pair ? "상대방 생일과 " : ""}PDF 받을 이메일만 덧붙여 주세요.`;
-  $("pprice").innerHTML = priceHtml(P);
-  $("pby").textContent = key === "year" ? "생년월일시로 뽑은 2027년 한 해 풀이예요. 달마다 나눈 월별 운세는 들어 있지 않아요." : P.pair ? "두 사람의 생년월일시로 만들어요." : key === "money" ? "" : "손님 생년월일시로 만들어요.";
-  $("paybtn").href = $("paybarb").href = $("paymid").href = P.url;
-  $("ptoc").classList.toggle("one", key !== "year");
-  const memo = Object.fromEntries(P.fut || []); // 장마다 무엇이 적히는지
-  $("ptocl").innerHTML = P.toc.map((x) => `<li>${esc(x)}${memo[x] ? `<small>${esc(memo[x])}</small>` : ""}</li>`).join("");
-  $("palt").innerHTML = "다른 풀이 보기: " + Object.keys(WANT[topic]).filter((k) => k !== key).map((k) => `<button type="button" class="lnk" data-alt="${k}">${esc(PRODUCTS[k].chip)}</button>`).join(" · ");
-  $("copied").hidden = true;
-  $("paybart").innerHTML = `${esc(P.name)} ${priceHtml(P)}`;
-  $("keep").textContent = `‘${typeName()}’ 풀이는 저장되지 않아서 창을 닫으면 사라져요. PDF로 받으면 이메일에 남아요.`;
-  tick();
-  show("sp", scroll);
-  $("paybar").hidden = false;
+  const none = EL_EASY.filter((_, i) => !e[i]);
+  $("five").textContent = `다섯 기운 가운데 ${5 - none.length}개가 들어 있어요.`; // 스레드 글("몇 개인지 숫자를 남겨 주세요")에서 오신 손님도 여기서 바로 봐요
+  $("fivet").textContent = none.length ? `비어 있는 기운은 ${ieyo(none.join("·"))}. 비었다고 나쁜 건 아니에요.` : "다 있다고 더 좋은 건 아니에요.";
+  if (six) $("fivet").textContent += " 태어난 시간을 알면 개수가 달라질 수 있어요.";
+  $("count").textContent = `${EL_EASY.map((n, i) => `${n} ${e[i]}개`).join(", ")}예요.`;
+  $("basis").textContent = `${six ? "태어난 시간을 몰라 여섯 글자로만 봤어요. " : `${st.city} 기준 해 시각(${res.meta.localSolarTime})으로 봤어요. `}사주에서 2027년은 2월 4일 입춘부터예요.`;
+}
+
+// ── 3. 궁금한 것과 그 풀이 ──
+const TITLE = { money: "손님의 돈 이야기", job: "손님의 일 이야기", love: "손님의 사랑 이야기", year: "2027년에 꺼내 쓸 손님의 힘", biz: "손님의 사업 이야기", match: "손님의 인연 이야기", reunion: "손님의 인연 이야기", jan: "손님의 1월 이야기" };
+const OFFER = { money: ["year", "money"], job: ["year", "job"], love: ["year", "love"], year: ["year"], biz: ["year", "biz"], match: ["match"], reunion: ["reunion"], jan: ["jan", "year"] };
+const GOD_EASY = { 식상: "만들고 표현하는", 재성: "돈과 성과를 챙기는", 관성: "자리와 책임을 맡는", 인성: "배우고 파고드는", 비겁: "스스로 끌고 가는" };
+function ownEl(k) { const el = dayEl(), e = k === "money" ? (el + 2) % 5 : (el + (gender === "m" ? 2 : 3)) % 5; return { e, n: res.elements[e] }; }
+function reading(k) {
+  const six = st.hour === null ? "여섯" : "여덟";
+  if (k === "year") {
+    const max = Math.max(...res.elements), top = EL_EASY.map((_, i) => i).filter((i) => res.elements[i] === max);
+    const gone = res.elements.filter((n) => !n).length;
+    const body = top.length > 2 ? gone > 1 ? `손님은 ${NUM[top.length]} 가지 기운이 비슷하게 들어 있는 사주예요. 하나에만 기대지 않고 번갈아 쓸 수 있는 편이에요.` : "손님은 여러 기운이 고르게 들어 있는 사주예요. 한쪽으로 치우치지 않아서, 상황에 맞춰 움직이기 좋은 편이에요." : `손님 사주에 가장 많은 기운은 ${top.map((i, n) => `‘${EL_EASY[i]}’${n < top.length - 1 ? (hasB(EL_EASY[i]) ? "과 " : "와 ") : ""}`).join("")}${max > 1 ? `, ${top.length > 1 ? "각각 " : ""}${max}개` : ""}예요. ${top.map((i) => `${EL_EASY[i]}${hasB(EL_EASY[i]) ? "은" : "는"} ${EL_GOOD[i]}`).join(", ")}으로 봐요.`;
+    return { body, todo: TODO_EL[top[0]] };
+  }
+  const p = parts(k);
+  if (k === "match" || k === "reunion") return { body: `손님은 ${p.extra.split(", ").pop()} 손님의 글자 ‘${dayName()}’${hasB(dayName()) ? "과" : "와"} 서로 끌리는 글자는 ${q(DAY[(res.dayStem + 5) % 10])}. 그 사람도 이 글자로 태어났는지는 두 사람 생일을 함께 봐야 알 수 있어요.`, todo: p.todo };
+  if (k === "jan") return { body: `손님에게 2027년 1월은 ${q(p.kw)}. ${butNow(p)}`, todo: p.todo };
+  if (k === "money" || k === "love") {
+    const o = ownEl(k), E = EL_EASY[o.e], what = k === "money" ? "돈" : "짝", kind = p.kw.split(", ").pop();
+    const charm = k === "love" ? (/있어/.test(p.extra) ? " 사람을 끄는 매력이 겉으로 드러나는 편이에요." : " 매력이 천천히 스며드는 편이라, 자주 보는 자리에서 인연이 생기기 쉬워요.") : "";
+    return { body: `${o.n ? `손님의 ${what} 글자는 ‘${E}’${hasB(E) ? "이고" : "고"}, ${six} 글자 가운데 ${o.n}개 있어요. 그래서 ${q(kind)}.` : `손님의 ${what} 글자는 ‘${E}’인데, 겉에 보이는 ${six} 글자에는 없어요.`} ${p.good}${charm} 다만 ${p.miss}`, todo: p.todo };
+  }
+  const g = p.lab.match(/원국에서 (.+?) 기운/)[1];
+  const c = groupCounts(res), tie = Object.values(c).filter((n) => n === Math.max(...Object.values(c))).length > 1;
+  if (tie) return { body: `손님 사주에는 비슷한 크기의 기운이 여럿 있어요. 그 가운데 ‘${k === "biz" && g === "비겁" ? "사람을 모으고 나누는" : GOD_EASY[g]}’ 기운으로 보면 ${q(p.kw)}. ${butNow(p)}`, todo: p.todo };
+  return { body: `손님 사주에는 ‘${k === "biz" && g === "비겁" ? "사람을 모으고 나누는" : GOD_EASY[g]}’ 기운이 두드러지는 편이에요. 그래서 ${q(p.kw)}. ${butNow(p)}`, todo: p.todo };
+}
+function firstAsk(k) {
+  if (k === "money" || k === "love") { const o = ownEl(k), me = `‘${EL_EASY[o.e]}’ 글자가 ${o.n ? `${o.n}개인` : "안 보이는"} 나는`; return k === "money" ? `${me}, 언제 돈이 들어올까요?` : `${me}, 어떤 사람과 잘 맞을까요?`; }
+  const w = k === "match" || k === "reunion" ? "" : parts(k).kw;
+  return { job: `‘${w}’인 나는, 언제 움직이면 좋을까요?`, biz: `‘${w}’인 나는, 언제 넓히면 좋을까요?`, jan: `‘${w}’에 내가 먼저 챙길 일은 무엇일까요?`, match: "우리가 자주 부딪히는 자리는 어디일까요?", reunion: "우리가 엇갈린 이유는 무엇일까요?",
+    year: `‘${w}’에 ${{ money: "내 돈은 어떻게 움직일까요?", job: "내 자리는 어떻게 달라질까요?", love: "내 연애는 어떻게 흘러갈까요?" }[topic] || "내 돈·일·사랑은 각각 어떨까요?"}` }[k];
+}
+function leftList(k) {
+  const P = PRODUCTS[k], nth = (ch) => `PDF ${["첫", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"][P.toc.indexOf(ch)]} 번째 이야기`;
+  const first = k === "year" ? ({ money: "재물운", job: "직업운", love: "연애운" }[topic] || null) : MORE[k][0];
+  return [[firstAsk(k), first ? nth(first) : "PDF 네·다섯·여섯 번째 이야기"], ...MORE[k].slice(1).map(([t, ch]) => [t, nth(ch)])];
+}
+
+function choose(t, scroll = true) {
+  topic = t; press($("topics"), t); press($("others"), t); $("after").hidden = true;
+  const need = t === "love" && !gender;
+  $("gen").hidden = !need;
+  if (need) { for (const id of ["s3", "sp", "paybar"]) $(id).hidden = true; document.body.classList.remove("bar"); if (scroll) $("gen").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); return; }
+  const r = reading(t);
+  $("rt").textContent = TITLE[t]; $("rb").textContent = r.body; $("rd").textContent = r.todo;
+  $("s3").hidden = $("sp").hidden = false;
+  offer(OFFER[t][0]);
   hit("offer");
+  if (scroll) goTo($("s3"));
 }
-// 줄어드는 시계: 실제 절기 시각까지 남은 시간 (정미년 시작 = 2/4 10:46 입춘, 명리의 1월 시작 = 1/5 23:10 소한)
-function tick() {
-  if (!picked) return;
-  const jan = picked === "jan", left = Math.floor((Date.parse(jan ? "2027-01-05T23:10:00+09:00" : "2027-02-04T10:46:00+09:00") - Date.now()) / 1000);
-  const p2 = (n) => String(n).padStart(2, "0"), h = left % 86400;
-  const rest = `${Math.floor(left / 86400)}일 ${p2(Math.floor(h / 3600))}:${p2(Math.floor(h / 60) % 60)}:${p2(h % 60)}`, yr = left > 0 && (jan || picked === "year"); // 시계는 그 날짜와 이어진 풀이(신년운세·1월)에만
-  const sl = Math.floor((SALE_END - Date.now()) / 1000), sh = sl % 86400;
-  const srest = `${Math.floor(sl / 86400)}일 ${p2(Math.floor(sh / 3600))}:${p2(Math.floor(sh / 60) % 60)}:${p2(sh % 60)}`;
-  const sale = sl > 0 && PRODUCTS[picked].was;
-  $("clock").textContent = sale ? `할인 끝까지 남은 시간 ${srest}` : yr ? `${jan ? "1월 운 시작(1/5)" : "정미년 시작(2/4)"}까지 ${rest}` : "";
-  $("psale").textContent = sale ? `${sl < 86400 ? "⏰ 오늘 밤 자정에 끝나요" : `🎁 ${OFF(PRODUCTS[picked])} 할인 · 1/8(금) 밤 12시까지`} · 남은 시간 ${srest}` : "";
-  $("clock2").innerHTML = yr && !sale ? // 할인 기간에는 마감 시계를 하나만
-    `⏰ ${jan ? "1월 운은 1월 5일 밤 11시 10분(소한)" : "정미년 운은 2월 4일 오전 10시 46분(입춘)"}에 시작돼요 · 남은 시간 ${rest}${left > 3 * 86400 ? `<br>${jan ? "한 달 치" : "1년 치"}를 시작 전에 미리 읽어 두세요.` : ""}` : "";
-}
-setInterval(tick, 1000);
-// 결제 버튼이 화면에 보이면 아래 고정 버튼은 숨겨요
-new IntersectionObserver(([e]) => { $("paybar").hidden = $("sp").hidden || e.isIntersecting; }).observe($("paybtn"));
+for (const id of ["topics", "others"]) $(id).addEventListener("click", (e) => { const b = e.target.closest("button"); if (b) choose(b.dataset.t); });
+document.querySelectorAll("[data-gen]").forEach((box) => box.addEventListener("click", (e) => {
+  const b = e.target.closest("button"); if (!b) return;
+  $("genq").hidden = true; $("generr").textContent = "";
+  const was = gender; gender = b.dataset.v; document.querySelectorAll("[data-gen]").forEach((x) => press(x, gender));
+  if (topic === "love" && was !== gender) { const k = key, inPay = !!box.closest("#sp"); choose("love", !inPay); if (inPay && k) offer(k); }
+  if (box.closest("#sp") && !$("after").hidden) { makeMemo(); $("afterb").textContent = "성별을 바꿨어요. 아래 단추로 다시 복사해 주세요."; }
+}));
 
-// 결제 버튼을 누르면 생일 정보를 복사해 두어, 결제 후 카카오톡에 붙여 넣을 수 있게 해요.
+// ── 4. 고르고 결제하기 ──
+const onSale = (P) => !!P.was && NOW() < SALE_END;
+const SHORT = { year: "2027년 한 해 전체", money: "돈 이야기만 깊게", job: "일 이야기만 깊게", love: "연애 이야기만 깊게", biz: "사업 이야기만 깊게", jan: "1월 한 달만", match: "두 사람 궁합", reunion: "헤어진 두 사람" };
+const NUM = ["", "한", "두", "세", "네", "다섯", "여섯", "일곱", "여덟"];
+function optText(k) {
+  const P = PRODUCTS[k], n = NUM[P.toc.length];
+  if (k !== "year") return `${P.name} · ${n} 가지 이야기`;
+  const inc = { money: "돈", job: "일", love: "사랑", biz: "일과 돈" }[topic];
+  return `신년운세 · ${inc ? `${inc} 이야기까지 ` : ""}${n} 가지`;
+}
+function offer(k) {
+  if ($("back").contains($("after"))) { $("back").hidden = true; $("pay").parentNode.insertBefore($("after"), $("guest").nextSibling); }
+  key = k;
+  const P = PRODUCTS[k], list = OFFER[topic], pair = !!P.pair, shop = CONFIG.BIRTH_AT === "shop";
+  $("endt").textContent = pair ? "지금은 손님 쪽만 본 거예요. 두 사람을 함께 본 이야기는 PDF에서 이어져요." : "아래 이야기는 PDF로 받아 보실 수 있어요.";
+  $("left").innerHTML = leftList(k).map(([t, n]) => `<li>${esc(t)}<small>${esc(n)}</small></li>`).join("");
+  $("pt").textContent = list.length > 1 ? "이어서 어떻게 보실래요?" : "이어서 보시려면";
+  $("pick").innerHTML = list.map((x) => { const X = PRODUCTS[x]; return `<button type="button" class="opt" role="radio" data-k="${x}" aria-checked="${x === k}" tabindex="${x === k ? 0 : -1}"><i></i><b>${SHORT[x]}</b><span>${esc(optText(x))}</span><em>${W(X.price)}${onSale(X) ? ` <small>1/9부터 ${W(X.was)}</small>` : ""}</em></button>`; }).join("");
+  $("toch").textContent = `${P.name.replace(/^2027 정미년 /, "").replace(/ ?\(2인\)$/, "")} PDF에 담기는 ${NUM[P.toc.length]} 가지`;
+  const memoOf = Object.fromEntries(P.fut || []);
+  $("toc").innerHTML = P.toc.map((x) => `<li>${esc(x)}${memoOf[x] ? `<small>${esc(memoOf[x])}</small>` : ""}</li>`).join("");
+  $("tocn").textContent = k === "year" ? "달마다 나눈 월별 운세는 들어 있지 않아요." : pair ? "두 사람의 생일로 만들어요." : k === "jan" ? "1월 5일 소한부터 2월 4일 입춘까지를 봐요." : "타고난 사주로 보는 풀이라, 2027년 한 해만 보는 풀이는 아니에요.";
+  const S = CONFIG.SAMPLE && CONFIG.SAMPLE[k]; $("samplebox").hidden = !S;
+  if (S) { $("sample").src = S.img; $("samplet").textContent = `이름을 가린 견본 한 쪽이에요.${S.pages ? ` 전체는 ${S.pages}쪽쯤이에요.` : ""}`; }
+  $("info").textContent = `${st.lunar ? "음력" : "양력"} ${ymd(st)} · ${st.hour === null ? "시간 모름" : `${HOUR(st.hour).replace(" (그날 0시)", "")}${st.minute ? ` ${st.minute}분` : ""}`}`;
+  $("price").innerHTML = `${W(P.price)}${onSale(P) ? ` <small class="was">1/9부터 ${W(P.was)}</small>` : ""}`;
+  $("sale").textContent = onSale(P) ? `새해 할인 ${W(P.was - P.price)}, 1월 8일(금) 밤 12시까지예요.` : "";
+  $("sale").hidden = !onSale(P);
+  $("before").textContent = shop ? `결제 화면에서 ${pair ? "두 사람의 " : ""}생일을 적어 주시면, 이메일로 PDF를 보내 드려요.` : `결제한 뒤 카카오톡으로 ${pair ? "두 사람의 " : ""}생일 정보를 보내 주셔야 만들기 시작해요. PDF는 이메일로 보내 드려요.`;
+  $("pay").textContent = `결제하러 가기 · ${W(P.price)}`;
+  $("pay").href = P.url;
+  $("guest").textContent = CONFIG.GUEST_ONLY ? "결제 화면(식스샵)이 새 창으로 열려요. 가입하지 않아도 살 수 있어요." : "결제 화면(식스샵)이 새 창으로 열려요. 아래로 내려 ‘비회원 구매’를 누르시면 가입 없이 살 수 있어요.";
+  const two = pair ? "두 사람의 생일 정보" : "생일 정보";
+  $("steps").innerHTML = [
+    ["결제하기", CONFIG.GUEST_ONLY ? "가입 없이 카드나 계좌이체로 하실 수 있어요." : "‘비회원 구매’를 누르고 카드나 계좌이체로 하시면 돼요."],
+    shop ? [`결제 화면 칸에 ${two} 적기`, "결제 버튼을 누르면 생일 정보가 복사돼요. 칸에 붙여 넣으셔도 돼요."] : [`카카오톡으로 ${two} 보내기`, `결제 버튼을 누르면 생일 정보가 복사돼요. 결제한 뒤 붙여 넣고, ${pair ? "상대방 생일과 " : ""}PDF 받을 이메일만 덧붙여 주세요. 이 글을 받아야 만들기 시작해요.`],
+    ["이메일로 PDF 받기", "결제와 생일 정보를 확인한 뒤 보통 24시간, 늦어도 3영업일 안에 보내 드려요."],
+  ].map(([b, s]) => `<li><div><b>${esc(b)}</b><span>${esc(s)}</span>${/^카카오톡/.test(b) ? `<a href="${CONFIG.KAKAO_URL}" target="_blank" rel="noopener">카카오톡 채널 열기</a>` : ""}</div></li>`).join("");
+  $("bart").innerHTML = `${esc(SHORT[k])}<b>${W(P.price)}</b>`;
+  $("after").hidden = true;
+  bar();
+}
+$("pick").addEventListener("click", (e) => { const b = e.target.closest("[data-k]"); if (b && b.dataset.k !== key) { offer(b.dataset.k); $("pick").querySelector("[aria-checked=true]").focus({ preventScroll: true }); } });
+$("pick").addEventListener("keydown", (e) => { const d = /^Arrow(Down|Right)$/.test(e.key) ? 1 : /^Arrow(Up|Left)$/.test(e.key) ? -1 : 0; if (!d) return; e.preventDefault(); const l = OFFER[topic]; offer(l[(l.indexOf(key) + d + l.length) % l.length]); $("pick").querySelector("[aria-checked=true]").focus(); });
+$("again").addEventListener("click", () => { $("bd").focus({ preventScroll: true }); goTo($("form")); });
+
+// 아래 고정 줄: 값 고르는 곳까지 내려온 뒤에만 보이고, 결제 버튼이 보이면 숨겨요
+const seen = { sp: false, pay: false };
+function bar() { const on = !$("sp").hidden && seen.sp && !seen.pay; $("paybar").hidden = !on; document.body.classList.toggle("bar", !$("sp").hidden); }
+if (window.IntersectionObserver) { for (const id of ["sp", "pay"]) new IntersectionObserver((es) => { seen[id] = es[es.length - 1].isIntersecting; bar(); }).observe($(id)); }
+$("barb").addEventListener("click", (e) => { e.preventDefault(); $("pay").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); });
+
 function appId() {
-  const d = new Date(), p = (n) => String(n).padStart(2, "0"), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789";
-  let r = ""; const a = new Uint32Array(4); crypto.getRandomValues(a); for (const x of a) r += abc[x % abc.length];
-  return `SK-${String(d.getFullYear()).slice(2)}${p(d.getMonth() + 1)}${p(d.getDate())}-${r}`;
+  const d = new Date(NOW() + 324e5).toISOString().slice(2, 10).replace(/-/g, ""), abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789", a = new Uint32Array(4);
+  let r = ""; crypto.getRandomValues(a); for (const x of a) r += abc[x % abc.length];
+  return `SK-${d}-${r}`;
 }
-function applicationText(key) {
-  const s = state(), PR = PRODUCTS[key], P = ["hour", "day", "month", "year"].map((k) => pillarText(res.pillars[k])?.hanja || "--").join(" ");
-  const bd = `${s.lunar ? "음력" : "양력"} ${s.year}-${s.leap ? "윤" : ""}${s.month}-${s.day} ${s.hour === null ? "시간 모름" : `${s.hour}:${String(s.minute).padStart(2, "0")}`}`;
-  return [`[사주콕콕 신청] ${appId()}`, `상품: ${PR.name} (${PR.price.toLocaleString("ko-KR")}원)`, `생일: ${bd}`, `태어난 곳: ${s.city} · 경도 보정 ${s.solarCorrection ? "켬" : "끔"} · 야자시 ${s.yajasi ? "켬" : "끔"}`, `성별: ${gender === "f" ? "여성" : "남성"}`, ...(focus ? [`2026년에 제일 애쓴 것: ${FOCUS[focus].word}`] : []), `원국(시일월연): ${P}`, ...[turns[0], turns[LAST]].filter(Boolean).map((t, i) => `대화${i + 1}: ${t.q} → ${t.a}`), ...(PR.pair ? ["상대방 생일: (여기에 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
+let orderId = "";
+function orderText(k) { // 지금 신청 글과 같은 줄 이름을 써요 (받아서 정리하는 쪽이 그대로 읽을 수 있게)
+  const P = PRODUCTS[k], four = ["hour", "day", "month", "year"].map((x) => (pillarText(res.pillars[x]) || { hanja: "--" }).hanja).join(" ");
+  return [`[사주콕콕 신청] ${orderId}`, `상품: ${P.name} (${W(P.price)})`,
+    `생일: ${st.lunar ? "음력" : "양력"} ${st.year}-${st.leap ? "윤" : ""}${st.month}-${st.day} ${st.hour === null ? "시간 모름" : `${st.hour}:${String(st.minute).padStart(2, "0")}`}`,
+    `태어난 곳: ${st.city} · 경도 보정 켬 · 야자시 끔`, `성별: ${gender === "f" ? "여성" : gender === "m" ? "남성" : "(여성/남성 중에 적어 주세요)"}`,
+    `궁금한 것: ${{ money: "돈", job: "일", love: "사랑", year: "한 해 전체", biz: "사업", match: "궁합", reunion: "헤어진 사람", jan: "1월" }[topic]}`, `원국(시일월연): ${four}`,
+    ...(P.pair ? ["상대방 생일: (양력/음력, 태어난 시간, 성별까지 적어 주세요)"] : []), "받을 이메일: (여기에 적어 주세요)", ...(UTM.utm_source ? [`경로: ${UTM.utm_source}/${UTM.utm_campaign || ""}`] : [])].join("\n");
 }
-async function copyFor(key) {
-  let ok = false; try { await navigator.clipboard.writeText(applicationText(key)); ok = true; } catch {}
-  $("copied").textContent = ok ? "생일 정보를 복사해 뒀어요. 결제를 마치면 카카오톡 채널에 붙여 넣어 보내 주세요." : `결제를 마치면 카카오톡 채널로 ${PRODUCTS[key].pair ? "두 사람의 " : ""}생년월일·태어난 시·성별과 PDF 받을 이메일을 적어 보내 주세요.`;
-  if (!ok) $("st3m").textContent = `이 휴대폰에서는 자동 복사가 안 됐어요. ${PRODUCTS[key].pair ? "두 사람의 " : ""}생년월일·태어난 시·성별과 PDF 받을 이메일을 적어 보내 주세요.`;
-  $("copied").hidden = false;
+function makeMemo() { memo = orderText(key); $("memo").textContent = memo; store("sk-memo", memo); $("reopen").hidden = CONFIG.BIRTH_AT === "shop"; } // 창을 닫으면 사라져요
+async function copyMemo() {
+  let ok = false; try { await navigator.clipboard.writeText(memo); ok = true; } catch (e) {}
+  if (!ok) { const t = document.createElement("textarea"); try { // 앱 안의 화면처럼 새 복사 기능이 막힌 곳
+    t.value = memo; t.setAttribute("readonly", ""); t.style.cssText = "position:fixed;top:0;left:0;opacity:0;font-size:16px";
+    document.body.appendChild(t); t.select(); t.setSelectionRange(0, memo.length); ok = document.execCommand("copy");
+  } catch (e) { ok = false; } t.remove(); }
+  const shop = CONFIG.BIRTH_AT === "shop";
+  $("afterb").textContent = ok ? (shop ? "생일 정보를 복사해 뒀어요. 결제 화면의 생일 칸에 붙여 넣어 주세요." : "생일 정보를 복사해 뒀어요. 결제하신 뒤 카카오톡에 붙여 넣어 보내 주세요.") : "자동 복사가 안 됐어요. 아래 글을 길게 눌러 복사해 주세요.";
+  $("after").hidden = false;
 }
-for (const id of ["paybtn", "paybarb", "paymid"]) $(id).addEventListener("click", () => { hit("pay"); copyFor(picked).then(() => id !== "paybtn" && $("copied").scrollIntoView({ block: "center" })); }); // 돌아왔을 때 복사 안내가 보이게
-$("palt").addEventListener("click", (e) => { const b = e.target.closest("[data-alt]"); if (b) recommend(b.dataset.alt); });
+$("kakao").href = CONFIG.KAKAO_URL; $("kakao").hidden = CONFIG.BIRTH_AT === "shop";
+$("pay").addEventListener("click", (e) => {
+  if (PRODUCTS[key].was && NOW() >= SALE_END) { // 할인이 끝나기 전에 연 화면이면 값부터 바로잡아요
+    e.preventDefault(); for (const P of Object.values(PRODUCTS)) if (P.was) { P.price = P.was; delete P.was; }
+    offer(key); $("sale").hidden = false; $("sale").textContent = "새해 할인이 끝나서 값이 바뀌었어요. 확인하고 다시 눌러 주세요."; return;
+  }
+  if (!gender) { e.preventDefault(); $("generr").textContent = "성별을 고르신 뒤 결제로 가 주세요."; $("infobox").scrollIntoView({ behavior: still ? "auto" : "smooth", block: "center" }); return; }
+  hit("pay"); orderId = appId(); makeMemo(); copyMemo();
+});
+// 결제 화면에 다녀오는 사이 이 화면이 새로 열렸으면, 보내실 글을 맨 위에 다시 보여 드려요
+const saved = store("sk-memo");
+function showBack() { $("memo").textContent = memo; $("afterb").textContent = "결제를 마치셨으면 이 글을 카카오톡으로 보내 주세요."; $("back").querySelector(".wrap").appendChild($("after")); $("after").hidden = $("back").hidden = false; }
+if (saved && CONFIG.BIRTH_AT !== "shop") { memo = saved; $("reopen").hidden = false; showBack(); }
+$("reopen").addEventListener("click", () => { showBack(); goTo($("back")); });
+$("kakao2").href = CONFIG.KAKAO_URL; $("paid").hidden = CONFIG.BIRTH_AT === "shop";
+$("recopy").addEventListener("click", copyMemo);
 
-// 예전 홍보 링크(?p=상품키)로 들어오면 그 고민을 미리 골라 둬요.
-const qp = FROM_P[QS.get("p")];
-if (qp && qp !== "year") { preset = topic = qp; $("sbt").textContent = `${TOPIC[qp].label}, 생일만 알려 주세요`; document.title = `사주콕콕 · ${TOPIC[qp].label}`; openForm(false); } // 신년운세는 첫 화면에서 돈·일·사랑부터 고르게 해요
-}
+// 예전 홍보 링크(?p=상품)로 들어오면 생일을 넣은 뒤 그 이야기를 바로 펼쳐요
+const P0 = QS.get("p"); if (P0 && Object.prototype.hasOwnProperty.call(OFFER, P0) && P0 !== "year") preset = P0;
+live();
+if (window.__SAJU_TEST__) window.__SAJU_TEST__({ parseBirth, computeSaju, PRODUCTS, CONFIG, offer, choose, reading, leftList, orderText, get state() { return { st, res, topic, key, gender }; } });
+
+})();
 </script>
 </body>
 </html>
